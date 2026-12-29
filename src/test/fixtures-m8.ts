@@ -1262,10 +1262,11 @@ function tillPreview(args: Record<string, unknown>): PaymentPreview {
   const input = args.input as {
     cart: { lines: { productId: string | null; qty: number; unitPrice: number | null }[] };
     tenders: { amount: number }[];
+    storeCredit: number | null;
   };
   const base = previewFixture(tillTotal, 0, 0);
   const template = base.cart.lines[0]!;
-  const paid = input.tenders.reduce((sum, t) => sum + t.amount, 0);
+  const paid = input.tenders.reduce((sum, t) => sum + t.amount, 0) + (input.storeCredit ?? 0);
   return {
     cart: {
       ...base.cart,

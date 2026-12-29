@@ -35,6 +35,8 @@ pub struct Session {
     pub role_name_fr: String,
     pub role_name_en: String,
     pub is_owner: bool,
+    /// False only for an owner who chose no PIN: PIN-confirmation dialogs ask nothing.
+    pub has_pin: bool,
     pub lang: Lang,
     pub permissions: Vec<Permission>,
     pub discount_limit_bp: i32,
@@ -95,6 +97,7 @@ fn assemble(
         role_name_fr: user.role_name_fr,
         role_name_en: user.role_name_en,
         is_owner: user.is_owner,
+        has_pin: user.has_pin,
         lang: user.lang,
         permissions,
         discount_limit_bp: user.discount_limit_bp,

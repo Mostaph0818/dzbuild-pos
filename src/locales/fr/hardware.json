@@ -1,5 +1,9 @@
 {
   "title": "Matériel",
+  "presence": {
+    "printer": "Imprimante de tickets sur ce poste",
+    "drawer": "Tiroir-caisse automatique sur ce poste"
+  },
   "print": {
     "failed": "Le ticket {{number}} n'a pas été imprimé",
     "versementFailed": "Le reçu de versement {{number}} n'a pas été imprimé",

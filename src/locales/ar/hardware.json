@@ -1,5 +1,9 @@
 {
   "title": "العتاد",
+  "presence": {
+    "printer": "طابعة تذاكر على هذا الجهاز",
+    "drawer": "درج نقدية تلقائي على هذا الجهاز"
+  },
   "print": {
     "failed": "لم تُطبع التذكرة {{number}}",
     "versementFailed": "لم يُطبع وصل الدفع {{number}}",

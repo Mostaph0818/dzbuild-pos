@@ -167,7 +167,7 @@ describe("customer orders at the till", () => {
       </>,
       { route: "/pos" },
     );
-    await screen.findByText("1 × Canapé 3 places");
+    await screen.findByRole("combobox", { name: /Scanner/ });
     await user.keyboard("{Escape}");
     const menu = await screen.findByRole("dialog", { name: "Menu" });
     await user.click(await within(menu).findByRole("button", { name: "Mettre en commande" }));

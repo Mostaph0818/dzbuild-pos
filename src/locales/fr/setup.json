@@ -5,6 +5,7 @@
     "language": "Langue",
     "shop": "Boutique",
     "owner": "Propriétaire",
+    "hardware": "Matériel",
     "printer": "Imprimante",
     "scale": "Balance"
   },
@@ -34,7 +35,17 @@
     "hint": "Le propriétaire peut tout faire et gère les autres utilisateurs.",
     "name": "Votre nom",
     "pin": "Code PIN (4 à 8 chiffres)",
-    "pinConfirm": "Retapez le code PIN"
+    "pinConfirm": "Retapez le code PIN",
+    "usePin": "Protéger ce compte par un code PIN ?",
+    "usePinYes": "Oui, avec un code PIN",
+    "usePinNo": "Non, sans code PIN",
+    "usePinNoHint": "Vous entrerez en touchant votre nom, sans code. Vous pourrez en ajouter un plus tard dans Réglages › Utilisateurs."
+  },
+  "hardware": {
+    "title": "Votre matériel",
+    "hint": "Dites ce que ce poste possède : ce que vous n'avez pas ne s'affichera pas. Vous pourrez changer d'avis dans Réglages › Matériel.",
+    "printer": "Avez-vous une imprimante de tickets ?",
+    "drawer": "Avez-vous un tiroir-caisse automatique ?"
   },
   "printer": {
     "title": "Imprimante de tickets",

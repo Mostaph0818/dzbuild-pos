@@ -9,11 +9,11 @@ import { EmptyState } from "@/components/empty-state";
 import { useApproval } from "@/components/manager-approval";
 import { Button } from "@/components/ui/button";
 import { isApprovalCancelled } from "@/lib/approval";
-import { useCurrentSession } from "@/lib/ipc/cash";
+import { useCurrentSession, useOpenSession } from "@/lib/ipc/cash";
 import { useUnits } from "@/lib/ipc/catalog";
 import { useCompany } from "@/lib/ipc/company";
 import { useSerialScans } from "@/lib/ipc/devices";
-import { useHardwareConfig, useScannerOptions } from "@/lib/ipc/hardware";
+import { hasDrawer, hasPrinter, useHardwareConfig, useScannerOptions } from "@/lib/ipc/hardware";
 import { useSearchHost, useSyncNow, useTillLink } from "@/lib/ipc/lan";
 import { usePackModules } from "@/lib/ipc/pack-state";
 import { useFetchCustomer } from "@/lib/ipc/customers";
@@ -21,7 +21,7 @@ import { useFindByCode } from "@/lib/ipc/products";
 import { useHeldCarts, usePreviewSale, useRecallCart, useRecordCartEvent } from "@/lib/ipc/sales";
 import type { Module, ProductHit, ScanHit, Session } from "@/lib/ipc/types";
 import { formatAmountInput, formatDZD } from "@/lib/format";
-import { type Hotkey, useCtrlHotkey, useHotkeys } from "@/lib/hotkeys";
+import { type Hotkey, useCtrlHotkey, useHotkeys, useSaleShortcuts } from "@/lib/hotkeys";
 import { DEFAULT_KEYS, type TillAction, ariaKey, keyLabel, useKeyMap } from "@/lib/key-map";
 import { localizedName } from "@/lib/names";
 import { useScanner } from "@/lib/scanner";
@@ -42,12 +42,11 @@ import { useExtras } from "./extras-store";
 import { receiptByDefault, useCommitDone, useFinishSale } from "./finish-sale";
 import { loadRecalled } from "./HeldTicketsSheet";
 import { DepartmentKeysPanel, LineNotices, VanBanner, loadTillPacks } from "./pack-slots";
-import { type Tender, exactAmount, newTender, toInputs } from "./payment-model";
+import { exactAmount, newTender, toInputs } from "./payment-model";
 import { type PosContext, type PosDialog, PosDialogs, type TillProduct } from "./PosDialogs";
 import { ProductGrid } from "./ProductGrid";
 import type { WeighedAdd } from "./ScalePanel";
 import { ScanField } from "./ScanField";
-import { useTillPayment } from "./till-payment";
 import { unitDecimalsOf } from "./unit-decimals";
 import { useCartPreview, usePricedLines } from "./use-cart-preview";
 import { useCustomerDisplayFeed, type Weighing } from "./use-customer-display";
@@ -57,7 +56,7 @@ interface Notice {
   text: string;
 }
 
-/** The modules whose sale needs something asked before the payment (serials, prescriptions, the
+/** The modules whose sale needs something asked before confirming (serials, prescriptions, the
  * jeweller register's buyer). */
 const CHECKOUT_MODULES: Module[] = ["serials", "pharmacy", "jewellery"];
 /** The modules whose vouchers or deposits a code read at the till may be. */
@@ -106,13 +105,11 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
   const approval = useApproval();
   const preview = useCartPreview();
   const units = useUnits().data;
-  // Settings › Payments: how this till takes payment (asked, or one method at once)
-  const tillPayment = useTillPayment();
   const finishSale = useFinishSale(approval.run);
   const previewSale = usePreviewSale().mutateAsync;
   const fetchCustomer = useFetchCustomer();
-  const quickPaying = useRef(false);
-  const [quickBusy, setQuickBusy] = useState(false);
+  const confirming = useRef(false);
+  const [confirmBusy, setConfirmBusy] = useState(false);
   const lines = useCart((s) => s.lines);
   const priced = usePricedLines(lines, preview);
   const selected = useCart((s) => s.selected);
@@ -151,6 +148,43 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
   const scanRef = useRef<HTMLInputElement>(null);
   const docLang = company.data?.defaultDocLang ?? session.lang;
   const empty = lines.length === 0;
+  const canOpenSession = can("cash.open");
+  const openSession = useOpenSession();
+  const openSessionMutate = openSession.mutateAsync;
+  const refetchTill = till.refetch;
+  // Entering the sale screen opens the day's session by itself (float 0) when none is current
+  // and this user may open one: no prompt. One attempt per entry, so a refusal is shown once
+  // and never retried in a loop; leaving and coming back tries again. A session still open
+  // from a previous day is the current one (the backend keeps one open session per terminal,
+  // whatever its business date), so it is used as it stands and no second one is opened.
+  const [autoOpen, setAutoOpen] = useState<"idle" | "failed" | "done">("idle");
+  const [autoOpenError, setAutoOpenError] = useState<unknown>(null);
+  const autoOpenStarted = useRef(false);
+  // a session was current on this entry: if it closes while the screen stays up, it is not
+  // reopened behind the cashier's back (leaving and coming back is a new entry)
+  const [sessionSeen, setSessionSeen] = useState(false);
+  if (till.data && !sessionSeen) setSessionSeen(true);
+  useEffect(() => {
+    if (autoOpenStarted.current || sessionSeen || !till.isSuccess || till.data !== null || !canOpenSession)
+      return;
+    autoOpenStarted.current = true;
+    void (async () => {
+      try {
+        await openSessionMutate(0);
+        setAutoOpen("done");
+      } catch (error) {
+        // Another entry may have opened it meanwhile: the current session then wins.
+        const current = await refetchTill().catch(() => null);
+        if (current?.data) {
+          setAutoOpen("done");
+          return;
+        }
+        setAutoOpenError(error);
+        setAutoOpen("failed");
+      }
+    })();
+  }, [canOpenSession, openSessionMutate, refetchTill, sessionSeen, till.data, till.isSuccess]);
+  const sessionReady = Boolean(till.data);
 
   // an empty cart (a new sale) takes the shop's document language again, whatever the last
   // receipt was printed in
@@ -306,8 +340,8 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
   // read scans in their own fields (`ScanInput`).
   const onScan = (code: string) => {
     if (approval.pending) return;
-    // the "one method" checkout is finishing the cart on screen: a code read now would be lost
-    if (quickPaying.current) {
+    // the sale is being confirmed: a code read now would be lost
+    if (confirming.current) {
       beep("error");
       return;
     }
@@ -322,10 +356,10 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
     }
   };
   const ownScanField = dialog?.kind === "return" || dialog?.kind === "price" || dialog?.kind === "quote";
-  useScanner(onScan, { ...scanner, enabled: till.data !== null && !ownScanField });
+  useScanner(onScan, { ...scanner, enabled: sessionReady && !ownScanField });
   // a scanner in USB-COM mode reads into the same lookup (HW-020); a dialog that reads its own
   // scans gets them in its scan field instead
-  useSerialScans(onScan, till.data !== null && !ownScanField);
+  useSerialScans(onScan, sessionReady && !ownScanField);
   useCustomerDisplayFeed(dialog?.kind === "scale" ? weighing : null);
 
   // Voids and cancellations send the cart as it stands and the backend values it (AUD-001): a
@@ -439,65 +473,64 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
 
   const commitDone = useCommitDone((done) => setDialog({ kind: "done", done }));
 
-  // Settings › Payments, "one method": the sale is finished at once in that method, for the exact
-  // amount the backend asks (in cash, the stamp duty and the cash rounding included), through the
-  // same path as the payment dialog's Valider. A pending exchange (its store credit), an unknown
-  // printer default or a method that cannot settle the whole amount opens the dialog instead; a
-  // refusal opens it on the tender tried, with the backend's answer.
-  const takePayment = async () => {
-    const fixed = tillPayment.fixed;
-    if (quickPaying.current) return;
-    if (!fixed || useCart.getState().exchange || !hardware.isSuccess) {
-      setDialog({ kind: "pay" });
-      return;
-    }
-    quickPaying.current = true;
-    setQuickBusy(true);
-    let tenders: Tender[] | undefined;
+  // Confirming the sale finishes it at once: the exact cash amount the backend asks (the
+  // stamp duty and the cash rounding included, and a pending exchange's returned value
+  // counted by the preview) is tendered internally, with no payment-method step. A refusal
+  // is shown as a plain notice on the sale screen; it never reopens a payment dialog.
+  const confirmSale = async () => {
+    if (confirming.current) return;
+    confirming.current = true;
+    setConfirmBusy(true);
     try {
-      // UX-004: the receipt in the language of the customer's file, as the dialog prints it
-      const customerId = useCart.getState().customerId;
-      const customerLang = customerId ? (await fetchCustomer(customerId)).lang : null;
+      // the cart as confirmed, whatever is tapped while the backend answers
+      const state = useCart.getState();
+      const exchangeDraft = state.exchange;
+      // UX-004: the receipt in the language of the customer's file
+      const customerLang = state.customerId ? (await fetchCustomer(state.customerId)).lang : null;
       if (customerLang) useCart.getState().setLang(customerLang);
-      const cart = toCart(useCart.getState());
-      const due = await previewSale({ cart, tenders: [], storeCredit: null });
-      const tender = newTender(
-        fixed.method,
-        formatAmountInput(exactAmount(fixed.method, due.settlement), lang),
-      );
-      tenders = [
-        fixed.type
-          ? { ...tender, type: { id: fixed.type.id, name: localizedName(fixed.type, lang) } }
-          : tender,
-      ];
+      const cart = { ...toCart(state), lang: customerLang ?? state.lang };
+      const storeCredit = exchangeDraft?.value ?? null;
+      const due = await previewSale({ cart, tenders: [], storeCredit });
+      const exact = exactAmount("cash", due.settlement);
+      const tenders = exact > 0 ? [newTender("cash", formatAmountInput(exact, lang))] : [];
       const inputs = toInputs(tenders) ?? [];
-      const check = await previewSale({ cart, tenders: inputs, storeCredit: null });
+      const check = await previewSale({ cart, tenders: inputs, storeCredit });
       if (check.settlement.missing !== 0) {
-        setDialog({ kind: "pay", tenders });
+        beep("error");
+        notify(
+          "error",
+          t("pos:confirmSale.failed", {
+            amount: formatDZD(check.settlement.missing, lang),
+          }),
+        );
         return;
       }
       const done = await finishSale.finish({
         tenders,
         inputs,
         printReceipt: receiptByDefault(hardware.data),
-        exchange: null,
+        exchange: exchangeDraft,
       });
       if (done) commitDone(done);
     } catch (error) {
-      if (!isApprovalCancelled(error)) setDialog({ kind: "pay", tenders, error });
+      if (!isApprovalCancelled(error)) {
+        beep("error");
+        notify("error", errorText(error));
+      }
     } finally {
-      quickPaying.current = false;
-      setQuickBusy(false);
+      confirming.current = false;
+      setConfirmBusy(false);
     }
   };
 
-  // "Encaisser": with a pack module that asks something of the sale (serials, a prescription, the
-  // buyer of a jewel), its checkout steps come first (`till-packs.tsx`), then the payment
-  const pay = () => {
-    if (useCart.getState().lines.length === 0 || preview.error || quickPaying.current) return;
+  // Confirming: with a pack module that asks something of the sale (serials, a prescription,
+  // the buyer of a jewel), its checkout steps come first (`till-packs.tsx`), then the sale is
+  // finished directly (`checkoutDone` below).
+  const confirm = () => {
+    if (useCart.getState().lines.length === 0 || preview.error || confirming.current) return;
     const steps = modules.some((m) => CHECKOUT_MODULES.includes(m));
     if (steps) setDialog({ kind: "pack", view: { kind: "checkout" } });
-    else void takePayment();
+    else void confirmSale();
   };
 
   const toggleDepartments = () => {
@@ -517,11 +550,11 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
     hold,
     held: () => openDialog({ kind: "held" }),
     return: () => setDialog({ kind: "return" }),
-    drawer: () => setDialog({ kind: "drawer" }),
     repeat_last: () => useCart.getState().repeatLast(),
-    checkout: pay,
+    checkout: confirm,
     menu: () => setDialog({ kind: "menu" }),
   };
+  if (hasDrawer(hardware.data)) handlers.drawer = () => setDialog({ kind: "drawer" });
   if (modules.includes("restaurant")) handlers.floor = () => void navigate("/pos/floor");
   if (modules.includes("flexy")) handlers.flexy = flexy;
   if (modules.includes("department_keys")) handlers.department_keys = toggleDepartments;
@@ -538,7 +571,7 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
   const bound = (Object.keys(DEFAULT_KEYS) as TillAction[]).filter((action) => handlers[action]);
   const hotkeys: Partial<Record<Hotkey, () => void>> = { F11: () => setDialog({ kind: "scale" }) };
   for (const action of bound) hotkeys[keys[action]] = handlers[action];
-  useHotkeys(hotkeys, dialog === null && !approval.pending && !quickBusy);
+  useHotkeys(hotkeys, sessionReady && dialog === null && !approval.pending && !confirmBusy);
   /** A button's keycap from the key map. */
   const cap = (action: TillAction) => ({
     shortcut: ariaKey(keys[action]),
@@ -549,6 +582,16 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
     "d",
     () => openDialog({ kind: "quote" }),
     dialog === null && !approval.pending && can("sales.create"),
+  );
+  // Ctrl+Space confirms the sale, Ctrl+Plus adds an item that is not in the list, and
+  // Ctrl+Delete clears the whole cart through the same journaled cancellation as the menu.
+  useSaleShortcuts(
+    {
+      confirm,
+      openItem: () => setDialog({ kind: "openItem" }),
+      clearCart: () => void cancelSale(),
+    },
+    sessionReady && dialog === null && !approval.pending && !confirmBusy,
   );
 
   const ctx: PosContext = {
@@ -570,7 +613,7 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
     addProduct,
     checkoutDone: () => {
       setDialog(null);
-      void takePayment();
+      void confirmSale();
     },
     toggleDepartments,
   };
@@ -593,29 +636,60 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
     }, 0);
   };
 
-  const closed = till.isSuccess && till.data === null;
-  const closedView = (
-    <div className="grid flex-1 place-items-center p-6">
-      <EmptyState
-        icon={Lock}
-        title={t("pos:closed.title")}
-        body={t("pos:closed.body")}
-        action={
-          <div className="flex gap-2">
-            {can("cash.open") ? (
-              <Button variant="primary" size="lg" onClick={() => setDialog({ kind: "openSession" })}>
-                <Wallet aria-hidden />
-                {t("pos:closed.open")}
-              </Button>
-            ) : null}
-            <Button variant="outline" size="lg" onClick={() => void navigate(backOfficeHome(session))}>
-              {t("pos:closed.back")}
-            </Button>
-          </div>
-        }
-      />
-    </div>
-  );
+  const closedView = (() => {
+    const back = (
+      <Button variant="outline" size="lg" onClick={() => void navigate(backOfficeHome(session))}>
+        {t("pos:closed.back")}
+      </Button>
+    );
+    if (till.isPending) {
+      return (
+        <div className="grid flex-1 place-items-center p-6">
+          <EmptyState
+            icon={Lock}
+            title={t("pos:closed.loadingTitle")}
+            body={t("pos:closed.loadingBody")}
+            action={back}
+          />
+        </div>
+      );
+    }
+    if (till.isError) {
+      return (
+        <div className="grid flex-1 place-items-center p-6">
+          <EmptyState icon={Lock} title={t("pos:closed.title")} body={errorText(till.error)} action={back} />
+        </div>
+      );
+    }
+    if (autoOpen === "idle" && canOpenSession && !sessionSeen) {
+      return (
+        <div className="grid flex-1 place-items-center p-6">
+          <EmptyState
+            icon={Wallet}
+            title={t("pos:closed.openingTitle")}
+            body={t("pos:closed.openingBody")}
+            action={back}
+          />
+        </div>
+      );
+    }
+    return (
+      <div className="grid flex-1 place-items-center p-6">
+        <EmptyState
+          icon={Lock}
+          title={t("pos:closed.title")}
+          body={
+            autoOpen === "failed"
+              ? t("pos:closed.failedBody", { error: errorText(autoOpenError) })
+              : canOpenSession
+                ? t("pos:closed.body")
+                : t("pos:closed.noPermissionBody")
+          }
+          action={back}
+        />
+      </div>
+    );
+  })();
 
   const pos = "min-h-14 flex-col gap-0.5 px-2 text-[1.125rem] [&_kbd]:ms-0";
   const actions = (
@@ -636,15 +710,17 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
         <Undo2 aria-hidden className="rtl:-scale-x-100" />
         {t("pos:actions.return")}
       </Button>
-      <Button
-        className={pos}
-        onClick={() => setDialog({ kind: "drawer" })}
-        disabled={!can("cash.paid_in_out")}
-        {...cap("drawer")}
-      >
-        <Wallet aria-hidden />
-        {t("pos:actions.drawer")}
-      </Button>
+      {hasDrawer(hardware.data) ? (
+        <Button
+          className={pos}
+          onClick={() => setDialog({ kind: "drawer" })}
+          disabled={!can("cash.paid_in_out")}
+          {...cap("drawer")}
+        >
+          <Wallet aria-hidden />
+          {t("pos:actions.drawer")}
+        </Button>
+      ) : null}
       <Button className={pos} onClick={() => setDialog({ kind: "menu" })} {...cap("menu")}>
         <Menu aria-hidden />
         {t("pos:actions.menu")}
@@ -665,7 +741,7 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
           <VanBanner />
         </Suspense>
       ) : null}
-      {closed ? (
+      {!sessionReady ? (
         closedView
       ) : (
         <div className="flex min-h-0 flex-1">
@@ -676,8 +752,8 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
               onValueChange={setText}
               multiplier={multiplier}
               onCode={(code) => void lookup(code)}
-              // with one payment method set, Enter on the empty field pays like F12
-              onEmptyEnter={tillPayment.fixed ? pay : undefined}
+              // Enter on the empty field confirms the sale, like Ctrl+Space and F12
+              onEmptyEnter={confirm}
               onPick={pickProduct}
               onMultiplier={(qty) => useCart.getState().setMultiplier(qty)}
               onBump={(direction) => {
@@ -768,15 +844,16 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
                 })
                 .catch(() => undefined)
             }
-            payButton={
+            confirmButton={
               <Button
                 variant="primary"
                 className="min-h-16 w-full text-2xl"
-                disabled={lines.length === 0 || Boolean(preview.error) || quickBusy}
-                onClick={pay}
-                {...cap("checkout")}
+                disabled={lines.length === 0 || Boolean(preview.error) || confirmBusy}
+                onClick={confirm}
+                shortcut="Control+Space"
+                shortcutLabel={t("pos:confirmSale.shortcut")}
               >
-                {t("payments:pay")}
+                {confirmBusy ? t("pos:confirmSale.busy") : t("pos:confirmSale.label")}
               </Button>
             }
             banner={
@@ -786,7 +863,7 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
                     {t("pos:actions.tables")}
                   </Button>
                 ) : null}
-                {hardware.isSuccess ? (
+                {hardware.isSuccess && hasPrinter(hardware.data) ? (
                   <PrinterDot
                     configured={Boolean(hardware.data.receiptPrinterId)}
                     onOpen={() => openDialog({ kind: "unprinted" })}

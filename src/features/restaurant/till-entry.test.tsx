@@ -5,6 +5,7 @@ import { Route, Routes } from "react-router";
 import { TillEntry } from "@/features/pos/TillEntry";
 import type { TillMode } from "@/lib/ipc/types";
 import { renderM8 } from "@/test/render-m8";
+import { cashSessionFixture } from "@/test/fixtures-m1";
 import { packState, sessionWith } from "@/test/fixtures-m8";
 
 const cashier = sessionWith(["sales.create"]);
@@ -15,7 +16,14 @@ function till(tillMode: TillMode, modules: "restaurant"[] = ["restaurant"]) {
       <Route path="/pos" element={<TillEntry session={cashier} />} />
       <Route path="/pos/floor" element={<p>floor</p>} />
     </Routes>,
-    { route: "/pos", session: cashier, commands: { packs_state: () => packState({ modules, tillMode }) } },
+    {
+      route: "/pos",
+      session: cashier,
+      commands: {
+        cash_current: () => cashSessionFixture,
+        packs_state: () => packState({ modules, tillMode }),
+      },
+    },
   );
 }
 

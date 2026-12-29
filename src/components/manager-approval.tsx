@@ -124,14 +124,21 @@ export function ManagerApprovalDialog({
             <ShieldCheck aria-hidden className="size-5" />
             {t("auth:approval.pin", { name: approver.displayName })}
           </p>
-          <PinPad
-            value={pin}
-            onChange={setPin}
-            onSubmit={submit}
-            onCancel={() => setApprover(null)}
-            submitLabel={t("auth:approval.submit")}
-            disabled={override.isPending}
-          />
+          {approver.hasPin ? (
+            <PinPad
+              value={pin}
+              onChange={setPin}
+              onSubmit={submit}
+              onCancel={() => setApprover(null)}
+              submitLabel={t("auth:approval.submit")}
+              disabled={override.isPending}
+            />
+          ) : (
+            // An owner who chose no PIN approves by confirming, with nothing to type.
+            <Button variant="primary" size="lg" disabled={override.isPending} onClick={submit}>
+              {t("auth:approval.submit")}
+            </Button>
+          )}
           {override.error ? (
             <p role="alert" className="text-danger">
               {errorText(override.error)}

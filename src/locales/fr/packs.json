@@ -250,7 +250,7 @@
       "unknown": "Aucun bon, aucunes arrhes ne portent ce code.",
       "spent": "Ce bon est déjà entièrement utilisé.",
       "otherCustomer": "Ces arrhes sont à un autre client : choisissez-le d'abord (F3).",
-      "atPayment": "{{voucher}} : choisissez « Bon d'achat » à l'encaissement."
+      "atPayment": "{{voucher}} : non utilisable lors de la confirmation directe de la vente."
     },
     "points": "Points gagnés : +{{points}}",
     "card": "Carte fidélité : {{name}}"

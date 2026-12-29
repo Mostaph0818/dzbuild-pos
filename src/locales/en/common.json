@@ -197,6 +197,9 @@
     "ctrlS": "Ctrl+S",
     "ctrlD": "Ctrl+D",
     "ctrlN": "Ctrl+N",
+    "ctrlSpace": "Ctrl+Space",
+    "ctrlPlus": "Ctrl++",
+    "ctrlDelete": "Ctrl+Del",
     "ctrlDigit": "Ctrl+{{digit}}"
   },
   "units": { "sizeMb": "{{value}} MB", "sizeGb": "{{value}} GB", "sizeMbWhole": "{{value}} MB" },

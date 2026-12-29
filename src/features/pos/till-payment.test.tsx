@@ -60,11 +60,12 @@ type Tender = { method: string; amount: number };
 /** The backend: 300,00 DA of milk; 5 DA duty when cash is used; change and missing from the tenders. */
 function preview({ input }: Record<string, unknown>) {
   const tenders = (input as { tenders: Tender[] }).tenders ?? [];
+  const storeCredit = (input as { storeCredit: number | null }).storeCredit ?? 0;
   const cash = tenders.filter((p) => p.method === "cash").reduce((s, p) => s + p.amount, 0);
   const card = tenders.filter((p) => p.method !== "cash").reduce((s, p) => s + p.amount, 0);
   const duty = card >= 30_000 ? 0 : 500;
   const base = previewFixture(30_000, cash, duty);
-  const paid = cash + card;
+  const paid = cash + card + storeCredit;
   const due = 30_000 + duty;
   return {
     ...base,
@@ -170,13 +171,13 @@ describe("the till's payment settings (pure)", () => {
   });
 });
 
-describe("Settings › Payments at the till", () => {
+describe("confirming a sale at the till (no payment-method step)", () => {
   beforeEach(() => {
     useCart.getState().clear("fr");
     lookups = 0;
   });
 
-  it("one method, cash: F12 finishes the sale for the backend's amount due, without the dialog", async () => {
+  it("F12 finishes the sale in exact cash for the backend's amount due, without the dialog", async () => {
     const created: Record<string, unknown>[] = [];
     mockTill(
       { "payments.till_mode": "fixed", "payments.fixed_method": "cash" },
@@ -209,7 +210,7 @@ describe("Settings › Payments at the till", () => {
     expect(screen.getByLabelText("Scanner ou rechercher un produit")).toHaveFocus();
   });
 
-  it("one method: Enter in the empty scan field pays like F12", async () => {
+  it("Enter in the empty scan field confirms like F12", async () => {
     const created: unknown[] = [];
     mockTill(
       { "payments.till_mode": "fixed", "payments.fixed_method": "cash" },
@@ -227,7 +228,7 @@ describe("Settings › Payments at the till", () => {
     expect(created).toHaveLength(1);
   });
 
-  it("one method, a custom card type: the card tender carries the type", async () => {
+  it("a fixed card method in Settings does not change the direct exact-cash confirmation", async () => {
     const created: unknown[] = [];
     mockTill(
       { "payments.till_mode": "fixed", "payments.fixed_method": "type:pt-bna" },
@@ -241,21 +242,22 @@ describe("Settings › Payments at the till", () => {
     const { user } = await ringUp();
     await user.keyboard("{F12}");
     expect(await screen.findByRole("dialog", { name: "Vente encaissée" }, WAIT)).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
     expect(created).toEqual([
       expect.objectContaining({
         request: expect.objectContaining({
           sale: expect.objectContaining({
             payments: [
-              { method: "card_cib", amount: 30_000, reference: null, chequeBank: null, chequeDate: null },
+              { method: "cash", amount: 30_500, reference: null, chequeBank: null, chequeDate: null },
             ],
           }),
-          extras: expect.objectContaining({ paymentTypes: [{ payment: 0, paymentTypeId: "pt-bna" }] }),
+          extras: expect.objectContaining({ paymentTypes: [] }),
         }),
       }),
     ]);
   });
 
-  it("choose at the till: only the ticked methods, the first one filled in, Enter validates", async () => {
+  it("a narrowed method list in Settings opens no method choice either", async () => {
     const created: unknown[] = [];
     mockTill(
       { "payments.allowed_methods": ["card_cib", "edahabia"] },
@@ -267,36 +269,25 @@ describe("Settings › Payments at the till", () => {
       },
     );
     const { user } = await ringUp();
-    await user.keyboard("{F12}");
-    const dialog = await screen.findByRole("dialog", { name: "Encaissement" }, WAIT);
-    expect(within(dialog).getByRole("button", { name: "Carte CIB" })).toBeInTheDocument();
-    expect(within(dialog).getByRole("button", { name: "Edahabia" })).toBeInTheDocument();
-    for (const name of ["Espèces", "BaridiMob", "Chèque", "Virement", "Crédit client", "Avoir client"]) {
-      expect(within(dialog).queryByRole("button", { name })).not.toBeInTheDocument();
-    }
-    // the payment type rides a card: it stays; no cash, so no note to add
-    expect(await within(dialog).findByRole("button", { name: "TPE BNA" }, WAIT)).toBeInTheDocument();
-    expect(within(dialog).queryByRole("button", { name: "200 DA" })).not.toBeInTheDocument();
-    await waitFor(() => expect(within(dialog).getByLabelText("Carte CIB")).toHaveValue("300,00"), WAIT);
-    await waitFor(() => expect(within(dialog).getByRole("button", { name: /Valider/ })).toBeEnabled(), WAIT);
-    await user.keyboard("{Enter}");
+    await user.click(screen.getByRole("button", { name: /Confirmer la vente/ }));
     expect(await screen.findByRole("dialog", { name: "Vente encaissée" }, WAIT)).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
     expect(created).toEqual([
       expect.objectContaining({
         request: expect.objectContaining({
           sale: expect.objectContaining({
-            payments: [expect.objectContaining({ method: "card_cib", amount: 30_000 })],
+            payments: [expect.objectContaining({ method: "cash", amount: 30_500 })],
           }),
         }),
       }),
     ]);
   });
 
-  it("one method with a pending exchange: the dialog opens on that method with the amount", async () => {
+  it("a pending exchange confirms directly: its value plus the exact cash rest", async () => {
     const created: unknown[] = [];
     const exchanged: unknown[] = [];
     mockTill(
-      { "payments.till_mode": "fixed", "payments.fixed_method": "cash" },
+      {},
       {
         sales_create: (args) => {
           created.push(args);
@@ -304,28 +295,46 @@ describe("Settings › Payments at the till", () => {
         },
         returns_exchange: (args) => {
           exchanged.push(args);
-          return Promise.reject({ code: "unknown", message: "not in this test" });
+          return {
+            exchange: {
+              returned: {
+                document: saleDoneFixture.sale.document,
+                refund: 0,
+                storeCredit: 10_000,
+              },
+              sale: saleDoneFixture.sale,
+              netToPay: 20_500,
+            },
+            printQueued: true,
+          };
         },
       },
     );
     useCart.getState().startExchange({ input: RETURN, value: 10_000, originalNumber: "TK2026-C1-000100" });
     const { user } = await ringUp();
-    await user.keyboard("{F12}");
-    const dialog = await screen.findByRole("dialog", { name: "Encaissement" }, WAIT);
-    await waitFor(() => expect(within(dialog).getByLabelText("Espèces")).toHaveValue("305,00"), WAIT);
+    await user.keyboard("{Control>} {/Control}");
+    expect(await screen.findByRole("dialog", { name: "Vente encaissée" }, WAIT)).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
     expect(created).toHaveLength(0);
-    expect(exchanged).toHaveLength(0);
+    expect(exchanged).toHaveLength(1);
+    expect(exchanged[0]).toMatchObject({
+      request: {
+        ret: RETURN,
+        sale: { payments: [{ method: "cash", amount: 20_500 }] },
+      },
+    });
+    expect(useCart.getState().exchange).toBeNull();
   });
 
-  it("one method: a refusal opens the dialog on the tender tried, with the backend's answer", async () => {
+  it("a refusal is a plain notice on the sale screen, with no payment dialog", async () => {
     mockTill(
-      { "payments.till_mode": "fixed", "payments.fixed_method": "cash" },
+      {},
       { sales_create: () => Promise.reject({ code: "stock_insufficient", details: { shortages: [] } }) },
     );
     const { user } = await ringUp();
     await user.keyboard("{F12}");
-    const dialog = await screen.findByRole("dialog", { name: "Encaissement" }, WAIT);
-    expect(within(dialog).getByLabelText("Espèces")).toHaveValue("305,00");
-    expect(within(dialog).getByRole("alert")).toBeInTheDocument();
+    expect(await screen.findByRole("alert", {}, WAIT)).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
+    expect(useCart.getState().lines).toHaveLength(1);
   });
 });

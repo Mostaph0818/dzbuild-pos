@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { formatNumber } from "@/lib/format";
 import { useAppInfo } from "@/lib/ipc/app";
 import { toAppError } from "@/lib/ipc/client";
+import { useSession } from "@/lib/ipc/auth";
 import { useDiscover, useJoin, usePairProgress, useProbe, useRestart } from "@/lib/ipc/lan";
 import { useSetupStatus } from "@/lib/ipc/setup";
 import type { HealthInfo, JoinResult } from "@/lib/ipc/types";
@@ -33,7 +34,11 @@ export function JoinWizard({ onBack, titled = true }: { onBack: () => void; titl
   const lang = useLang();
   const errorText = useErrorText();
   const app = useAppInfo();
-  const askPin = useSetupStatus(true).data?.completed === true;
+  const session = useSession().data;
+  const setUp = useSetupStatus(true).data?.completed === true;
+  // On a set-up PC the owner confirms with their PIN, unless they chose to have none
+  // (then the empty PIN is sent and the backend accepts it).
+  const askPin = setUp && session?.hasPin !== false;
   const [stage, setStage] = useState<Stage>({ kind: "find" });
   const discover = useDiscover(stage.kind === "find");
   const probe = useProbe();
@@ -83,7 +88,7 @@ export function JoinWizard({ onBack, titled = true }: { onBack: () => void; titl
         code: draft.code,
         terminalCode: draft.terminalCode,
         terminalName: draft.terminalName.trim(),
-        ...(askPin ? { ownerPin: pin } : {}),
+        ...(setUp ? { ownerPin: askPin ? pin : "" } : {}),
       },
       { onSuccess: (result) => setStage({ kind: "done", result }) },
     );

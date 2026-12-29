@@ -13,14 +13,12 @@ import type { TillAction } from "@/lib/key-map";
 import { localizedName } from "@/lib/names";
 import { useLang } from "@/lib/use-language";
 import { UnprintedSheet } from "@/app/PrintFailures";
-import { OpenSessionDialog } from "@/features/cash/OpenSessionDialog";
 import { LoadQuoteDialog } from "@/features/documents/LoadQuoteDialog";
 import { loadBackOffice } from "@/lib/i18n";
 import { toCart, useCart } from "./cart-store";
 import { useExtras } from "./extras-store";
 import { CustomerPicker } from "./CustomerPicker";
 import { DiscountDialog } from "./DiscountDialog";
-import { useCommitDone } from "./finish-sale";
 import { HeldTicketsSheet } from "./HeldTicketsSheet";
 import { HelpDialog } from "./HelpDialog";
 import { HoldDialog } from "./HoldDialog";
@@ -29,7 +27,6 @@ import { NoSaleDialog } from "./NoSaleDialog";
 import { OpenItemDialog } from "./OpenItemDialog";
 import { PackDialog } from "./pack-slots";
 import { PaymentDialog } from "./PaymentDialog";
-import type { Tender } from "./payment-model";
 import { PosMenu } from "./PosMenu";
 import { PriceCheckDialog } from "./PriceCheckDialog";
 import { SaleDoneDialog } from "./SaleDoneDialog";
@@ -102,10 +99,6 @@ export type PosDialog =
   | { kind: "openItem" }
   | { kind: "menu" }
   | { kind: "help" }
-  | { kind: "openSession" }
-  /** The payment dialog; the till's "one method" checkout opens it on the tenders it tried and
-   * the backend's answer when it could not finish the sale at once. */
-  | { kind: "pay"; tenders?: Tender[]; error?: unknown }
   | { kind: "return"; number?: string }
   | { kind: "unprinted" }
   | { kind: "quote" }
@@ -133,7 +126,7 @@ export type PackView =
   | { kind: "variants"; parent: ProductHit }
   /** VRT-101: the van of a round the till sells from. */
   | { kind: "van" }
-  /** "Encaisser": the serials, prescriptions and buyer the sale needs, then the payment. */
+  /** Confirming: the serials, prescriptions and buyer the sale needs, then the sale finishes. */
   | { kind: "checkout" };
 
 /** A catalogue product as the till adds it (a scan, a tile, a variant of the grid). */
@@ -177,8 +170,8 @@ export interface PosContext {
   actions: readonly TillAction[];
   /** Adds a catalogue product as a scan does (a variant picked in the grid, a generic). */
   addProduct: (product: TillProduct, qty: number, unitDecimals: number) => void;
-  /** The checkout's pack steps are done: the payment dialog opens (or, with one payment method
-   * set, the sale is finished at once). */
+  /** The checkout's pack steps are done: the sale is finished at once, with no
+   * payment-method step. */
   checkoutDone: () => void;
   /** Department keys in place of the product grid, or back (Ctrl+5). */
   toggleDepartments: () => void;
@@ -193,7 +186,6 @@ export function PosDialogs({
   onClose: () => void;
   ctx: PosContext;
 }): ReactNode {
-  const commitDone = useCommitDone((done) => ctx.open({ kind: "done", done }));
   const lang = useLang();
   switch (dialog?.kind) {
     case "customer":
@@ -246,17 +238,6 @@ export function PosDialogs({
       return <PosMenu ctx={ctx} onClose={onClose} />;
     case "help":
       return <HelpDialog keys={ctx.keys} actions={ctx.actions} onClose={onClose} />;
-    case "openSession":
-      return <OpenSessionDialog open onOpenChange={(open) => (open ? undefined : onClose())} />;
-    case "pay":
-      return (
-        <PaymentDialog
-          onClose={onClose}
-          initialTenders={dialog.tenders}
-          initialError={dialog.error}
-          onDone={commitDone}
-        />
-      );
     case "return":
       return (
         <Suspense fallback={null}>

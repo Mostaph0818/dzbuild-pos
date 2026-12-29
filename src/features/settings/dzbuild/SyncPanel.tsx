@@ -199,7 +199,11 @@ export function SyncPanel({ status, session }: { status: SyncStatus; session: Se
         </Button>
       </div>
       {unlinking ? (
-        <UnlinkDialog pending={status.pending + status.failed} onClose={() => setUnlinking(false)} />
+        <UnlinkDialog
+          pending={status.pending + status.failed}
+          hasPin={session.hasPin}
+          onClose={() => setUnlinking(false)}
+        />
       ) : null}
     </Card>
   );
@@ -207,7 +211,15 @@ export function SyncPanel({ status, session }: { status: SyncStatus; session: Se
 
 /** Owner + PIN: DZBuild revokes the access and forgets this till (best effort offline); the data
  * stays on this PC, the `pending` uploads are dropped (a relink of the same store keeps them). */
-function UnlinkDialog({ pending, onClose }: { pending: number; onClose: () => void }) {
+function UnlinkDialog({
+  pending,
+  hasPin,
+  onClose,
+}: {
+  pending: number;
+  hasPin: boolean;
+  onClose: () => void;
+}) {
   const { t } = useTranslation();
   const errorText = useErrorText();
   const unlink = useUnlink();
@@ -227,9 +239,9 @@ function UnlinkDialog({ pending, onClose }: { pending: number; onClose: () => vo
           </Button>
           <Button
             variant="danger"
-            disabled={pin.length < 4 || unlink.isPending}
+            disabled={(hasPin && pin.length < 4) || unlink.isPending}
             onClick={() =>
-              unlink.mutate(pin, {
+              unlink.mutate(hasPin ? pin : "", {
                 onSuccess: (outcome) => {
                   toast.success(t(outcome.revoked ? "sync:unlink.done" : "sync:unlink.doneOffline"));
                   onClose();
@@ -242,9 +254,11 @@ function UnlinkDialog({ pending, onClose }: { pending: number; onClose: () => vo
         </>
       }
     >
-      <Field id="unlink-pin" label={t("sync:unlink.pin")}>
-        <PinInput id="unlink-pin" value={pin} onChange={setPin} />
-      </Field>
+      {hasPin ? (
+        <Field id="unlink-pin" label={t("sync:unlink.pin")}>
+          <PinInput id="unlink-pin" value={pin} onChange={setPin} />
+        </Field>
+      ) : null}
       {unlink.error ? (
         <p role="alert" className="text-danger">
           {errorText(unlink.error)}

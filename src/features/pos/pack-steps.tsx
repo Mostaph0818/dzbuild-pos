@@ -15,7 +15,7 @@ export interface PackAnswers {
 }
 
 /**
- * The till's "Encaisser" steps (serials, controlled-medicine register entries, the jewel's buyer;
+ * The till's confirm-sale steps (serials, controlled-medicine register entries, the jewel's buyer;
  * `checkout-steps.ts`) for a sale another screen makes (M8 final review: an instalment contract
  * signed on `/instalments/new` or from the till): one dialog each for what `lines` still lack,
  * then `onDone` with every answer; `onClose` when one is cancelled. Nothing to ask: `onDone` at

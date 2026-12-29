@@ -62,7 +62,7 @@ pub(crate) fn first_run(st: &AppState) -> Session {
             wilaya: Some("16".into()),
             phone: None,
             owner_name: "Amine Benali".into(),
-            owner_pin: "2580".into(),
+            owner_pin: Some("2580".into()),
         },
     )
     .unwrap()

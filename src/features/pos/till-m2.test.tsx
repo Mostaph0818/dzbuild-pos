@@ -2,6 +2,7 @@ import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { useCart } from "@/features/pos/cart-store";
+import { PaymentDialog } from "@/features/pos/PaymentDialog";
 import { SaleScreen } from "@/features/pos/SaleScreen";
 import { cashierSession, companyFixture, ownerTile, settingsValues } from "@/test/fixtures";
 import {
@@ -143,12 +144,12 @@ describe("till with customers", () => {
       },
     });
     withMilk();
-    renderTill();
-    await screen.findByLabelText("Scanner ou rechercher un produit");
-    fireEvent.keyDown(window, { key: "F3" });
-    fireEvent.change(await screen.findByRole("searchbox", { name: "Client" }), { target: { value: "kar" } });
-    fireEvent.click(await screen.findByText("Karim Benali"));
-    fireEvent.keyDown(window, { key: "F12" });
+    useCart.getState().setCustomer(customerFixture.id);
+    // the payment dialog as the flows that still use it mount it; the sale screen confirms
+    // directly in cash and offers no credit choice
+    renderWithProviders(<PaymentDialog onClose={() => undefined} onDone={() => undefined} />, {
+      route: "/pos",
+    });
     const pay = await screen.findByRole("dialog", { name: "Encaissement" });
     await waitFor(() =>
       expect(within(pay).getByRole("status", { name: "Reste à payer" })).toHaveTextContent("300,00"),
@@ -441,9 +442,9 @@ describe("till with customers", () => {
     withMilk();
     useCart.getState().setCustomer(customerFixture.id);
     const user = userEvent.setup();
-    renderTill();
-    await screen.findByRole("group", { name: "Client du ticket" });
-    await user.keyboard("{F12}");
+    renderWithProviders(<PaymentDialog onClose={() => undefined} onDone={() => undefined} />, {
+      route: "/pos",
+    });
     const pay = await screen.findByRole("dialog", { name: "Encaissement" });
     expect(await within(pay).findByText(/Karim Benali/)).toBeInTheDocument();
     await waitFor(() =>
@@ -490,15 +491,9 @@ describe("till with customers", () => {
     const user = userEvent.setup();
     renderTill();
     await screen.findByRole("group", { name: "Client du ticket" });
-    await user.keyboard("{F12}");
-    const pay = await screen.findByRole("dialog", { name: "Encaissement" });
-    await waitFor(() =>
-      expect(within(pay).getByRole("status", { name: "Reste à payer" })).toHaveTextContent("300,00"),
-    );
-    await user.click(within(pay).getByRole("button", { name: "Crédit client" }));
-    await waitFor(() => expect(within(pay).getByRole("button", { name: "Valider" })).toBeEnabled());
-    await user.click(within(pay).getByRole("button", { name: "Valider" }));
+    await user.keyboard("{Control>} {/Control}");
     const done = await screen.findByRole("dialog", { name: "Vente encaissée" });
+    expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
     expect(await within(done).findByText("Karim Benali")).toBeInTheDocument();
     expect(within(done).getByText("Solde du client après ce ticket").closest("p")).toHaveTextContent(
       "3 300,00",

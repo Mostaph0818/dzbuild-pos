@@ -25,6 +25,18 @@ export function useScannerOptions(): { layout: ScannerLayout; prefix: string; su
   };
 }
 
+/** Whether this PC has a receipt printer, as answered at setup. Unanswered (`null` or
+ * absent: a config from before the question, hardware already configured) means yes, as
+ * the UI always showed it; only an explicit "no" hides the printer UI. */
+export function hasPrinter(config: HardwareConfig | null | undefined): boolean {
+  return config?.hasPrinter !== false;
+}
+
+/** Whether this PC has an automatic cash drawer; same rule as {@link hasPrinter}. */
+export function hasDrawer(config: HardwareConfig | null | undefined): boolean {
+  return config?.hasDrawer !== false;
+}
+
 /** This PC's printers, receipt options and scanner layout (any signed-in user). */
 export function useHardwareConfig(enabled = true) {
   return useQuery({

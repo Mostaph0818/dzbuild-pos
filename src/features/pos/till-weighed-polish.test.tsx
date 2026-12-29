@@ -118,7 +118,9 @@ describe("weighing at the till", () => {
     mockTill({ hardware_get: () => ({ ...hardwareV2Fixture, scale: null }) });
     renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
     await screen.findByRole("combobox", { name: /scanner/i });
-    await waitFor(() => expect(screen.getByRole("button", { name: /Encaisser/ })).toBeInTheDocument());
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: /Confirmer la vente/ })).toBeInTheDocument(),
+    );
     expect(screen.queryByRole("button", { name: "Peser" })).not.toBeInTheDocument();
   });
 

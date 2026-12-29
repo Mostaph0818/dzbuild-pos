@@ -98,7 +98,7 @@ function mockTill(signed: unknown[], serials = false) {
 /** The menu's "Vente à tempérament" over the till: the wizard's dialog, its customer loaded. */
 async function openWizard(user: ReturnType<typeof userEvent.setup>) {
   renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
-  await screen.findByText("1 × Réfrigérateur");
+  await screen.findByRole("combobox", { name: /Scanner/ });
   await user.keyboard("{Escape}");
   const menu = await screen.findByRole("dialog", { name: "Menu" });
   await user.click(await within(menu).findByRole("button", { name: "Vente à tempérament" }));

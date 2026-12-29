@@ -315,6 +315,13 @@ pub struct HardwareConfig {
     pub scale: Option<ScaleConfig>,
     pub display: DisplayConfig,
     pub drawer: DrawerConfig,
+    /// Whether this PC has a (receipt) printer, as answered at setup. `None` = never
+    /// asked (a config from before the question, or hardware already configured):
+    /// the UI then shows the printer UI, as it always did. `Some(false)` hides it.
+    pub has_printer: Option<bool>,
+    /// Whether this PC has an automatic cash drawer, as answered at setup. `None`
+    /// behaves like `has_printer`'s: shown. `Some(false)` hides the drawer UI.
+    pub has_drawer: Option<bool>,
     /// Printer id → Windows driver name when last saved (HW-009 "printer doctor").
     pub driver_names: BTreeMap<String, String>,
     /// A4/A5 documents (M3): the Windows printer, paper and copies per kind.
@@ -336,6 +343,8 @@ impl Default for HardwareConfig {
             scale: None,
             display: DisplayConfig::default(),
             drawer: DrawerConfig::Printer,
+            has_printer: None,
+            has_drawer: None,
             driver_names: BTreeMap::new(),
             documents: DocumentPrinting::default(),
             kitchen: KitchenRouting::default(),
@@ -601,6 +610,21 @@ mod tests {
         std::fs::write(&path, r#"{"version":1,"printers":[],"futureThing":true}"#).unwrap();
         let config = HardwareConfig::load(&path).unwrap();
         assert!(config.receipt.print_by_default);
+        // Never asked about a printer/drawer: `None`, and the UI shows both as before.
+        assert_eq!((config.has_printer, config.has_drawer), (None, None));
+    }
+
+    #[test]
+    fn no_printer_no_drawer_answers_read_back() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("hardware.json");
+        let config = HardwareConfig {
+            has_printer: Some(false),
+            has_drawer: Some(false),
+            ..HardwareConfig::default()
+        };
+        config.save(&path).unwrap();
+        assert_eq!(HardwareConfig::load(&path).unwrap(), config);
     }
 
     #[test]

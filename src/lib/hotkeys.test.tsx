@@ -2,7 +2,7 @@ import { fireEvent, render, renderHook } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { Dialog } from "@/components/ui/dialog";
-import { useHotkeys } from "@/lib/hotkeys";
+import { saleShortcutOf, useHotkeys, useSaleShortcuts } from "@/lib/hotkeys";
 
 function Probe({ onPay, dialogOpen }: { onPay: () => void; dialogOpen: boolean }) {
   useHotkeys({ F12: onPay });
@@ -37,5 +37,48 @@ describe("useHotkeys", () => {
     render(<Probe onPay={onPay} dialogOpen />);
     fireEvent.keyDown(window, { key: "F12" });
     expect(onPay).not.toHaveBeenCalled();
+  });
+});
+
+describe("sale shortcuts", () => {
+  const press = (init: KeyboardEventInit) =>
+    saleShortcutOf(new KeyboardEvent("keydown", { ctrlKey: true, ...init }));
+
+  it("reads Ctrl+Space, Ctrl+Plus in its forms, and Ctrl+Delete", () => {
+    expect(press({ key: " ", code: "Space" })).toBe("confirm");
+    expect(press({ key: "+", code: "Equal", shiftKey: true })).toBe("openItem");
+    expect(press({ key: "=", code: "Equal" })).toBe("openItem");
+    expect(press({ key: "+", code: "NumpadAdd" })).toBe("openItem");
+    expect(press({ key: "Delete", code: "Delete" })).toBe("clearCart");
+  });
+
+  it("ignores the same keys without Ctrl, or with Alt", () => {
+    expect(saleShortcutOf(new KeyboardEvent("keydown", { key: " ", code: "Space" }))).toBeNull();
+    expect(press({ key: "+", code: "NumpadAdd", altKey: true })).toBeNull();
+    expect(press({ key: "Delete", code: "Delete", shiftKey: true })).toBeNull();
+  });
+
+  it("runs the actions and leaves an open dialog its keyboard", () => {
+    const fired: string[] = [];
+    function SaleProbe({ dialogOpen }: { dialogOpen: boolean }) {
+      useSaleShortcuts({
+        confirm: () => fired.push("confirm"),
+        openItem: () => fired.push("openItem"),
+        clearCart: () => fired.push("clearCart"),
+      });
+      return (
+        <Dialog open={dialogOpen} onOpenChange={() => undefined} title="Article libre">
+          <p>…</p>
+        </Dialog>
+      );
+    }
+    const { rerender } = render(<SaleProbe dialogOpen={false} />);
+    fireEvent.keyDown(window, { key: " ", code: "Space", ctrlKey: true });
+    fireEvent.keyDown(window, { key: "=", code: "Equal", ctrlKey: true });
+    fireEvent.keyDown(window, { key: "Delete", code: "Delete", ctrlKey: true });
+    expect(fired).toEqual(["confirm", "openItem", "clearCart"]);
+    rerender(<SaleProbe dialogOpen />);
+    fireEvent.keyDown(window, { key: " ", code: "Space", ctrlKey: true });
+    expect(fired).toHaveLength(3);
   });
 });

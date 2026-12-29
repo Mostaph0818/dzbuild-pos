@@ -29,13 +29,16 @@ test("first start: language, shop, owner, then the shell", async ({ page }) => {
   await page.getByLabel("Code PIN (4 à 8 chiffres)").fill("2580");
   await page.getByLabel("Retapez le code PIN").fill("2580");
   await page.getByRole("button", { name: "Suivant" }).click();
+  await expect(page.getByText("Votre matériel")).toBeVisible();
+  await page.getByRole("button", { name: "Suivant" }).click();
   // a supérette weighs: the printer step, then the scale step (ONB-009), both skipped
   await page.getByRole("button", { name: "Passer", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Balance", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Passer", exact: true }).click();
-  // The owner lands on the till, closed until a cash session opens; it leads to the back office.
-  await expect(page.getByText("La caisse est fermée")).toBeVisible();
-  await page.getByRole("button", { name: "Retour au menu" }).click();
+  // The owner lands on the till, whose session opens by itself; Esc leads to the back office.
+  await expect(page.getByRole("combobox", { name: /Scanner ou rechercher/ })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Retour au back-office" }).click();
   await expect(page.getByRole("navigation", { name: "Menu principal" })).toBeVisible();
   await expect(page.getByText("Supérette El Amel")).toBeVisible();
 });
@@ -54,14 +57,13 @@ test("a new install without a licence: a refused key, a good one, then the setup
   await expect(page.getByRole("heading", { name: "Installation de DZBuild POS" })).toBeVisible();
 });
 
-test("a scanned sale in three taps, a tile sale with F12, a return with a manager's PIN, then the Z", async ({
+test("a scanned sale confirmed in one tap, a tile sale with Ctrl+Space, a return with a manager's PIN, then the Z", async ({
   page,
 }) => {
   await page.goto("/?e2e=shop");
   await signIn(page, CASHIER.name, CASHIER.pin);
   await expect(page.getByRole("combobox", { name: /Scanner ou rechercher/ })).toBeFocused();
   const ticket = page.getByRole("list", { name: "Ticket" });
-  const payment = page.getByRole("dialog", { name: "Encaissement" });
   const saleDone = page.getByRole("dialog", { name: "Vente encaissée" });
 
   const scanToLine = await scanCode(page, SEMOULE.code);
@@ -69,22 +71,17 @@ test("a scanned sale in three taps, a tile sale with F12, a return with a manage
   expect(scanToLine, "scan → line in the webview").toBeGreaterThan(0);
   expect(scanToLine, "scan → line in the webview").toBeLessThan(process.env.CI ? 150 : 50);
   await expect(ticket.getByText(SEMOULE.name)).toBeVisible();
-  // UX-038: the scanner reads the items, then three taps: Encaisser, Montant exact, Valider.
-  await page.getByRole("button", { name: /Encaisser/ }).click();
-  await payment.getByRole("button", { name: "Montant exact" }).click();
-  await payment.getByRole("button", { name: /Valider/ }).click();
+  // The scanner reads the items, then one tap confirms the sale in exact cash.
+  await page.getByRole("button", { name: /Confirmer la vente/ }).click();
   await expect(saleDone).toContainText("TK2026-C1-000001");
   await saleDone.getByRole("button", { name: /Nouvelle vente/ }).click();
 
-  // A tile, F12, the cash typed on the keyboard and Enter.
+  // A tile, then Ctrl+Space confirms it directly: exact cash, no change.
   await page.getByRole("button", { name: /Eau minérale/ }).click();
   await expect(ticket.getByText(/Eau minérale/)).toBeVisible();
-  await page.keyboard.press("F12");
-  await payment.getByLabel("Espèces").fill("100");
-  await expect(payment.getByRole("button", { name: /Valider/ })).toBeEnabled();
-  await page.keyboard.press("Enter");
+  await page.keyboard.press("Control+Space");
   await expect(saleDone).toContainText("TK2026-C1-000002");
-  await expect(saleDone.getByRole("status", { name: "Rendu" })).toContainText("55,00");
+  await expect(saleDone.getByRole("status", { name: "Rendu" })).toContainText("0,00");
   await saleDone.getByRole("button", { name: /Nouvelle vente/ }).click();
 
   // F8: the first ticket's barcode, one semolina back, the owner's PIN for the cashier's return.

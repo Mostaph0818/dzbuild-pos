@@ -124,6 +124,7 @@ describe("till hardware", () => {
       scale_read_stable: () => (stable ? weightFixture : Promise.reject({ code: "scale_unstable" })),
     });
     renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
+    await screen.findByLabelText("Scanner ou rechercher un produit");
     await userEvent.keyboard("{F11}");
     await userEvent.type(await screen.findByLabelText("Article à peser"), "Tom");
     await userEvent.click(await screen.findByRole("button", { name: /Tomates/ }));
@@ -167,6 +168,7 @@ describe("till hardware", () => {
   it("the live weight follows weight-changed in the panel", async () => {
     mockTill();
     renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
+    await screen.findByLabelText("Scanner ou rechercher un produit");
     await userEvent.keyboard("{F11}");
     expect(await screen.findByTestId("scale-weight")).toHaveTextContent("1,25");
     await act(() =>
@@ -222,6 +224,7 @@ describe("till hardware", () => {
   it("the customer display shows the weight while the panel is open", async () => {
     const { shown } = mockTill();
     renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
+    await screen.findByLabelText("Scanner ou rechercher un produit");
     await userEvent.keyboard("{F11}");
     await waitFor(() =>
       expect(shown.at(-1)).toMatchObject({ mode: "sale", total: 0, weight: { net: 1_250, stable: true } }),

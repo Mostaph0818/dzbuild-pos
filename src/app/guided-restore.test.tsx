@@ -35,7 +35,7 @@ const valid = {
   products: 512,
   customers: 37,
   lastActivityAt: 1_790_577_000_000,
-  owners: [{ id: "u1", displayName: "Amine" }],
+  owners: [{ id: "u1", displayName: "Amine", hasPin: true }],
 };
 
 const failure = (code: string) => ({

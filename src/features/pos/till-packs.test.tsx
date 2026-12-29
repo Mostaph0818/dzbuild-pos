@@ -12,6 +12,7 @@ import {
   serialsInStock,
   variantGrid,
 } from "@/test/fixtures-m8";
+import { saleDoneFixture } from "@/test/fixtures-m1";
 import { customerFixture } from "@/test/fixtures-m2";
 import { type Handler, mockCommands } from "@/test/render";
 import { renderM8 } from "@/test/render-m8";
@@ -144,7 +145,8 @@ describe("till pack extensions", () => {
     expect(calls).not.toContain("departments_list");
   });
 
-  it("asks the prescription of a controlled medicine before the payment", async () => {
+  it("asks the prescription of a controlled medicine before confirming, then finishes directly", async () => {
+    const created: unknown[] = [];
     till(["pharmacy"], {
       products_find_by_code: () => phoneScanHit(),
       pharmacy_product_get: ({ productId }) => ({
@@ -156,6 +158,10 @@ describe("till pack extensions", () => {
       }),
       pharmacy_equivalents: () => [],
       chifa_of_product: () => null,
+      sales_create: (args) => {
+        created.push(args);
+        return saleDoneFixture;
+      },
     });
     const user = userEvent.setup();
     await renderM8(<SaleScreen session={cashierTill().auth_session()} />);
@@ -167,18 +173,25 @@ describe("till pack extensions", () => {
     await user.type(within(form).getByLabelText("Date de l'ordonnance"), "2026-10-02");
     await user.type(within(form).getByLabelText("Patient"), "M. Haddad");
     await user.click(within(form).getByRole("button", { name: "Enregistrer et continuer" }));
-    expect(await screen.findByRole("dialog", { name: "Encaissement" })).toBeInTheDocument();
-    expect(useExtras.getState().prescriptions).toEqual([
-      {
-        line: 0,
-        prescriberName: "Dr Meziane",
-        prescriberRef: null,
-        prescriptionNo: null,
-        prescriptionDate: "2026-10-02",
-        patientName: "M. Haddad",
-        patientRef: null,
+    expect(await screen.findByRole("dialog", { name: "Vente encaissée" })).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
+    expect(created[0]).toMatchObject({
+      request: {
+        extras: {
+          prescriptions: [
+            {
+              line: 0,
+              prescriberName: "Dr Meziane",
+              prescriberRef: null,
+              prescriptionNo: null,
+              prescriptionDate: "2026-10-02",
+              patientName: "M. Haddad",
+              patientRef: null,
+            },
+          ],
+        },
       },
-    ]);
+    });
   });
 
   it("sells from the van of a round until the till goes back to the shop", async () => {
@@ -206,6 +219,7 @@ describe("till pack extensions", () => {
     });
     const user = userEvent.setup();
     await renderM8(<SaleScreen session={cashierTill().auth_session()} />);
+    await screen.findByRole("combobox", { name: /Scanner/ });
     await user.keyboard("{Escape}");
     await user.click(await screen.findByRole("button", { name: "Vendre depuis le camion" }));
     await user.click(await screen.findByRole("button", { name: /Camion 1/ }));
@@ -217,9 +231,14 @@ describe("till pack extensions", () => {
   });
 
   it("asks the buyer of a jewel when the ticket has no identified customer", async () => {
+    const created: unknown[] = [];
     till(["jewellery"], {
       products_find_by_code: () => phoneScanHit(),
       jewellery_piece_get: ({ productId }) => ({ productId, metal: "gold" }),
+      sales_create: (args) => {
+        created.push(args);
+        return saleDoneFixture;
+      },
     });
     const user = userEvent.setup();
     await renderM8(<SaleScreen session={cashierTill().auth_session()} />);
@@ -233,12 +252,19 @@ describe("till pack extensions", () => {
     await user.type(within(form).getByLabelText("Numéro"), "109870123");
     await user.type(within(form).getByLabelText("Adresse"), "12 rue Larbi Ben M'hidi, Oran");
     await user.click(within(form).getByRole("button", { name: "Continuer" }));
-    expect(await screen.findByRole("dialog", { name: "Encaissement" })).toBeInTheDocument();
-    expect(useExtras.getState().buyer).toEqual({
-      name: "Nadia Ouali",
-      idKind: "cni",
-      idNumber: "109870123",
-      address: "12 rue Larbi Ben M'hidi, Oran",
+    expect(await screen.findByRole("dialog", { name: "Vente encaissée" })).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
+    expect(created[0]).toMatchObject({
+      request: {
+        extras: {
+          buyer: {
+            name: "Nadia Ouali",
+            idKind: "cni",
+            idNumber: "109870123",
+            address: "12 rue Larbi Ben M'hidi, Oran",
+          },
+        },
+      },
     });
   });
 

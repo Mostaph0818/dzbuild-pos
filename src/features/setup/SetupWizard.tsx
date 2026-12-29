@@ -1,4 +1,4 @@
-import { type FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { PinInput } from "@/components/pin-pad";
 import { RadioCards } from "@/components/radio-cards";
@@ -34,17 +34,10 @@ import { PrinterStep } from "./PrinterStep";
 import { ScaleStep } from "./ScaleStep";
 import { TemplateStep } from "./TemplateStep";
 
-const STEP_KEYS = [
-  "setup:steps.language",
-  "setup:steps.shop",
-  "setup:steps.owner",
-  "setup:steps.printer",
-] as const;
+type Step = "language" | "shop" | "owner" | "hardware" | "printer" | "scale";
 
-/** The shop and its owner exist from this step on: there is no way back. */
-const PRINTER_STEP = 3;
-/** ONB-009: after the printer, for the activities that weigh (`SCALE_ACTIVITIES`). */
-const SCALE_STEP = 4;
+/** The shop and its owner exist from the hardware step on: there is no way back. */
+const CREATED_STEPS: readonly Step[] = ["hardware", "printer", "scale"];
 
 export interface ShopDraft {
   shopName: string;
@@ -57,6 +50,8 @@ export interface ShopDraft {
 
 export interface OwnerDraft {
   ownerName: string;
+  /** The owner's choice: protect the account with a PIN, or sign in with no code. */
+  usePin: boolean;
   pin: string;
   pinConfirm: string;
 }
@@ -71,7 +66,7 @@ export function validateShop(shop: ShopDraft): Errors {
 }
 
 export function validateOwner(owner: OwnerDraft): Errors {
-  const errors: Errors = { ...pinErrors(owner.pin, owner.pinConfirm) };
+  const errors: Errors = owner.usePin ? { ...pinErrors(owner.pin, owner.pinConfirm) } : {};
   if (!owner.ownerName.trim()) errors.ownerName = "validation:required";
   return errors;
 }
@@ -91,12 +86,28 @@ export function SetupWizard() {
   const finish = useFinishSetup();
   const saveHardware = useSaveHardware();
   const openLink = useOpenLink();
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState<Step>("language");
   // A new shop, or a till of a shop whose main PC already runs on this network (LAN-001).
   const [mode, setMode] = useState<"new" | "join">("new");
   const [joining, setJoining] = useState(false);
-  // The shop and its owner exist from the printer step on: hardware_get needs the owner signed in.
-  const hardware = useHardwareConfig(step >= PRINTER_STEP);
+  // The shop and its owner exist from the hardware step on: hardware_get needs the owner signed in.
+  const hardware = useHardwareConfig(CREATED_STEPS.includes(step));
+  // What this PC has, as the owner answers on the hardware step (yes until they say no;
+  // hardware already configured on this PC also defaults to yes, seeded below).
+  const [presence, setPresence] = useState({ printer: true, drawer: true });
+  const presenceTouched = useRef(false);
+  useEffect(() => {
+    const data = hardware.data;
+    if (!data || presenceTouched.current) return;
+    setPresence({
+      printer: (data.printers?.length ?? 0) > 0 || data.hasPrinter !== false,
+      drawer: data.drawer?.kind === "serial" || data.hasDrawer !== false,
+    });
+  }, [hardware.data]);
+  const answerPresence = (next: { printer: boolean; drawer: boolean }) => {
+    presenceTouched.current = true;
+    setPresence(next);
+  };
   const [printer, setPrinter] = useState<PrinterConfig | null>(null);
   // The scale chosen in the scale step; `undefined` until the owner touches it.
   const [scale, setScale] = useState<ScaleConfig | null | undefined>(undefined);
@@ -108,12 +119,19 @@ export function SetupWizard() {
     wilaya: "",
     phone: "",
   });
-  const [owner, setOwner] = useState<OwnerDraft>({ ownerName: "", pin: "", pinConfirm: "" });
+  const [owner, setOwner] = useState<OwnerDraft>({ ownerName: "", usePin: true, pin: "", pinConfirm: "" });
   const [errors, setErrors] = useState<Errors>({});
-  const steps: readonly string[] = SCALE_ACTIVITIES.includes(shop.activity)
-    ? [...STEP_KEYS, "setup:steps.scale"]
-    : STEP_KEYS;
-  const last = steps.length - 1;
+  const steps: readonly Step[] = [
+    "language",
+    "shop",
+    "owner",
+    "hardware",
+    // No printer: no printer step at all. ONB-009: the scale, for activities that weigh.
+    ...(presence.printer ? (["printer"] as const) : []),
+    ...(SCALE_ACTIVITIES.includes(shop.activity) ? (["scale"] as const) : []),
+  ];
+  const stepIndex = Math.max(0, steps.indexOf(step));
+  const last = steps[steps.length - 1];
   const errorOf = useFieldError(errors);
   const scaleDraft: HardwareConfig = {
     ...(hardware.data ?? {}),
@@ -122,21 +140,25 @@ export function SetupWizard() {
 
   const goBack = () => {
     setErrors({});
-    setStep((current) => Math.max(0, current - 1));
+    setStep(steps[Math.max(0, stepIndex - 1)] ?? "language");
   };
-  /** Saves the printer and the scale the owner chose (if any), then opens the app. */
+  const goNext = () => setStep(steps[Math.min(steps.length - 1, stepIndex + 1)] ?? step);
+  /** Saves the hardware answers (and the printer/scale chosen, if any), then opens the app. */
   const saveAndFinish = (withScale: boolean) => {
     const scaleChosen = withScale && scale !== undefined;
-    if (!printer && !scaleChosen) {
+    // hardware.json belongs to the PC and may outlive a reinstall: keep what it already
+    // holds. Unreadable, it is left alone rather than overwritten with just the answers.
+    const current = hardware.data;
+    if (!current) {
       finish();
       return;
     }
-    // hardware.json belongs to the PC and may outlive a reinstall: keep what it already holds.
-    const current = hardware.data ?? {};
     saveHardware.mutate(
       {
         ...current,
-        ...(printer
+        hasPrinter: presence.printer,
+        hasDrawer: presence.drawer,
+        ...(presence.printer && printer
           ? {
               printers: [...(current.printers ?? []).filter((p) => p.id !== printer.id), printer],
               receiptPrinterId: printer.id,
@@ -147,17 +169,17 @@ export function SetupWizard() {
       { onSuccess: finish },
     );
   };
-  /** "Passer": the printer step goes on to the scale without a printer; the last step ends. */
+  /** "Passer": the printer step goes on without a printer; the scale step ends without it. */
   const skip = () => {
-    if (step === PRINTER_STEP && step < last) {
+    if (step === "printer") {
       setPrinter(null);
-      setStep(SCALE_STEP);
-    } else if (step === PRINTER_STEP) finish();
-    else saveAndFinish(false);
+      if (step === last) saveAndFinish(false);
+      else goNext();
+    } else saveAndFinish(false);
   };
   const onSubmit = (event: FormEvent) => {
     event.preventDefault();
-    if (step === 0 && mode === "join") {
+    if (step === "language" && mode === "join") {
       setJoining(true);
       return;
     }
@@ -165,14 +187,14 @@ export function SetupWizard() {
       saveAndFinish(true);
       return;
     }
-    if (step === PRINTER_STEP) {
-      setStep(SCALE_STEP);
+    if (step === "hardware" || step === "printer") {
+      goNext();
       return;
     }
-    const found = step === 1 ? validateShop(shop) : step === 2 ? validateOwner(owner) : {};
+    const found = step === "shop" ? validateShop(shop) : step === "owner" ? validateOwner(owner) : {};
     setErrors(found);
     if (Object.keys(found).length > 0) return;
-    if (step === 2) {
+    if (step === "owner") {
       const phone = toAsciiDigits(shop.phone.trim());
       complete.mutate(
         {
@@ -184,13 +206,13 @@ export function SetupWizard() {
           wilaya: shop.wilaya === "" ? null : shop.wilaya,
           phone: phone === "" ? null : phone,
           ownerName: owner.ownerName.trim(),
-          ownerPin: owner.pin,
+          ownerPin: owner.usePin ? owner.pin : null,
         },
-        { onSuccess: () => setStep(PRINTER_STEP) },
+        { onSuccess: () => setStep("hardware") },
       );
       return;
     }
-    setStep((current) => current + 1);
+    goNext();
   };
 
   if (joining) {
@@ -215,8 +237,8 @@ export function SetupWizard() {
         noValidate
         onSubmit={onSubmit}
         onKeyDown={(event) => {
-          // the shop exists from the printer step on: there is no way back
-          if (event.key === "Escape" && step > 0 && step < PRINTER_STEP) goBack();
+          // the shop exists from the hardware step on: there is no way back
+          if (event.key === "Escape" && (step === "shop" || step === "owner")) goBack();
         }}
         className="mx-auto flex max-w-2xl flex-col gap-6"
       >
@@ -230,30 +252,30 @@ export function SetupWizard() {
             role="progressbar"
             aria-valuemin={1}
             aria-valuemax={steps.length}
-            aria-valuenow={step + 1}
-            aria-label={t("setup:progress", { step: step + 1, total: steps.length })}
+            aria-valuenow={stepIndex + 1}
+            aria-label={t("setup:progress", { step: stepIndex + 1, total: steps.length })}
             className="h-2 overflow-hidden rounded-full bg-surface-2"
           >
             <div
               className="h-full bg-brand transition-all"
-              style={{ inlineSize: `${((step + 1) / steps.length) * 100}%` }}
+              style={{ inlineSize: `${((stepIndex + 1) / steps.length) * 100}%` }}
             />
           </div>
           <ol className="flex justify-between text-sm text-ink-2">
-            {steps.map((key, index) => (
+            {steps.map((name, index) => (
               <li
-                key={key}
-                aria-current={index === step ? "step" : undefined}
-                className={cn(index === step && "font-bold text-ink")}
+                key={name}
+                aria-current={index === stepIndex ? "step" : undefined}
+                className={cn(index === stepIndex && "font-bold text-ink")}
               >
-                {t(key)}
+                {t(`setup:steps.${name}`)}
               </li>
             ))}
           </ol>
         </div>
 
         <Card>
-          {step === 0 ? (
+          {step === "language" ? (
             <fieldset className="flex flex-col gap-4">
               <legend className="text-2xl font-bold">{t("setup:language.title")}</legend>
               <p className="text-ink-2">{t("setup:language.hint")}</p>
@@ -292,7 +314,7 @@ export function SetupWizard() {
             </fieldset>
           ) : null}
 
-          {step === 1 ? (
+          {step === "shop" ? (
             <fieldset className="flex flex-col gap-4">
               <legend className="text-2xl font-bold">{t("setup:shop.title")}</legend>
               <Field id="shop-name" label={t("setup:shop.name")} error={errorOf("shopName")}>
@@ -353,7 +375,7 @@ export function SetupWizard() {
             </fieldset>
           ) : null}
 
-          {step === 2 ? (
+          {step === "owner" ? (
             <fieldset className="flex flex-col gap-4">
               <legend className="text-2xl font-bold">{t("setup:owner.title")}</legend>
               <p className="text-ink-2">{t("setup:owner.hint")}</p>
@@ -366,31 +388,70 @@ export function SetupWizard() {
                   onChange={(event) => setOwner({ ...owner, ownerName: event.target.value })}
                 />
               </Field>
-              <div className="grid gap-4 sm:grid-cols-2">
-                <Field id="owner-pin" label={t("setup:owner.pin")} error={errorOf("pin")}>
-                  <PinInput
-                    id="owner-pin"
-                    value={owner.pin}
-                    onChange={(pin) => setOwner({ ...owner, pin })}
-                  />
-                </Field>
-                <Field
-                  id="owner-pin-confirm"
-                  label={t("setup:owner.pinConfirm")}
-                  error={errorOf("pinConfirm")}
-                >
-                  <PinInput
+              <RadioCards
+                legend={t("setup:owner.usePin")}
+                name="owner-use-pin"
+                value={owner.usePin ? "yes" : "no"}
+                onChange={(choice) => setOwner({ ...owner, usePin: choice === "yes" })}
+                options={[
+                  { value: "yes", label: t("setup:owner.usePinYes") },
+                  { value: "no", label: t("setup:owner.usePinNo"), hint: t("setup:owner.usePinNoHint") },
+                ]}
+              />
+              {owner.usePin ? (
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <Field id="owner-pin" label={t("setup:owner.pin")} error={errorOf("pin")}>
+                    <PinInput
+                      id="owner-pin"
+                      value={owner.pin}
+                      onChange={(pin) => setOwner({ ...owner, pin })}
+                    />
+                  </Field>
+                  <Field
                     id="owner-pin-confirm"
-                    value={owner.pinConfirm}
-                    onChange={(pinConfirm) => setOwner({ ...owner, pinConfirm })}
-                  />
-                </Field>
-              </div>
+                    label={t("setup:owner.pinConfirm")}
+                    error={errorOf("pinConfirm")}
+                  >
+                    <PinInput
+                      id="owner-pin-confirm"
+                      value={owner.pinConfirm}
+                      onChange={(pinConfirm) => setOwner({ ...owner, pinConfirm })}
+                    />
+                  </Field>
+                </div>
+              ) : null}
             </fieldset>
           ) : null}
 
-          {step === PRINTER_STEP ? <PrinterStep printer={printer} onChange={setPrinter} /> : null}
-          {step === SCALE_STEP ? (
+          {step === "hardware" ? (
+            <fieldset className="flex flex-col gap-4">
+              <legend className="text-2xl font-bold">{t("setup:hardware.title")}</legend>
+              <p className="text-ink-2">{t("setup:hardware.hint")}</p>
+              <RadioCards
+                legend={t("setup:hardware.printer")}
+                name="has-printer"
+                value={presence.printer ? "yes" : "no"}
+                onChange={(choice) => answerPresence({ ...presence, printer: choice === "yes" })}
+                options={[
+                  { value: "yes", label: t("common:answers.yes") },
+                  { value: "no", label: t("common:answers.no") },
+                ]}
+              />
+              <RadioCards
+                legend={t("setup:hardware.drawer")}
+                name="has-drawer"
+                value={presence.drawer ? "yes" : "no"}
+                onChange={(choice) => answerPresence({ ...presence, drawer: choice === "yes" })}
+                options={[
+                  { value: "yes", label: t("common:answers.yes") },
+                  { value: "no", label: t("common:answers.no") },
+                ]}
+              />
+            </fieldset>
+          ) : null}
+
+          {step === "printer" ? <PrinterStep printer={printer} onChange={setPrinter} /> : null}
+          {step === "scale" ? (
             <ScaleStep config={scaleDraft} onChange={(next) => setScale(next.scale ?? null)} />
           ) : null}
         </Card>
@@ -423,7 +484,7 @@ export function SetupWizard() {
         {/* Finding 22: the way on is always in view on a 1024x768 screen (sticky), before the
             other first-screen choices. */}
         <div className="sticky bottom-[var(--osk-inset,0px)] z-10 flex justify-end gap-2 bg-bg py-2">
-          {step > 0 && step < PRINTER_STEP ? (
+          {step === "shop" || step === "owner" ? (
             <Button
               variant="outline"
               onClick={goBack}
@@ -433,13 +494,13 @@ export function SetupWizard() {
               {t("common:actions.back")}
             </Button>
           ) : null}
-          {step >= PRINTER_STEP ? (
+          {step === "printer" || step === "scale" ? (
             <Button variant="ghost" disabled={saveHardware.isPending} onClick={skip}>
-              {step === SCALE_STEP
+              {step === "scale"
                 ? t("packs:scale.skip")
-                : step < last
-                  ? t("setup:skip")
-                  : t("setup:printer.skip")}
+                : step === last
+                  ? t("setup:printer.skip")
+                  : t("setup:skip")}
             </Button>
           ) : null}
           <Button
@@ -449,14 +510,15 @@ export function SetupWizard() {
             disabled={
               complete.isPending ||
               saveHardware.isPending ||
-              ((printer !== null || scale !== undefined) && hardware.isLoading)
+              // the answers are saved next to what hardware.json already holds: wait for it
+              (step === last && hardware.isLoading)
             }
           >
             {step === last ? t("setup:finish") : t("common:actions.next")}
           </Button>
         </div>
 
-        {step === 0 ? <FirstScreenOptions mode={mode} /> : null}
+        {step === "language" ? <FirstScreenOptions mode={mode} /> : null}
       </form>
     </div>
   );

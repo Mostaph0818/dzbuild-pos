@@ -164,6 +164,7 @@ interface FakeState {
   documents: Document[];
   counters: { ticket: number; returnNote: number; z: number };
   license: LicenseStatus;
+  hardware: HardwareConfig;
 }
 
 /** A fresh install: no printer, a scanner in US keyboard emulation. */
@@ -406,6 +407,7 @@ export function createFakeBackend(mode: FakeMode, { lang = "fr", activity }: Fak
       roleNameFr: ownerSession.roleNameFr,
       roleNameEn: ownerSession.roleNameEn,
       lang,
+      hasPin: true,
     },
     session: { ...ownerSession, lang },
     pin: "2580",
@@ -419,6 +421,7 @@ export function createFakeBackend(mode: FakeMode, { lang = "fr", activity }: Fak
       roleNameFr: cashierSession.roleNameFr,
       roleNameEn: cashierSession.roleNameEn,
       lang,
+      hasPin: true,
     },
     session: { ...cashierSession, lang },
     pin: "4826",
@@ -442,6 +445,7 @@ export function createFakeBackend(mode: FakeMode, { lang = "fr", activity }: Fak
     documents: [],
     counters: { ticket: 0, returnNote: 0, z: 0 },
     license: mode === "unlicensed" ? unlicensedStatus : mode === "expired" ? expiredStatus : activeStatus,
+    hardware: { ...HARDWARE },
   };
 
   const userOf = (id: string): FakeUser | undefined => state.users.find((u) => u.tile.id === id);
@@ -815,9 +819,14 @@ export function createFakeBackend(mode: FakeMode, { lang = "fr", activity }: Fak
     const session: Session = { ...ownerSession, displayName: input.ownerName, lang: input.lang };
     state.users = [
       {
-        tile: { ...owner.tile, displayName: input.ownerName, lang: input.lang },
-        session,
-        pin: input.ownerPin,
+        tile: {
+          ...owner.tile,
+          displayName: input.ownerName,
+          lang: input.lang,
+          hasPin: input.ownerPin !== null && input.ownerPin !== "",
+        },
+        session: { ...session, hasPin: input.ownerPin !== null && input.ownerPin !== "" },
+        pin: input.ownerPin ?? "",
       },
     ];
     state.settings["ui.login_lang"] = input.lang;
@@ -966,7 +975,10 @@ export function createFakeBackend(mode: FakeMode, { lang = "fr", activity }: Fak
         state.settings[String(args.key)] = args.value;
         return args.value;
       case "hardware_get":
-        return HARDWARE;
+        return state.hardware;
+      case "hardware_save":
+        state.hardware = args.config as HardwareConfig;
+        return state.hardware;
       // The wizard's scale step (M8): no COM port and no device on the fake PC.
       case "hardware_discover":
         return [] satisfies Discovered[];

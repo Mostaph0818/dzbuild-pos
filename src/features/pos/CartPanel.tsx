@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 import { type DraftLine } from "./cart-store";
 import type { PricedCartLine } from "./use-cart-preview";
 
-/** End column (spec §10.5): lines, totals, the amount-due band, the pay button and the POS
+/** End column (spec §10.5): lines, totals, the amount-due band, the confirm-sale button and the POS
  * buttons. Every figure comes from the backend's preview; before it answers, a line shows "…". */
 export function CartPanel({
   lines,
@@ -25,7 +25,7 @@ export function CartPanel({
   onSelect,
   onEdit,
   onApproval,
-  payButton,
+  confirmButton,
   actions,
   banner,
   customer,
@@ -42,7 +42,7 @@ export function CartPanel({
   onSelect: (index: number) => void;
   onEdit: (index: number) => void;
   onApproval: () => void;
-  payButton?: ReactNode;
+  confirmButton?: ReactNode;
   actions: ReactNode;
   banner?: ReactNode;
   /** The ticket's customer (F3), under the title. */
@@ -224,7 +224,7 @@ export function CartPanel({
         />
       </div>
       <div className="flex flex-col gap-2 p-3">
-        {payButton}
+        {confirmButton}
         <div className="grid grid-cols-3 gap-2">{actions}</div>
       </div>
     </aside>

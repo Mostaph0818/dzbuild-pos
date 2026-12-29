@@ -197,6 +197,9 @@
     "ctrlS": "Ctrl+S",
     "ctrlD": "Ctrl+D",
     "ctrlN": "Ctrl+N",
+    "ctrlSpace": "Ctrl+مسافة",
+    "ctrlPlus": "Ctrl+زائد",
+    "ctrlDelete": "Ctrl+Del",
     "ctrlDigit": "Ctrl+{{digit}}"
   },
   "units": { "sizeMb": "{{value}} ميغابايت", "sizeGb": "{{value}} غ.ب", "sizeMbWhole": "{{value}} م.ب" },

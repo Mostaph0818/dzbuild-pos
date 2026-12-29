@@ -76,6 +76,8 @@ export const commands = {
 	roleNameFr: string,
 	roleNameEn: string,
 	isOwner: boolean,
+	/**  False only for an owner who chose no PIN: PIN-confirmation dialogs ask nothing. */
+	hasPin: boolean,
 	lang: Lang,
 	permissions: Permission[],
 	discountLimitBp: number,
@@ -3503,7 +3505,8 @@ export type FirstRunInput = {
 	wilaya: string | null,
 	phone: string | null,
 	ownerName: string,
-	ownerPin: string,
+	/**  `None` (or empty): the owner chose no PIN and signs in straight from their tile. */
+	ownerPin: string | null,
 };
 
 /**  Fiscal thresholds and forms (M3). */
@@ -3704,6 +3707,17 @@ export type HardwareConfig = {
 	scale?: ScaleConfig | null,
 	display?: DisplayConfig,
 	drawer?: DrawerConfig,
+	/**
+	 *  Whether this PC has a (receipt) printer, as answered at setup. `None` = never
+	 *  asked (a config from before the question, or hardware already configured):
+	 *  the UI then shows the printer UI, as it always did. `Some(false)` hides it.
+	 */
+	hasPrinter?: boolean | null,
+	/**
+	 *  Whether this PC has an automatic cash drawer, as answered at setup. `None`
+	 *  behaves like `has_printer`'s: shown. `Some(false)` hides the drawer UI.
+	 */
+	hasDrawer?: boolean | null,
 	/**  Printer id → Windows driver name when last saved (HW-009 "printer doctor"). */
 	driverNames?: { [key in string]: string },
 	/**  A4/A5 documents (M3): the Windows printer, paper and copies per kind. */
@@ -5190,6 +5204,8 @@ export type OverrideInput = {
 export type OwnerTile = {
 	id: string,
 	displayName: string,
+	/**  False for an owner who chose no PIN: restoring asks them nothing to type. */
+	hasPin: boolean,
 };
 
 export type OwnerType = "customer_order" | "service_ticket";
@@ -7725,6 +7741,8 @@ export type Session = {
 	roleNameFr: string,
 	roleNameEn: string,
 	isOwner: boolean,
+	/**  False only for an owner who chose no PIN: PIN-confirmation dialogs ask nothing. */
+	hasPin: boolean,
 	lang: Lang,
 	permissions: Permission[],
 	discountLimitBp: number,
@@ -9082,6 +9100,8 @@ export type User = {
 	roleNameEn: string,
 	isOwner: boolean,
 	lang: Lang,
+	/**  False only for an owner who chose no PIN at first run. */
+	hasPin: boolean,
 	active: boolean,
 	discountLimitBp: number,
 	lastLoginAt: number | null,
@@ -9096,6 +9116,11 @@ export type UserTile = {
 	roleNameFr: string,
 	roleNameEn: string,
 	lang: Lang,
+	/**
+	 *  False only for an owner who chose no PIN at first run: the login screen signs
+	 *  them in straight from the tile, with no PIN pad.
+	 */
+	hasPin: boolean,
 };
 
 export type UserUpdate = {

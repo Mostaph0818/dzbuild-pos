@@ -1,4 +1,4 @@
-/** What "Encaisser" asks before the payment dialog, in this order (M8): the serials of the lines
+/** What confirming the sale asks first, in this order (M8): the serials of the lines
  * still short of them (SAL-025), the register entries of the controlled medicines (pharmacy), the
  * buyer of the precious-metal pieces when the customer's file does not hold the identity
  * (jeweller register). Each is a dialog completed or cancelled. */

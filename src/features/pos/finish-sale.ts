@@ -15,7 +15,11 @@ type Run = <T>(action: () => Promise<T>) => Promise<T>;
 /** Whether the receipt prints when the cashier did not choose (SAL-052): the shop's default, and
  * never without a receipt printer. */
 export function receiptByDefault(hardware: HardwareConfig | undefined): boolean {
-  return Boolean(hardware?.receiptPrinterId) && (hardware?.receipt?.printByDefault ?? true);
+  return (
+    hardware?.hasPrinter !== false &&
+    Boolean(hardware?.receiptPrinterId) &&
+    (hardware?.receipt?.printByDefault ?? true)
+  );
 }
 
 /** What Valider sends. */
@@ -34,8 +38,9 @@ export interface FinishInput {
 /**
  * Valider: the till's cart and the tenders go to `sales_create` (or `returns_exchange`, or the
  * pack flow's `onPay`) under the manager's approval when the backend asks for one (`run`). The
- * payment dialog and the till's "one method" checkout both finish a sale through here, so the
- * extras, the payment types and the approval are the same whichever way it was paid.
+ * payment dialog (the other flows) and the sale screen's direct confirmation both finish a
+ * sale through here, so the extras, the payment types and the approval are the same whichever
+ * way it was paid.
  * Resolves the `Done` to show, if any; rejects with the backend's error (or the approval's
  * cancellation).
  */

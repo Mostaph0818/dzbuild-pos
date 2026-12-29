@@ -590,7 +590,7 @@ pub(crate) fn first_run_as(activity: pos_core::company::ShopActivity) -> TestSho
             wilaya: Some("16".into()),
             phone: None,
             owner_name: "Amine Benali".into(),
-            owner_pin: OWNER_PIN.into(),
+            owner_pin: Some(OWNER_PIN.into()),
         },
     )
     .unwrap();

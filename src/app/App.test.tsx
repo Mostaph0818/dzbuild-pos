@@ -37,7 +37,8 @@ const supplierHit: SupplierHit = {
   archived: false,
 };
 
-/** Whoever sells lands on the sale screen; its closed-till page leads to the back office. */
+/** Whoever sells lands on the sale screen; in these shell tests its session cannot open
+ * (`cash_open_session` refuses), so the closed-till page leads to the back office. */
 async function toBackOffice(user: ReturnType<typeof userEvent.setup>) {
   await user.click(await screen.findByRole("button", { name: "Retour au menu" }));
 }
@@ -56,6 +57,7 @@ function mockApp(extra: Record<string, Handler> = {}) {
     settings_set: ({ value }) => value,
     datapack_get: () => packFixture,
     cash_current: () => null,
+    cash_open_session: () => Promise.reject({ code: "cash_session_closed" }),
     hardware_get: () => ({
       version: 1,
       printers: [],
@@ -133,7 +135,9 @@ describe("App", () => {
     const user = userEvent.setup();
     render(<App />);
     // After every sign-in (an idle lock too), the till, never the "coming soon" dashboard.
+    // Its session cannot open here, so the closed till is what shows.
     expect(await screen.findByText("La caisse est fermée")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Ouvrir la caisse" })).toBeNull();
     await toBackOffice(user);
     const nav = await screen.findByRole("navigation", { name: "Menu principal" });
     expect(within(nav).getByRole("link", { name: "Vendre" })).toBeInTheDocument();

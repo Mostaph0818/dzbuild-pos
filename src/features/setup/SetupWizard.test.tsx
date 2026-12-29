@@ -80,6 +80,10 @@ describe("SetupWizard", () => {
         ownerPin: "2580",
       },
     });
+    // the hardware questions come before the printer step, both answered yes by default
+    expect(await screen.findByText("Votre matériel")).toBeInTheDocument();
+    for (const oui of screen.getAllByRole("radio", { name: "Oui" })) expect(oui).toBeChecked();
+    await user.click(screen.getByRole("button", { name: "Suivant" }));
     expect(await screen.findByText("Imprimante de tickets")).toBeInTheDocument();
     // a supérette's last step is the scale: the free note waits for it
     expect(screen.queryByText(/gratuit pour toujours/)).toBeNull();
@@ -98,6 +102,8 @@ describe("SetupWizard", () => {
     await user.click(screen.getByRole("button", { name: "Terminer et ouvrir le logiciel" }));
     await waitFor(() => expect(saved).toHaveLength(1));
     expect(saved[0]).toMatchObject({
+      hasPrinter: true,
+      hasDrawer: true,
       receiptPrinterId: expect.any(String),
       printers: [{ name: "Caisse 1", transport: { kind: "windows", printerName: "XP-80C" } }],
     });
@@ -127,6 +133,7 @@ describe("SetupWizard", () => {
         },
         scanner: { layout: "us" },
       }),
+      hardware_save: ({ config }) => config,
     });
     const user = userEvent.setup();
     const { client } = renderWithProviders(<SetupWizard />);
@@ -147,10 +154,12 @@ describe("SetupWizard", () => {
     await user.click(screen.getByRole("button", { name: "dzbuild.com/register" }));
     await waitFor(() => expect(opened).toEqual(["dzbuild_register"]));
     await user.click(screen.getByRole("button", { name: "Passer pour l'instant" }));
-    expect(client.getQueryData(["setup", "status"])).toMatchObject({ completed: true, hasOwner: true });
+    await waitFor(() =>
+      expect(client.getQueryData(["setup", "status"])).toMatchObject({ completed: true, hasOwner: true }),
+    );
   });
 
-  it("blocks empty names, weak and different PINs", async () => {
+  it("blocks empty names and different PINs, but accepts a simple PIN", async () => {
     mockCommands({ datapack_get: () => packFixture });
     const user = userEvent.setup();
     renderWithProviders(<SetupWizard />);
@@ -163,9 +172,8 @@ describe("SetupWizard", () => {
     await user.type(screen.getByLabelText("Code PIN (4 à 8 chiffres)"), "1234");
     await user.type(screen.getByLabelText("Retapez le code PIN"), "1243");
     await user.click(screen.getByRole("button", { name: "Suivant" }));
-    expect(
-      screen.getByText("Ce code PIN est trop facile à deviner (comme 1111 ou 1234)."),
-    ).toBeInTheDocument();
+    // 1234 is the owner's choice to make: only the mismatch blocks
+    expect(screen.queryByText(/trop facile/)).toBeNull();
     expect(screen.getByText("Les deux codes PIN sont différents. Retapez-les.")).toBeInTheDocument();
   });
 
@@ -285,9 +293,57 @@ describe("SetupWizard", () => {
     await fillOwner(user, undefined, "Boucherie");
     await waitFor(() => expect(received).toHaveLength(1));
     expect(received[0]).toMatchObject({ input: { activity: "butcher" } });
+    expect(await screen.findByText("Votre matériel")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Suivant" }));
     expect(await screen.findByText("Imprimante de tickets")).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Passer" }));
     expect(await screen.findByRole("heading", { name: "Balance" })).toBeInTheDocument();
+  });
+
+  it("lets the owner skip the PIN and say no printer, no drawer", async () => {
+    const received: unknown[] = [];
+    const saved: unknown[] = [];
+    mockCommands({
+      datapack_get: () => packFixture,
+      packs_templates: () => templateInfos(),
+      setup_complete_first_run: (args) => {
+        received.push(args);
+        return { ...ownerSession, hasPin: false };
+      },
+      hardware_get: () => hardwareConfig(),
+      hardware_save: ({ config }) => {
+        saved.push(config);
+        return config;
+      },
+    });
+    const user = userEvent.setup();
+    const { client } = renderWithProviders(<SetupWizard />);
+    client.setQueryData(["setup", "status"], {
+      completed: false,
+      hasOwner: false,
+      terminalCode: "C1",
+      loginLang: "fr",
+    });
+    await user.click(screen.getByRole("button", { name: "Suivant" }));
+    await user.type(screen.getByLabelText("Nom de la boutique"), "El Amel");
+    await user.click(screen.getByRole("button", { name: "Suivant" }));
+    await user.type(screen.getByLabelText("Votre nom"), "Amine");
+    await user.click(screen.getByRole("radio", { name: /Non, sans code PIN/ }));
+    expect(screen.queryByLabelText("Code PIN (4 à 8 chiffres)")).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Suivant" }));
+    await waitFor(() => expect(received).toHaveLength(1));
+    expect(received[0]).toMatchObject({ input: { ownerPin: null } });
+    expect(await screen.findByText("Votre matériel")).toBeInTheDocument();
+    const noes = screen.getAllByRole("radio", { name: "Non" });
+    await user.click(noes[0] as HTMLElement);
+    await user.click(noes[1] as HTMLElement);
+    await user.click(screen.getByRole("button", { name: "Suivant" }));
+    // no printer step at all: a supérette goes straight to the scale
+    expect(screen.queryByText("Imprimante de tickets")).toBeNull();
+    expect(await screen.findByRole("heading", { name: "Balance" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Terminer et ouvrir le logiciel" }));
+    await waitFor(() => expect(saved).toHaveLength(1));
+    expect(saved[0]).toMatchObject({ hasPrinter: false, hasDrawer: false });
   });
 
   it("lists the ready templates first, each with its till screen and modules", async () => {
@@ -330,8 +386,10 @@ async function fillOwner(user: UserEvent, phone?: string, activity?: string) {
   await user.click(screen.getByRole("button", { name: "Suivant" }));
 }
 
-/** Up to the printer step, with valid answers. */
+/** Up to the printer step, with valid answers (hardware questions left at yes/yes). */
 async function fillUpToPrinter(user: UserEvent, phone?: string, activity?: string) {
   await fillOwner(user, phone, activity);
+  expect(await screen.findByText("Votre matériel")).toBeInTheDocument();
+  await user.click(screen.getByRole("button", { name: "Suivant" }));
   expect(await screen.findByText("Imprimante de tickets")).toBeInTheDocument();
 }

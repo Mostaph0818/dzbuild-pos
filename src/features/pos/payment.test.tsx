@@ -1,9 +1,12 @@
-import { emit } from "@tauri-apps/api/event";
 import { cleanup, configure, fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { App } from "@/app/App";
 import { useCart } from "@/features/pos/cart-store";
+import { useCommitDone } from "@/features/pos/finish-sale";
+import { PaymentDialog } from "@/features/pos/PaymentDialog";
+import type { Done } from "@/features/pos/PosDialogs";
+import { SaleDoneDialog } from "@/features/pos/SaleDoneDialog";
 import { setLanguage } from "@/lib/i18n";
 import { cashierSession, companyFixture, ownerTile, settingsValues } from "@/test/fixtures";
 import { activeStatus } from "@/test/fixtures-m9";
@@ -18,17 +21,12 @@ import {
   scanHitFixture,
   taxRatesFixture,
 } from "@/test/fixtures-m1";
-import { type Handler, mockCommands } from "@/test/render";
-import { render } from "@testing-library/react";
-import { scanUntilLooked } from "@/test/scan";
+import { type Handler, mockCommands, renderWithProviders } from "@/test/render";
 
 // The whole app renders here, and a parallel Rust build on the same PC can slow it down past the
 // 3 s of the other suites: these waits get 10 s, and each test 30 s.
 configure({ asyncUtilTimeout: 10_000 });
 vi.setConfig({ testTimeout: 30_000 });
-
-/** The codes the screen asked the backend for (see `scanUntilLooked`). */
-let lookups = 0;
 
 const printer = {
   version: 1,
@@ -92,24 +90,32 @@ function mockSale(extra: Record<string, Handler> = {}) {
     catalog_price_levels_list: () => priceLevelsFixture,
     catalog_tax_rates_list: () => taxRatesFixture,
     products_grid: () => productHitsFixture,
-    products_find_by_code: () => {
-      lookups += 1;
-      return { ...scanHitFixture, packQty: 2_000 };
-    },
+    products_find_by_code: () => ({ ...scanHitFixture, packQty: 2_000 }),
     sales_held: () => [],
     sales_preview: preview,
     ...extra,
   });
 }
 
+/** The payment dialog as the flows that still use it mount it (a repair pickup, an order
+ * served, a table ticket): the sale screen itself confirms directly and never opens it.
+ * Two milks are in the cart, as a scan would have left them. */
+function PaymentHarness() {
+  const [done, setDone] = useState<Done | null>(null);
+  const [open, setOpen] = useState(true);
+  const commitDone = useCommitDone(setDone);
+  if (done) return <SaleDoneDialog done={done} onNewSale={() => setDone(null)} />;
+  return open ? <PaymentDialog onClose={() => setOpen(false)} onDone={commitDone} /> : <p>Dialog closed</p>;
+}
+
 async function openPayment() {
   const user = userEvent.setup();
-  render(<App />);
-  // a cashier lands on the sale screen
-  const field = await screen.findByLabelText("Scanner ou rechercher un produit");
-  await scanUntilLooked(field, "6130000000017", () => lookups);
-  await screen.findByText("2 × Lait Candia 1 L");
-  await user.keyboard("{F12}");
+  useCart.getState().addProduct({
+    productId: "p-milk",
+    qty: 2_000,
+    display: { name: "Lait Candia 1 L", unitCode: "pc", unitDecimals: 0, price: 15_000 },
+  });
+  renderWithProviders(<PaymentHarness />, { route: "/pos" });
   const dialog = await screen.findByRole("dialog", { name: "Encaissement" });
   return { user, dialog };
 }
@@ -126,7 +132,9 @@ describe("PaymentDialog", () => {
       },
     });
     const { user, dialog } = await openPayment();
-    expect(within(dialog).getByRole("status", { name: "Reste à payer" })).toHaveTextContent("305,00");
+    await waitFor(() =>
+      expect(within(dialog).getByRole("status", { name: "Reste à payer" })).toHaveTextContent("305,00"),
+    );
     expect(within(dialog).getByText("Droit de timbre")).toBeInTheDocument();
     expect(within(dialog).getByText(/Payer par carte évite/)).toBeInTheDocument();
     for (const key of ["5", "0", "0"]) await user.click(within(dialog).getByRole("button", { name: key }));
@@ -215,14 +223,13 @@ describe("PaymentDialog", () => {
     expect(within(dialog).getByRole("button", { name: "Carte CIB" })).toBeEnabled();
   });
 
-  it("shows the change at once and offers a retry when the receipt fails", async () => {
+  it("shows the change at once once the sale is committed", async () => {
     const created: unknown[] = [];
-    const calls = mockSale({
+    mockSale({
       sales_create: (args) => {
         created.push(args);
         return saleDoneFixture;
       },
-      hardware_retry_print: () => null,
     });
     const { user, dialog } = await openPayment();
     for (const key of ["5", "0", "0"]) await user.click(within(dialog).getByRole("button", { name: key }));
@@ -239,12 +246,6 @@ describe("PaymentDialog", () => {
     await user.click(screen.getByRole("button", { name: /Nouvelle vente/ }));
     expect(screen.queryByRole("dialog", { name: "Vente encaissée" })).not.toBeInTheDocument();
     expect(useCart.getState().lines).toHaveLength(0);
-    // the new, empty sale owes nothing: the band does not keep the last ticket's total
-    expect(screen.getByRole("status", { name: "À payer" })).toHaveTextContent("0,00");
-    // the printer answers after the change was handed over
-    await emit("print-failed", { documentId: "d-1", number: "TK2026-C1-000123", code: "printer_offline" });
-    await user.click(await screen.findByRole("button", { name: "Réimprimer" }));
-    await waitFor(() => expect(calls).toContain("hardware_retry_print"));
   });
 
   it("empties the cart and its return as soon as an exchange is committed", async () => {
@@ -425,11 +426,12 @@ describe("PaymentDialog", () => {
       },
     });
     const user = userEvent.setup();
-    render(<App />);
-    const field = await screen.findByLabelText("امسح أو ابحث عن منتج");
-    await scanUntilLooked(field, "6130000000017", () => lookups);
-    await screen.findByText("2 × Lait Candia 1 L");
-    await user.keyboard("{F12}");
+    useCart.getState().addProduct({
+      productId: "p-milk",
+      qty: 2_000,
+      display: { name: "حليب كانديا 1 لتر", unitCode: "pc", unitDecimals: 0, price: 15_000 },
+    });
+    renderWithProviders(<PaymentHarness />, { route: "/pos" });
     const dialog = await screen.findByRole("dialog", { name: "القبض" });
     await user.click(within(dialog).getByRole("radio", { name: "العربية" }));
     await user.click(within(dialog).getByRole("button", { name: "المبلغ بالضبط" }));

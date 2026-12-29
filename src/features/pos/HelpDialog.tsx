@@ -27,8 +27,19 @@ const ACTION_TEXT: Record<TillAction, string> = {
   department_keys: "departments",
 };
 
-/** The keys no one moves: the scale panel and the cart's own keys. */
-const FIXED = ["f11", "plus", "minus", "multiply", "delete", "arrows"] as const;
+/** The keys no one moves: the scale panel, the cart's own keys and the sale screen's fixed
+ * Ctrl shortcuts (their keycaps are `common:keys.*`, their words `pos:help.keys.*`). */
+const FIXED = [
+  "f11",
+  "ctrlSpace",
+  "ctrlPlus",
+  "ctrlDelete",
+  "plus",
+  "minus",
+  "multiply",
+  "delete",
+  "arrows",
+] as const;
 
 /** The till's own actions (M1b), bound whatever the packs. */
 const BASE_ACTIONS: TillAction[] = [

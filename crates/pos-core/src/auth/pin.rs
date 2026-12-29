@@ -17,22 +17,16 @@ pub fn validate_pin(pin: &str) -> Result<(), AppError> {
     if !(PIN_MIN..=PIN_MAX).contains(&pin.len()) || !digits_only {
         return Err(AppError::validation("pin", "pin_format"));
     }
-    if is_too_simple(pin) {
-        return Err(AppError::validation("pin", "pin_too_simple"));
-    }
     Ok(())
 }
 
-/// All digits equal (1111) or a straight run up or down (1234, 9876).
-pub fn is_too_simple(pin: &str) -> bool {
-    let d: Vec<i16> = pin
-        .bytes()
-        .map(|b| i16::from(b) - i16::from(b'0'))
-        .collect();
-    let same = d.windows(2).all(|w| w[0] == w[1]);
-    let up = d.windows(2).all(|w| w[1] - w[0] == 1);
-    let down = d.windows(2).all(|w| w[0] - w[1] == 1);
-    same || up || down
+/// The `pin_hash` of an owner who chose no PIN at first run: not a hash, never a valid
+/// Argon2id PHC string, so it cannot be confused with one. Only the empty PIN matches it.
+pub const NO_PIN: &str = "";
+
+/// Whether `pin_hash` is the no-PIN sentinel ([`NO_PIN`]).
+pub fn is_no_pin(pin_hash: &str) -> bool {
+    pin_hash == NO_PIN
 }
 
 fn argon2() -> Result<Argon2<'static>, AppError> {
@@ -50,8 +44,12 @@ pub fn hash_pin(pin: &str) -> Result<String, AppError> {
     Ok(hash.to_string())
 }
 
-/// `Ok(false)` on a wrong PIN; `Err` only when the stored hash is unreadable.
+/// `Ok(false)` on a wrong PIN; `Err` only when the stored hash is unreadable. A no-PIN
+/// owner ([`NO_PIN`]) matches only the empty PIN.
 pub fn verify_pin(pin: &str, hash: &str) -> Result<bool, AppError> {
+    if is_no_pin(hash) {
+        return Ok(pin.is_empty());
+    }
     let parsed =
         PasswordHash::new(hash).map_err(|e| AppError::Internal(format!("stored PIN hash: {e}")))?;
     Ok(argon2()?.verify_password(pin.as_bytes(), &parsed).is_ok())
@@ -91,7 +89,8 @@ mod tests {
 
     #[test]
     fn pin_rules() {
-        for ok in ["2580", "13579", "20262026", "7391"] {
+        // Any 4-8 digits go, simple runs included: the owner chooses their code.
+        for ok in ["2580", "13579", "20262026", "7391", "1111", "1234", "9876", "34567"] {
             assert!(validate_pin(ok).is_ok(), "{ok}");
         }
         for (pin, code) in [
@@ -99,10 +98,6 @@ mod tests {
             ("123456789", "pin_format"),
             ("12a4", "pin_format"),
             ("١٢٣٤", "pin_format"),
-            ("1111", "pin_too_simple"),
-            ("1234", "pin_too_simple"),
-            ("9876", "pin_too_simple"),
-            ("34567", "pin_too_simple"),
         ] {
             assert_eq!(validate_pin(pin).unwrap_err().code(), code, "{pin}");
         }
@@ -123,6 +118,10 @@ mod tests {
             verify_pin("2580", "not-a-hash").unwrap_err().code(),
             "internal_error"
         );
+        // The no-PIN sentinel matches only the empty PIN.
+        assert!(verify_pin("", NO_PIN).unwrap());
+        assert!(!verify_pin("2580", NO_PIN).unwrap());
+        assert!(is_no_pin(NO_PIN) && !is_pin_hash(NO_PIN));
     }
 
     #[test]

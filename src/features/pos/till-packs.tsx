@@ -31,7 +31,7 @@ export { tracksSerials };
 
 /**
  * A code the till did not find as a product (M8): a loyalty card sets the ticket's customer
- * (LOY-002), a voucher or a deposit says it is spent at the payment. `null` for anything else.
+ * (LOY-002), a voucher or a deposit says it cannot be spent on the direct confirmation. `null` for anything else.
  */
 export async function readPackCode(
   code: string,
@@ -53,8 +53,8 @@ export async function readPackCode(
   return null;
 }
 
-/** "Encaisser" with a pack module on: the steps the sale needs, one dialog each, then the payment
- * dialog. */
+/** Confirming with a pack module on: the steps the sale needs, one dialog each, then the sale
+ * is finished directly. */
 function Checkout({ ctx, onClose }: { ctx: PosContext; onClose: () => void }) {
   const client = useQueryClient();
   const { useCart, useExtras } = useTillKit();

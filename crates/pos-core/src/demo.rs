@@ -508,7 +508,7 @@ pub fn seed(
             wilaya: Some("16".into()),
             phone: None,
             owner_name: people(lang).0.into(),
-            owner_pin: OWNER_PIN.into(),
+            owner_pin: Some(OWNER_PIN.into()),
         },
     )?;
     let actor = owner.actor();

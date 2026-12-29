@@ -241,7 +241,7 @@
       "unknown": "No voucher and no deposit has this code.",
       "spent": "This voucher is already fully used.",
       "otherCustomer": "This deposit belongs to another customer: choose them first (F3).",
-      "atPayment": "{{voucher}}: choose “Voucher” at the payment."
+      "atPayment": "{{voucher}}: not usable when confirming the sale directly."
     },
     "points": "Points earned: +{{points}}",
     "card": "Loyalty card: {{name}}"

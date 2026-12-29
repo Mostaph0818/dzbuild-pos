@@ -129,11 +129,8 @@ describe("returns at the till, packs", () => {
     await user.type(await screen.findByRole("combobox", { name: /Scanner/ }), "6130000000017{Enter}");
     await screen.findByText("1 × Lait Candia 1 L");
     await user.keyboard("{F12}");
-    const pay = await screen.findByRole("dialog", { name: "Encaissement" });
-    await user.click(within(pay).getByRole("button", { name: "Montant exact" }));
-    await waitFor(() => expect(within(pay).getByRole("button", { name: /Valider/ })).toBeEnabled());
-    await user.click(within(pay).getByRole("button", { name: /Valider/ }));
     await waitFor(() => expect(exchanges).toHaveLength(1));
+    expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
     // without a customer, a voucher refund is only possible as an exchange voucher (core returns.rs)
     expect(exchanges[0]).toMatchObject({
       request: { ret: { refundMethod: "voucher" }, returnExtras: { exchangeVoucher: true } },

@@ -87,6 +87,7 @@ mod tests {
             role_name_fr: String::new(),
             role_name_en: String::new(),
             is_owner: false,
+            has_pin: true,
             lang: Lang::Fr,
             permissions: Vec::new(),
             discount_limit_bp: 0,

@@ -32,7 +32,7 @@ const preview = {
   products: 512,
   customers: 37,
   lastActivityAt: 1_790_593_260_000,
-  owners: [{ id: "u1", displayName: "Amine" }],
+  owners: [{ id: "u1", displayName: "Amine", hasPin: true }],
 };
 
 describe("Settings › Backups (M6)", () => {

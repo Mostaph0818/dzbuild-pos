@@ -93,13 +93,13 @@ export function LicenseSettings({ session }: { session: Session }) {
           </Button>
         </div>
       ) : null}
-      {removing ? <RemoveDialog onClose={() => setRemoving(false)} /> : null}
+      {removing ? <RemoveDialog hasPin={session.hasPin} onClose={() => setRemoving(false)} /> : null}
     </div>
   );
 }
 
 /** The owner's PIN again; the PC then reads only (the key stays valid and can be activated again). */
-function RemoveDialog({ onClose }: { onClose: () => void }) {
+function RemoveDialog({ hasPin, onClose }: { hasPin: boolean; onClose: () => void }) {
   const { t } = useTranslation();
   const errorText = useErrorText();
   const remove = useRemoveLicense();
@@ -119,9 +119,9 @@ function RemoveDialog({ onClose }: { onClose: () => void }) {
           </Button>
           <Button
             variant="danger"
-            disabled={pin.length < 4 || remove.isPending}
+            disabled={(hasPin && pin.length < 4) || remove.isPending}
             onClick={() =>
-              remove.mutate(pin, {
+              remove.mutate(hasPin ? pin : "", {
                 onSuccess: () => {
                   toast.success(t("license:settings.removed"));
                   onClose();
@@ -134,9 +134,11 @@ function RemoveDialog({ onClose }: { onClose: () => void }) {
         </>
       }
     >
-      <Field id="license-remove-pin" label={t("license:settings.pin")}>
-        <PinInput id="license-remove-pin" value={pin} onChange={setPin} />
-      </Field>
+      {hasPin ? (
+        <Field id="license-remove-pin" label={t("license:settings.pin")}>
+          <PinInput id="license-remove-pin" value={pin} onChange={setPin} />
+        </Field>
+      ) : null}
       {remove.error ? (
         <p role="alert" className="text-danger">
           {errorText(remove.error)}

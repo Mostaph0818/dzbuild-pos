@@ -372,11 +372,60 @@ describe("SaleScreen", () => {
     expect(await screen.findByRole("dialog", { name: "Modifier la ligne" })).toBeInTheDocument();
   });
 
-  it("asks to open the till before selling", async () => {
-    mockPos({ cash_current: () => null });
+  it("opens the day's session by itself on entry, float 0, with no prompt", async () => {
+    const opened: unknown[] = [];
+    let current: typeof cashSessionFixture | null = null;
+    mockPos({
+      cash_current: () => current,
+      cash_open_session: (args) => {
+        opened.push(args);
+        current = { ...cashSessionFixture, openingFloat: 0 };
+        return current;
+      },
+    });
     renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
-    expect(await screen.findByText("La caisse est fermée")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Ouvrir la caisse" })).toBeInTheDocument();
+    expect(await screen.findByLabelText("Scanner ou rechercher un produit")).toBeInTheDocument();
+    expect(opened).toEqual([{ openingFloat: 0 }]);
+    expect(screen.queryByRole("button", { name: "Ouvrir la caisse" })).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("shows a failed auto-open once, without a prompt or a retry loop", async () => {
+    const calls = mockPos({
+      cash_current: () => null,
+      cash_open_session: () => Promise.reject({ code: "cash_session_closed" }),
+    });
+    renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
+    expect(await screen.findByText(/n'a pas pu s'ouvrir automatiquement/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Ouvrir la caisse" })).toBeNull();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(calls.filter((c) => c === "cash_open_session")).toHaveLength(1);
+  });
+
+  it("does not auto-open for a user without cash.open", async () => {
+    const calls = mockPos({ cash_current: () => null });
+    renderWithProviders(
+      <SaleScreen
+        session={{
+          ...cashierSession,
+          permissions: cashierSession.permissions.filter((permission) => permission !== "cash.open"),
+        }}
+      />,
+      { route: "/pos" },
+    );
+    expect(await screen.findByText(/pas le droit d'en ouvrir une/)).toBeInTheDocument();
+    expect(calls).not.toContain("cash_open_session");
+    expect(screen.queryByRole("button", { name: "Ouvrir la caisse" })).toBeNull();
+  });
+
+  it("uses a session still open from a previous day instead of opening another", async () => {
+    const calls = mockPos({
+      cash_current: () => ({ ...cashSessionFixture, businessDate: "2026-09-27" }),
+    });
+    renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
+    expect(await screen.findByLabelText("Scanner ou rechercher un produit")).toBeInTheDocument();
+    expect(calls).not.toContain("cash_open_session");
   });
 
   it("undoes a hold from its toast: the ticket comes back to the cart", async () => {
@@ -437,7 +486,7 @@ describe("SaleScreen", () => {
     await screen.findByText("1 × Lait Candia 1 L");
     await user.click(await screen.findByRole("button", { name: "Annuler" }));
     expect(
-      await screen.findByText("Mettez d'abord le ticket en cours en attente ou encaissez-le."),
+      await screen.findByText("Mettez d'abord le ticket en cours en attente ou confirmez sa vente."),
     ).toBeInTheDocument();
     expect(calls).not.toContain("sales_recall");
     expect(screen.getByText("1 × Lait Candia 1 L")).toBeInTheDocument();
@@ -574,22 +623,78 @@ describe("SaleScreen", () => {
     expect(useCart.getState().lines).toHaveLength(0);
   });
 
-  it("a scan while the payment is open never validates the sale nor fills a field", async () => {
-    const calls = mockPos({ sales_create: () => saleDoneFixture, sales_preview: paidPreview });
+  it("Ctrl+Space confirms the sale directly in exact cash, with no payment dialog", async () => {
+    const created: unknown[] = [];
+    mockPos({
+      sales_preview: paidPreview,
+      sales_create: (args) => {
+        created.push(args);
+        return saleDoneFixture;
+      },
+    });
     const user = userEvent.setup();
     renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
     scan(await screen.findByLabelText("Scanner ou rechercher un produit"), "6130000000017");
     await screen.findByText("1 × Lait Candia 1 L");
-    await user.keyboard("{F12}");
-    const pay = await screen.findByRole("dialog", { name: "Encaissement" });
-    await user.click(within(pay).getByRole("button", { name: "Montant exact" }));
-    await waitFor(() => expect(within(pay).getByRole("button", { name: /Valider/ })).toBeEnabled());
-    // the cashier scans the next item: its Enter would validate the sale
-    scan(document.activeElement ?? pay, "6130000000017");
-    await new Promise((resolve) => setTimeout(resolve, SCAN_MAX_GAP_MS * 2));
-    expect(calls).not.toContain("sales_create");
-    expect(calls.filter((c) => c === "products_find_by_code")).toHaveLength(1);
-    expect(screen.getByRole("dialog", { name: "Encaissement" })).toBeInTheDocument();
+    const confirm = screen.getByRole("button", { name: /Confirmer la vente/ });
+    expect(confirm).toHaveAttribute("aria-keyshortcuts", "Control+Space");
+    expect(confirm).toHaveTextContent("Ctrl+Espace");
+    await user.keyboard("{Control>} {/Control}");
+    expect(await screen.findByRole("dialog", { name: "Vente encaissée" })).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
+    expect(created).toHaveLength(1);
+    expect(created[0]).toMatchObject({
+      request: { sale: { payments: [{ method: "cash", amount: 30_500 }] } },
+    });
+  });
+
+  it("a refused confirmation is a plain notice, never a payment dialog", async () => {
+    mockPos({
+      sales_preview: paidPreview,
+      sales_create: () => Promise.reject({ code: "stock_insufficient", details: { shortages: [] } }),
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
+    scan(await screen.findByLabelText("Scanner ou rechercher un produit"), "6130000000017");
+    await screen.findByText("1 × Lait Candia 1 L");
+    await user.click(screen.getByRole("button", { name: /Confirmer la vente/ }));
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
+    expect(screen.getByText("1 × Lait Candia 1 L")).toBeInTheDocument();
+  });
+
+  it("Ctrl+Plus opens the open item and Ctrl+Delete clears the cart, journaled", async () => {
+    const events: unknown[] = [];
+    mockPos({
+      sales_record_event: (args) => {
+        events.push(args);
+        return null;
+      },
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
+    scan(await screen.findByLabelText("Scanner ou rechercher un produit"), "6130000000017");
+    await screen.findByText("1 × Lait Candia 1 L");
+    await user.keyboard("{Control>}={/Control}");
+    expect(await screen.findByRole("dialog", { name: "Article libre" })).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    fireEvent.keyDown(window, { key: "+", code: "NumpadAdd", ctrlKey: true });
+    expect(await screen.findByRole("dialog", { name: "Article libre" })).toBeInTheDocument();
+    await user.keyboard("{Escape}");
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    await user.keyboard("{Control>}{Delete}{/Control}");
+    await waitFor(() => expect(useCart.getState().lines).toHaveLength(0));
+    expect(events).toEqual([
+      {
+        event: {
+          kind: "cart_cancelled",
+          cart: expect.objectContaining({
+            lines: [expect.objectContaining({ productId: "p-milk", qty: 1_000 })],
+          }),
+        },
+      },
+    ]);
   });
 
   it("a scan on the change screen starts the next sale with that item", async () => {
@@ -599,10 +704,6 @@ describe("SaleScreen", () => {
     scan(await screen.findByLabelText("Scanner ou rechercher un produit"), "6130000000017");
     await screen.findByText("1 × Lait Candia 1 L");
     await user.keyboard("{F12}");
-    const pay = await screen.findByRole("dialog", { name: "Encaissement" });
-    await user.click(within(pay).getByRole("button", { name: "Montant exact" }));
-    await waitFor(() => expect(within(pay).getByRole("button", { name: /Valider/ })).toBeEnabled());
-    await user.click(within(pay).getByRole("button", { name: /Valider/ }));
     const done = await screen.findByRole("dialog", { name: "Vente encaissée" });
     scan(done, "6130000000017");
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Vente encaissée" })).toBeNull());

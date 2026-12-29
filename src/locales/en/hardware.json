@@ -1,5 +1,9 @@
 {
   "title": "Hardware",
+  "presence": {
+    "printer": "Receipt printer on this PC",
+    "drawer": "Automatic cash drawer on this PC"
+  },
   "print": {
     "failed": "Receipt {{number}} was not printed",
     "versementFailed": "Payment receipt {{number}} was not printed",

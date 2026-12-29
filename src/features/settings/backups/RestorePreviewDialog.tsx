@@ -52,8 +52,8 @@ export function RestorePreviewDialog({
             {canRestore ? (
               <Button
                 variant="primary"
-                disabled={pin.length < 4 || restore.isPending}
-                onClick={() => restore.mutate({ fileName: backup.fileName, pin })}
+                disabled={(session.hasPin && pin.length < 4) || restore.isPending}
+                onClick={() => restore.mutate({ fileName: backup.fileName, pin: session.hasPin ? pin : "" })}
               >
                 {t("settings:backups.restoreConfirm")}
               </Button>
@@ -90,9 +90,11 @@ export function RestorePreviewDialog({
               </p>
               {/* Finding 23: a shop moved from another PC keeps that PC's terminal and series. */}
               <p className="text-ink-2">{t("settings:backups.restoreOtherPc")}</p>
-              <Field id="restore-pin" label={t("settings:backups.restorePin")}>
-                <PinInput id="restore-pin" value={pin} onChange={setPin} />
-              </Field>
+              {session.hasPin ? (
+                <Field id="restore-pin" label={t("settings:backups.restorePin")}>
+                  <PinInput id="restore-pin" value={pin} onChange={setPin} />
+                </Field>
+              ) : null}
             </>
           ) : null}
           {status === "valid" && !session.isOwner ? (

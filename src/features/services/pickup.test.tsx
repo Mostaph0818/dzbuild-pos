@@ -166,7 +166,7 @@ describe("a repair handed back at the till", () => {
     handBack();
     await waitFor(() => expect(calls).toContain("service_get"));
     expect(
-      await screen.findByText("Mettez d'abord le ticket en cours en attente ou encaissez-le."),
+      await screen.findByText("Mettez d'abord le ticket en cours en attente ou confirmez sa vente."),
     ).toBeInTheDocument();
     expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
     expect(useCart.getState().lines.map((l) => l.line.productId)).toEqual(["p-milk"]);

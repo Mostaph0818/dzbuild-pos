@@ -103,7 +103,7 @@ export function TillPanel({ session, status }: { session: Session; status: Clien
           {errorText(actionError)}
         </p>
       ) : null}
-      {exit ? <ExitDialog kind={exit} onClose={() => setExit(null)} /> : null}
+      {exit ? <ExitDialog kind={exit} hasPin={session.hasPin} onClose={() => setExit(null)} /> : null}
       <Dialog open={rejoining} onOpenChange={setRejoining} title={t("sync:lan.till.rejoin")} size="lg">
         <JoinWizard titled={false} onBack={() => setRejoining(false)} />
       </Dialog>
@@ -111,7 +111,15 @@ export function TillPanel({ session, status }: { session: Session; status: Clien
   );
 }
 
-function ExitDialog({ kind, onClose }: { kind: "promote" | "leave"; onClose: () => void }) {
+function ExitDialog({
+  kind,
+  hasPin,
+  onClose,
+}: {
+  kind: "promote" | "leave";
+  hasPin: boolean;
+  onClose: () => void;
+}) {
   const { t } = useTranslation();
   const errorText = useErrorText();
   const promote = usePromote();
@@ -136,8 +144,8 @@ function ExitDialog({ kind, onClose }: { kind: "promote" | "leave"; onClose: () 
             </Button>
             <Button
               variant={kind === "promote" ? "primary" : "danger"}
-              disabled={pin.length < PIN_MIN || action.isPending}
-              onClick={() => action.mutate(pin)}
+              disabled={(hasPin && pin.length < PIN_MIN) || action.isPending}
+              onClick={() => action.mutate(hasPin ? pin : "")}
             >
               {t(kind === "promote" ? "sync:lan.till.promoteConfirm" : "sync:lan.till.leaveConfirm")}
             </Button>
@@ -148,11 +156,11 @@ function ExitDialog({ kind, onClose }: { kind: "promote" | "leave"; onClose: () 
       {kind === "promote" && !restarting ? <p>{t("sync:lan.till.promoteDzbuild")}</p> : null}
       {restarting ? (
         <p role="status">{t("sync:lan.till.restarting")}</p>
-      ) : (
+      ) : hasPin ? (
         <Field id="lan-exit-pin" label={t("sync:lan.till.pin")}>
           <PinInput id="lan-exit-pin" value={pin} onChange={setPin} />
         </Field>
-      )}
+      ) : null}
       {action.error ? (
         <p role="alert" className="text-danger">
           {errorText(action.error)}

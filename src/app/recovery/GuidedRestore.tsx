@@ -297,10 +297,11 @@ export function GuidedRestore({
 
   const owners = preview.data?.owners ?? [];
   const ownerId = state.ownerId ?? (owners.length === 1 ? (owners[0]?.id ?? null) : null);
+  const ownerHasPin = owners.find((o) => o.id === ownerId)?.hasPin !== false;
   const canRestore =
     state.id !== null &&
     ownerId !== null &&
-    state.pin.length >= PIN_MIN &&
+    (!ownerHasPin || state.pin.length >= PIN_MIN) &&
     !restore.isPending &&
     !fresh.isPending;
   const failed = restore.error ?? fresh.error;
@@ -334,7 +335,7 @@ export function GuidedRestore({
             event.preventDefault();
             if (!canRestore || state.id === null || ownerId === null) return;
             restore.mutate(
-              { id: state.id, ownerId, pin: state.pin },
+              { id: state.id, ownerId, pin: ownerHasPin ? state.pin : "" },
               {
                 onSuccess: (done) => dispatch({ type: "done", done }),
                 onError: () => dispatch({ type: "pin", pin: "" }),
@@ -358,13 +359,15 @@ export function GuidedRestore({
               </>
             )}
           </RadioRows>
-          <Field id="recovery-pin" label={t("common:recovery.pin")}>
-            <PinInput
-              id="recovery-pin"
-              value={state.pin}
-              onChange={(pin) => dispatch({ type: "pin", pin })}
-            />
-          </Field>
+          {ownerHasPin ? (
+            <Field id="recovery-pin" label={t("common:recovery.pin")}>
+              <PinInput
+                id="recovery-pin"
+                value={state.pin}
+                onChange={(pin) => dispatch({ type: "pin", pin })}
+              />
+            </Field>
+          ) : null}
           <p className="text-ink-2">{t("common:recovery.moveAside")}</p>
           {restoreError ? (
             <p role="alert" className="text-danger">
@@ -400,7 +403,7 @@ export function GuidedRestore({
                     onClick={() => {
                       if (state.id === null || ownerId === null) return;
                       fresh.mutate(
-                        { id: state.id, ownerId, pin: state.pin },
+                        { id: state.id, ownerId, pin: ownerHasPin ? state.pin : "" },
                         {
                           onSuccess: () => setFreshDone(true),
                           onError: () => dispatch({ type: "pin", pin: "" }),

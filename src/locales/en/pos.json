@@ -68,9 +68,20 @@
   },
   "closed": {
     "title": "The register is closed",
-    "body": "Open a cash session to sell.",
-    "open": "Open the register",
+    "body": "No cash session is open for selling.",
+    "openingTitle": "Opening the register",
+    "openingBody": "Opening today's session automatically, with a float of 0…",
+    "loadingTitle": "Checking the register",
+    "loadingBody": "Checking the cash session…",
+    "failedBody": "The cash session could not be opened automatically: {{error}}",
+    "noPermissionBody": "No session is open, and you do not have permission to open one.",
     "back": "Back to the menu"
+  },
+  "confirmSale": {
+    "label": "Confirm sale",
+    "shortcut": "Ctrl+Space",
+    "busy": "Confirming the sale…",
+    "failed": "The sale could not be confirmed: {{amount}} left."
   },
   "edit": {
     "title": "Edit the line",
@@ -106,7 +117,7 @@
   "held": {
     "title": "Tickets on hold",
     "empty": "No ticket on hold.",
-    "busy": "Put the current ticket on hold or take its payment first.",
+    "busy": "Put the current ticket on hold or confirm its sale first.",
     "recall": "Resume",
     "recallNamed": "Resume {{label}}",
     "discard": "Delete",
@@ -187,7 +198,7 @@
       "f9": "Open the drawer",
       "f10": "Repeat the last line",
       "f11": "Weigh a product",
-      "f12": "Take payment",
+      "f12": "Confirm sale",
       "escape": "Menu",
       "plus": "Quantity + 1 on the selected line",
       "minus": "Quantity - 1 on the selected line",
@@ -198,6 +209,9 @@
       "flexy": "Mobile top-up",
       "giftVoucher": "Sell a gift voucher",
       "serial": "Serial numbers of the selected line",
+      "ctrlSpace": "Confirm the sale",
+      "ctrlPlus": "Add an item that is not in the list",
+      "ctrlDelete": "Clear the whole ticket",
       "departments": "Department keys"
     }
   },

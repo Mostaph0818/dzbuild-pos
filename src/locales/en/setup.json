@@ -5,6 +5,7 @@
     "language": "Language",
     "shop": "Shop",
     "owner": "Owner",
+    "hardware": "Hardware",
     "printer": "Printer",
     "scale": "Scale"
   },
@@ -34,7 +35,17 @@
     "hint": "The owner can do everything and manages the other users.",
     "name": "Your name",
     "pin": "PIN code (4 to 8 digits)",
-    "pinConfirm": "Type the PIN again"
+    "pinConfirm": "Type the PIN again",
+    "usePin": "Protect this account with a PIN code?",
+    "usePinYes": "Yes, with a PIN code",
+    "usePinNo": "No, without a PIN code",
+    "usePinNoHint": "You will sign in by tapping your name, with no code. You can add one later in Settings › Users."
+  },
+  "hardware": {
+    "title": "Your hardware",
+    "hint": "Say what this PC has: what you do not have will not be shown. You can change your mind in Settings › Hardware.",
+    "printer": "Do you have a receipt printer?",
+    "drawer": "Do you have an automatic cash drawer?"
   },
   "printer": {
     "title": "Receipt printer",

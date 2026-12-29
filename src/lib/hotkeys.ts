@@ -64,3 +64,47 @@ export function useCtrlHotkey(letter: string, action: () => void, enabled = true
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [enabled, letter]);
 }
+
+/** The sale screen's fixed Ctrl shortcuts: confirm the sale, add an item that is not in the
+ * list, and clear the whole cart. */
+export type SaleShortcut = "confirm" | "openItem" | "clearCart";
+
+/** Which sale shortcut a press is, if any. Ctrl+Plus is read by the key it types (`+`, or `=`
+ * for the same key without Shift) and by the numpad's add key, so the layout does not matter;
+ * Ctrl+Shift+= types `+` and counts as Ctrl+Plus. */
+export function saleShortcutOf(
+  event: Pick<KeyboardEvent, "key" | "code" | "ctrlKey" | "altKey" | "metaKey" | "shiftKey">,
+): SaleShortcut | null {
+  if (!event.ctrlKey || event.altKey || event.metaKey) return null;
+  if (!event.shiftKey && (event.code === "Space" || event.key === " " || event.key === "Spacebar")) {
+    return "confirm";
+  }
+  if (event.key === "+" || event.key === "=" || event.code === "Equal" || event.code === "NumpadAdd") {
+    return "openItem";
+  }
+  if (!event.shiftKey && (event.key === "Delete" || event.code === "Delete")) return "clearCart";
+  return null;
+}
+
+/** The sale screen's Ctrl shortcuts, read while the scan field has the focus too. A dialog,
+ * when open, owns the keyboard. */
+export function useSaleShortcuts(actions: Record<SaleShortcut, () => void>, enabled = true): void {
+  const current = useRef(actions);
+  useEffect(() => {
+    current.current = actions;
+  });
+  useEffect(() => {
+    if (!enabled) return undefined;
+    const onKeyDown = (event: KeyboardEvent) => {
+      const shortcut = saleShortcutOf(event);
+      if (shortcut === null) return;
+      if (document.querySelector('[role="dialog"], [role="alertdialog"]')) return;
+      event.preventDefault();
+      // before the scan field's own keys: Ctrl+Delete clears the cart, it does not void a line
+      event.stopPropagation();
+      current.current[shortcut]();
+    };
+    window.addEventListener("keydown", onKeyDown, true);
+    return () => window.removeEventListener("keydown", onKeyDown, true);
+  }, [enabled]);
+}

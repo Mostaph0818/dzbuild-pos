@@ -39,6 +39,8 @@ pub enum PreviewStatus {
 pub struct OwnerTile {
     pub id: String,
     pub display_name: String,
+    /// False for an owner who chose no PIN: restoring asks them nothing to type.
+    pub has_pin: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
@@ -161,13 +163,14 @@ pub fn inspect_backup(path: &Path) -> BackupPreview {
     };
     let owners = conn
         .prepare(
-            "SELECT id, display_name FROM users WHERE role_id = ?1 AND active = 1 ORDER BY display_name",
+            "SELECT id, display_name, pin_hash <> '' FROM users WHERE role_id = ?1 AND active = 1 ORDER BY display_name",
         )
         .and_then(|mut stmt| {
             stmt.query_map([OWNER_ROLE_ID], |r| {
                 Ok(OwnerTile {
                     id: r.get(0)?,
                     display_name: r.get(1)?,
+                    has_pin: r.get(2)?,
                 })
             })?
             .collect::<Result<Vec<_>, _>>()
@@ -915,7 +918,8 @@ mod tests {
             preview.owners,
             [OwnerTile {
                 id: owner,
-                display_name: "Amine".into()
+                display_name: "Amine".into(),
+                has_pin: true
             }]
         );
         assert_eq!((preview.documents, preview.last_ticket.clone()), (0, None));

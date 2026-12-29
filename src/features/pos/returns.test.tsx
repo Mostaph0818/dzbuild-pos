@@ -213,19 +213,21 @@ describe("returns at the till", () => {
     const field = screen.getByLabelText("Scanner ou rechercher un produit");
     scanDigits(field, "6130000000017");
     await screen.findByText("1 × Lait Candia 1 L");
-    await user.keyboard("{F12}");
-    const pay = await screen.findByRole("dialog", { name: "Encaissement" });
-    await waitFor(() => expect(previews.at(-1)).toMatchObject({ input: { storeCredit: 15_000 } }));
-    expect(within(pay).getByText(/Valeur reprise/)).toBeInTheDocument();
-    await user.click(within(pay).getByRole("button", { name: "Montant exact" }));
-    await waitFor(() => expect(within(pay).getByRole("button", { name: /Valider/ })).toBeEnabled());
+    // confirming finishes the exchange directly: the returned value plus the exact cash rest
+    await user.keyboard("{Control>} {/Control}");
+    await waitFor(() => expect(exchanges).toHaveLength(1));
+    expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
     expect(previews.at(-1)).toMatchObject({
       input: { storeCredit: 15_000, tenders: [{ method: "cash", amount: 15_500 }] },
     });
-    await user.click(within(pay).getByRole("button", { name: /Valider/ }));
-    await waitFor(() => expect(exchanges).toHaveLength(1));
     expect(exchanges[0]).toMatchObject({
-      request: { ret: { originalId: "d-1" }, sale: { cart: { lines: [{ productId: "p-milk" }] } } },
+      request: {
+        ret: { originalId: "d-1" },
+        sale: {
+          cart: { lines: [{ productId: "p-milk" }] },
+          payments: [{ method: "cash", amount: 15_500 }],
+        },
+      },
     });
     expect(await screen.findByRole("dialog", { name: "Vente encaissée" })).toBeInTheDocument();
   });

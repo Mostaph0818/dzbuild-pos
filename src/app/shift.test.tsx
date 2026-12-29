@@ -169,7 +169,7 @@ describe("a shift", () => {
 
   // A whole shift crosses five screens: under a full parallel run it outlives the 5 s default.
   it.each(LAN_CASES)(
-    "a cashier on %s signs in, opens the till, sells, closes and prints the Z",
+    "a cashier on %s signs in, the till opens by itself, sells, closes and prints the Z",
     { timeout: 20_000 },
     async (_, lan, pill) => {
       const offline = lan.role === "client" && lan.client?.link === "offline";
@@ -182,28 +182,19 @@ describe("a shift", () => {
       await waitFor(() => expect(screen.getByRole("group", { name: "Code PIN" })).toHaveFocus());
       await user.keyboard("[Digit4][Digit8][Digit2][Digit6]{Enter}");
 
-      // the cashier lands on the sale screen, which asks to open the till first
-      expect(await screen.findByText("La caisse est fermée")).toBeInTheDocument();
-      await user.click(screen.getByRole("button", { name: "Ouvrir la caisse" }));
-      await user.click(await screen.findByRole("button", { name: "Compter les billets et les pièces" }));
-      await user.type(screen.getByLabelText("Billets de 2 000 DA"), "5");
-      await user.click(screen.getByRole("button", { name: "Ouvrir la caisse avec ce fond" }));
+      // the cashier lands on the sale screen, which opens the day's session by itself
 
       // the sale screen says where this PC stands on the network (the cashier has no
       // `settings.data`: the pill is a status, not a link to the network settings)
       const field = await screen.findByLabelText("Scanner ou rechercher un produit");
       if (pill) expect(await screen.findByRole("status", { name: pill })).toBeInTheDocument();
 
-      // scan, pay 500 DA, hand back 195 DA
+      // scan, then confirm the sale directly (exact cash, no payment step)
       await scanUntilLooked(field, "6130000000017", () => lookups);
       await screen.findByText("2 × Lait Candia 1 L");
-      await user.keyboard("{F12}");
-      const pay = await screen.findByRole("dialog", { name: "Encaissement" });
-      for (const key of ["5", "0", "0"]) await user.click(within(pay).getByRole("button", { name: key }));
-      await waitFor(() => expect(within(pay).getByRole("button", { name: /Valider/ })).toBeEnabled());
-      await user.keyboard("{Enter}");
+      await user.keyboard("{Control>} {/Control}");
       await screen.findByRole("dialog", { name: "Vente encaissée" });
-      expect(screen.getByRole("status", { name: "Rendu" })).toHaveTextContent("195,00");
+      expect(screen.queryByRole("dialog", { name: "Encaissement" })).toBeNull();
       await user.click(screen.getByRole("button", { name: /Nouvelle vente/ }));
 
       // Esc → Menu → Caisse, then the close with the count sheet and the Z

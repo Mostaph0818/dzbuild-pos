@@ -34,6 +34,26 @@ describe("LoginScreen", () => {
     await waitFor(() => expect(received).toEqual([{ input: { user: "u-owner", pin: "2580" } }]));
   });
 
+  it("signs a no-PIN owner in straight from the tile, with no pad", async () => {
+    const received: unknown[] = [];
+    mockCommands({
+      auth_list_users: () => [{ ...ownerTile, hasPin: false }],
+      license_status: () => activeStatus,
+      company_get: () => null,
+      settings_get: ({ key }) => settingsValues[String(key)],
+      settings_set: ({ value }) => value,
+      auth_login: (args) => {
+        received.push(args);
+        return { ...ownerSession, hasPin: false };
+      },
+    });
+    const user = userEvent.setup();
+    renderWithProviders(<LoginScreen />);
+    await user.click(await screen.findByRole("button", { name: /Amine Benali/ }));
+    await waitFor(() => expect(received).toEqual([{ input: { user: "u-owner", pin: "" } }]));
+    expect(screen.queryByRole("group", { name: "Code PIN" })).toBeNull();
+  });
+
   it("shows the translated error and clears the PIN", async () => {
     mockLogin(() => Promise.reject({ code: "invalid_pin" }));
     const user = userEvent.setup();

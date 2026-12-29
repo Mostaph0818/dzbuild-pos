@@ -43,7 +43,9 @@ pub struct FirstRunInput {
     pub wilaya: Option<String>,
     pub phone: Option<String>,
     pub owner_name: String,
-    pub owner_pin: String,
+    /// `None` (or empty): the owner chose no PIN and signs in straight from their tile.
+    #[serde(default)]
+    pub owner_pin: Option<String>,
 }
 
 impl fmt::Debug for FirstRunInput {
@@ -100,7 +102,10 @@ pub fn complete_first_run(
     terminal: &Terminal,
     input: FirstRunInput,
 ) -> Result<Session, AppError> {
-    let pin_hash = pin::hash_pin(&input.owner_pin)?;
+    let pin_hash = match input.owner_pin.as_deref() {
+        Some(chosen) if !chosen.is_empty() => pin::hash_pin(chosen)?,
+        _ => pin::NO_PIN.to_owned(),
+    };
     let terminal = terminal.clone();
     db.write(move |tx| {
         if meta_get(tx, META_SETUP_COMPLETED_AT)?.is_some() || has_active_owner(tx)? {
@@ -163,7 +168,7 @@ mod tests {
             wilaya: Some("16".into()),
             phone: Some("0555 12 34 56".into()),
             owner_name: "Amine Benali".into(),
-            owner_pin: "2580".into(),
+            owner_pin: Some("2580".into()),
         }
     }
 
@@ -300,18 +305,48 @@ mod tests {
                 .code(),
             "wilaya_invalid"
         );
-        let mut weak = input();
-        weak.owner_pin = "1234".into();
+        let mut malformed = input();
+        malformed.owner_pin = Some("12".into());
         assert_eq!(
-            complete_first_run(&db, pack(), &terminal, weak)
+            complete_first_run(&db, pack(), &terminal, malformed)
                 .unwrap_err()
                 .code(),
-            "pin_too_simple"
+            "pin_format"
         );
         assert_eq!(count(&db, "SELECT COUNT(*) FROM users"), 0);
         assert_eq!(count(&db, "SELECT COUNT(*) FROM company"), 0);
         assert_eq!(count(&db, "SELECT COUNT(*) FROM audit_log"), 0);
         assert!(!db.read(status).unwrap().completed);
+    }
+
+    #[test]
+    fn first_run_without_a_pin_signs_in_with_the_empty_pin_only() {
+        let db = Db::open_memory().unwrap();
+        let terminal = bootstrap(&db).unwrap();
+        let mut no_pin = input();
+        no_pin.owner_pin = None;
+        let session = complete_first_run(&db, pack(), &terminal, no_pin).unwrap();
+        assert!(session.is_owner);
+        let tiles = db.read(users::list_tiles).unwrap();
+        assert_eq!(tiles.len(), 1);
+        assert!(!tiles[0].has_pin, "the login screen must know: no PIN pad");
+        assert!(crate::auth::login(&db, &terminal, &session.user_id, "").is_ok());
+        assert_eq!(
+            crate::auth::login(&db, &terminal, &session.user_id, "2580")
+                .unwrap_err()
+                .code(),
+            "invalid_pin"
+        );
+    }
+
+    #[test]
+    fn first_run_accepts_a_simple_pin() {
+        let db = Db::open_memory().unwrap();
+        let terminal = bootstrap(&db).unwrap();
+        let mut simple = input();
+        simple.owner_pin = Some("1234".into());
+        let session = complete_first_run(&db, pack(), &terminal, simple).unwrap();
+        assert!(crate::auth::login(&db, &terminal, &session.user_id, "1234").is_ok());
     }
 
     #[test]

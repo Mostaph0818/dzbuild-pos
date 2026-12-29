@@ -40,7 +40,12 @@ export function PosMenu({ ctx, onClose }: { ctx: PosContext; onClose: () => void
   return (
     <Sheet open onOpenChange={(open) => (open ? undefined : onClose())} title={t("pos:menu.title")}>
       <div className="flex flex-col gap-3">
-        <Button className={item} onClick={() => ctx.open({ kind: "openItem" })}>
+        <Button
+          className={item}
+          onClick={() => ctx.open({ kind: "openItem" })}
+          shortcut="Control++"
+          shortcutLabel={t("common:keys.ctrlPlus")}
+        >
           {t("pos:menu.openItem")}
         </Button>
         {ctx.session.permissions.includes("sales.create") ? (
@@ -158,7 +163,13 @@ export function PosMenu({ ctx, onClose }: { ctx: PosContext; onClose: () => void
               {t("pos:menu.confirmCancel")}
             </Button>
           ) : (
-            <Button variant="danger" className={item} onClick={() => setConfirmCancel(true)}>
+            <Button
+              variant="danger"
+              className={item}
+              onClick={() => setConfirmCancel(true)}
+              shortcut="Control+Delete"
+              shortcutLabel={t("common:keys.ctrlDelete")}
+            >
               {t("pos:menu.cancelSale")}
             </Button>
           )

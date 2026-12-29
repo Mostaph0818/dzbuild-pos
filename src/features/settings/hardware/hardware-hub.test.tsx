@@ -120,6 +120,20 @@ describe("kitchen printers and Windows-driver printers", () => {
     });
   });
 
+  it("hides the printer and drawer tabs when the PC has neither", async () => {
+    mockHub({
+      hardware_get: () => ({ ...hardwareV2Fixture, hasPrinter: false, hasDrawer: false }),
+      packs_state: () => packState({ modules: ["restaurant"] }),
+    });
+    renderWithProviders(<HardwareHub />);
+    expect(await screen.findByRole("tab", { name: "Balance" })).toBeInTheDocument();
+    expect(screen.queryByRole("tab", { name: "Tiroir" })).toBeNull();
+    expect(screen.queryByRole("tab", { name: "Étiquettes" })).toBeNull();
+    expect(screen.queryByRole("tab", { name: "Cuisine" })).toBeNull();
+    // the answers stay changeable here
+    expect(screen.getAllByRole("radio", { name: "Non" })).toHaveLength(2);
+  });
+
   it("has no kitchen tab without the restaurant module", async () => {
     mockHub({ packs_state: () => packState({ modules: [] }) });
     renderWithProviders(<HardwareHub />);

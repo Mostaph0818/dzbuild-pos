@@ -90,6 +90,7 @@ export const ownerSession: Session = {
   roleNameFr: "Propriétaire",
   roleNameEn: "Owner",
   isOwner: true,
+  hasPin: true,
   lang: "fr",
   permissions: ALL_PERMISSIONS,
   discountLimitBp: 10_000,
@@ -165,6 +166,7 @@ export const ownerTile: UserTile = {
   roleNameFr: "Propriétaire",
   roleNameEn: "Owner",
   lang: "fr",
+  hasPin: true,
 };
 
 export const settingsValues: Record<string, unknown> = {
@@ -292,6 +294,7 @@ export const userFixture: User = {
   roleNameEn: "Owner",
   isOwner: true,
   lang: "fr",
+  hasPin: true,
   active: true,
   discountLimitBp: 10_000,
   lastLoginAt: 1_790_596_800_000,

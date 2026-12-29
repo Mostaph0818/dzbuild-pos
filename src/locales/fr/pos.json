@@ -71,9 +71,20 @@
   },
   "closed": {
     "title": "La caisse est fermée",
-    "body": "Ouvrez une session de caisse pour vendre.",
-    "open": "Ouvrir la caisse",
+    "body": "Aucune session de caisse n'est ouverte pour vendre.",
+    "openingTitle": "Ouverture de la caisse",
+    "openingBody": "Ouverture automatique de la session du jour, fond 0…",
+    "loadingTitle": "Vérification de la caisse",
+    "loadingBody": "Vérification de la session de caisse…",
+    "failedBody": "La session de caisse n'a pas pu s'ouvrir automatiquement : {{error}}",
+    "noPermissionBody": "Aucune session n'est ouverte et vous n'avez pas le droit d'en ouvrir une.",
     "back": "Retour au menu"
+  },
+  "confirmSale": {
+    "label": "Confirmer la vente",
+    "shortcut": "Ctrl+Espace",
+    "busy": "Confirmation de la vente…",
+    "failed": "La vente n'a pas pu être confirmée : reste {{amount}}."
   },
   "edit": {
     "title": "Modifier la ligne",
@@ -109,7 +120,7 @@
   "held": {
     "title": "Tickets en attente",
     "empty": "Aucun ticket en attente.",
-    "busy": "Mettez d'abord le ticket en cours en attente ou encaissez-le.",
+    "busy": "Mettez d'abord le ticket en cours en attente ou confirmez sa vente.",
     "recall": "Reprendre",
     "recallNamed": "Reprendre {{label}}",
     "discard": "Supprimer",
@@ -194,7 +205,7 @@
       "f9": "Ouvrir le tiroir",
       "f10": "Répéter la dernière ligne",
       "f11": "Peser un article",
-      "f12": "Encaisser",
+      "f12": "Confirmer la vente",
       "escape": "Menu",
       "plus": "Quantité + 1 sur la ligne choisie",
       "minus": "Quantité - 1 sur la ligne choisie",
@@ -205,6 +216,9 @@
       "flexy": "Recharge flexy",
       "giftVoucher": "Vendre un bon cadeau",
       "serial": "Numéros de série de la ligne choisie",
+      "ctrlSpace": "Confirmer la vente",
+      "ctrlPlus": "Ajouter un article hors liste",
+      "ctrlDelete": "Vider tout le ticket",
       "departments": "Touches rayon"
     }
   },

@@ -3,7 +3,14 @@ import { useTranslation } from "react-i18next";
 import { Splash } from "@/components/splash";
 import { Button } from "@/components/ui/button";
 import { toAppError } from "@/lib/ipc/client";
-import { useFoundDevices, useHardwareConfig, useSaveHardware } from "@/lib/ipc/hardware";
+import {
+  hasDrawer,
+  hasPrinter,
+  useFoundDevices,
+  useHardwareConfig,
+  useSaveHardware,
+} from "@/lib/ipc/hardware";
+import { RadioCards } from "@/components/radio-cards";
 import { useModule } from "@/lib/ipc/pack-state";
 import type { HardwareConfig } from "@/lib/ipc/types";
 import { useErrorText } from "@/lib/use-error-text";
@@ -92,9 +99,18 @@ function Hub({ saved }: { saved: HardwareConfig }) {
   const [tab, setTab] = useState<Tab>("receipt");
   // RST-006, HW-004: the kitchen printers per preparation station, in a restaurant
   const restaurant = useModule("restaurant");
-  const tabs = TABS.filter((id) => id !== "kitchen" || restaurant);
   // Loaded once: the tabs edit this draft, which only `hardware_save` writes back.
   const [config, setConfig] = useState<HardwareConfig>(saved);
+  // What this PC has (setup answers, changeable here): no printer hides the printer
+  // tabs (receipt, labels, kitchen), no drawer hides the drawer tab.
+  const printerTabs: readonly Tab[] = ["receipt", "labels", "kitchen"];
+  const tabs = TABS.filter(
+    (id) =>
+      (id !== "kitchen" || restaurant) &&
+      (hasPrinter(config) || !printerTabs.includes(id)) &&
+      (hasDrawer(config) || id !== "drawer"),
+  );
+  const shownTab = tabs.includes(tab) ? tab : (tabs[0] ?? "scale");
   // The hub's own check before saving: the field and what to do.
   const [problem, setProblem] = useState<{ field: string; text: string } | null>(null);
   const refused = save.error ? toAppError(save.error) : null;
@@ -124,7 +140,29 @@ function Hub({ saved }: { saved: HardwareConfig }) {
   };
   return (
     <div className="flex flex-col gap-6">
-      <DoctorPanel config={saved} />
+      {hasPrinter(config) ? <DoctorPanel config={saved} /> : null}
+      <div className="grid gap-4 sm:grid-cols-2">
+        <RadioCards
+          legend={t("hardware:presence.printer")}
+          name="presence-printer"
+          value={hasPrinter(config) ? "yes" : "no"}
+          onChange={(choice) => setConfig({ ...config, hasPrinter: choice === "yes" })}
+          options={[
+            { value: "yes", label: t("common:answers.yes") },
+            { value: "no", label: t("common:answers.no") },
+          ]}
+        />
+        <RadioCards
+          legend={t("hardware:presence.drawer")}
+          name="presence-drawer"
+          value={hasDrawer(config) ? "yes" : "no"}
+          onChange={(choice) => setConfig({ ...config, hasDrawer: choice === "yes" })}
+          options={[
+            { value: "yes", label: t("common:answers.yes") },
+            { value: "no", label: t("common:answers.no") },
+          ]}
+        />
+      </div>
       <div
         role="tablist"
         aria-label={t("hardware:hub.title")}
@@ -136,11 +174,11 @@ function Hub({ saved }: { saved: HardwareConfig }) {
             id={`hardware-tab-${id}`}
             type="button"
             role="tab"
-            aria-selected={tab === id}
+            aria-selected={shownTab === id}
             aria-controls="hardware-panel"
             className={cn(
               "min-h-11 rounded-t-control px-4 font-semibold",
-              tab === id ? "bg-brand-soft text-ink" : "text-ink-2",
+              shownTab === id ? "bg-brand-soft text-ink" : "text-ink-2",
             )}
             onClick={() => setTab(id)}
           >
@@ -151,21 +189,21 @@ function Hub({ saved }: { saved: HardwareConfig }) {
       <div
         id="hardware-panel"
         role="tabpanel"
-        aria-labelledby={`hardware-tab-${tab}`}
+        aria-labelledby={`hardware-tab-${shownTab}`}
         className="flex flex-col gap-6"
       >
-        {tab === "receipt" ? <HardwareSettings config={config} onChange={setConfig} embedded /> : null}
-        {tab === "labels" ? <LabelPrintersCard {...card} /> : null}
-        {tab === "scale" ? (
+        {shownTab === "receipt" ? <HardwareSettings config={config} onChange={setConfig} embedded /> : null}
+        {shownTab === "labels" ? <LabelPrintersCard {...card} /> : null}
+        {shownTab === "scale" ? (
           <>
             <ScaleCard {...card} />
             <ScaleCodesCard />
           </>
         ) : null}
-        {tab === "displays" ? <DisplayCard {...card} /> : null}
-        {tab === "scanners" ? <ScannersCard {...card} /> : null}
-        {tab === "drawer" ? <DrawerCard {...card} /> : null}
-        {tab === "kitchen" ? <KitchenPrintersCard {...card} /> : null}
+        {shownTab === "displays" ? <DisplayCard {...card} /> : null}
+        {shownTab === "scanners" ? <ScannersCard {...card} /> : null}
+        {shownTab === "drawer" ? <DrawerCard {...card} /> : null}
+        {shownTab === "kitchen" ? <KitchenPrintersCard {...card} /> : null}
       </div>
       <div className="flex flex-col gap-2">
         <div>

@@ -16,7 +16,7 @@ import { formatAmountInput, formatNumber } from "@/lib/format";
 import { useSession } from "@/lib/ipc/auth";
 import { toAppError } from "@/lib/ipc/client";
 import { useCustomer } from "@/lib/ipc/customers";
-import { useHardwareConfig } from "@/lib/ipc/hardware";
+import { hasPrinter, useHardwareConfig } from "@/lib/ipc/hardware";
 import { usePackModules } from "@/lib/ipc/pack-state";
 import { useTillPaymentTypes } from "@/lib/ipc/completion";
 import { useTicketPreview } from "@/lib/ipc/sales";
@@ -531,14 +531,16 @@ export function PaymentDialog({
                   <LanguageToggle value={docLang} onChange={(l) => useCart.getState().setLang(l)} />
                 </div>
               )}
-              <label className="flex items-center gap-3 font-semibold">
-                <Checkbox
-                  checked={printReceipt}
-                  disabled={!configured}
-                  onCheckedChange={(v) => setPrintChoice(v === true)}
-                />
-                {t("payments:printReceipt")}
-              </label>
+              {hasPrinter(hardware.data) ? (
+                <label className="flex items-center gap-3 font-semibold">
+                  <Checkbox
+                    checked={printReceipt}
+                    disabled={!configured}
+                    onCheckedChange={(v) => setPrintChoice(v === true)}
+                  />
+                  {t("payments:printReceipt")}
+                </label>
+              ) : null}
             </div>
             {/* DOC-034: a ticket is a consumer document; the suggestion never blocks the sale. A
                 bilingual receipt (Réglages › Matériel) prints its second language too. */}
@@ -548,7 +550,9 @@ export function PaymentDialog({
                 onSwitch={(l) => useCart.getState().setLang(l)}
               />
             )}
-            {!configured ? <p className="text-sm text-ink-2">{t("payments:noPrinter")}</p> : null}
+            {!configured && hasPrinter(hardware.data) ? (
+              <p className="text-sm text-ink-2">{t("payments:noPrinter")}</p>
+            ) : null}
           </div>
           <div className="flex flex-col gap-3">
             <div className="grid grid-cols-3 gap-2" dir="ltr">

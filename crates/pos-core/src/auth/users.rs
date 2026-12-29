@@ -27,6 +27,9 @@ pub struct UserTile {
     pub role_name_fr: String,
     pub role_name_en: String,
     pub lang: Lang,
+    /// False only for an owner who chose no PIN at first run: the login screen signs
+    /// them in straight from the tile, with no PIN pad.
+    pub has_pin: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Type)]
@@ -41,6 +44,8 @@ pub struct User {
     pub role_name_en: String,
     pub is_owner: bool,
     pub lang: Lang,
+    /// False only for an owner who chose no PIN at first run.
+    pub has_pin: bool,
     pub active: bool,
     pub discount_limit_bp: i32,
     pub last_login_at: Option<i64>,
@@ -86,7 +91,8 @@ pub struct UserUpdate {
 
 const USER_SELECT: &str =
     "SELECT u.id, u.username, u.display_name, u.role_id, r.name_ar, r.name_fr,
-        r.name_en, u.lang, u.active, u.discount_limit_bp, u.last_login_at, u.created_at
+        r.name_en, u.lang, u.active, u.discount_limit_bp, u.last_login_at, u.created_at,
+        u.pin_hash <> '' 
      FROM users u JOIN roles r ON r.id = u.role_id";
 
 fn map_user(r: &Row<'_>) -> rusqlite::Result<User> {
@@ -105,12 +111,14 @@ fn map_user(r: &Row<'_>) -> rusqlite::Result<User> {
         discount_limit_bp: r.get(9)?,
         last_login_at: r.get(10)?,
         created_at: r.get(11)?,
+        has_pin: r.get(12)?,
     })
 }
 
 pub fn list_tiles(conn: &Connection) -> Result<Vec<UserTile>, AppError> {
     let mut stmt = conn.prepare(
-        "SELECT u.id, u.display_name, u.role_id, r.name_ar, r.name_fr, r.name_en, u.lang
+        "SELECT u.id, u.display_name, u.role_id, r.name_ar, r.name_fr, r.name_en, u.lang,
+                u.pin_hash <> ''
          FROM users u JOIN roles r ON r.id = u.role_id
          WHERE u.active = 1 ORDER BY u.display_name COLLATE NOCASE, u.id",
     )?;
@@ -124,6 +132,7 @@ pub fn list_tiles(conn: &Connection) -> Result<Vec<UserTile>, AppError> {
                 role_name_fr: r.get(4)?,
                 role_name_en: r.get(5)?,
                 lang: r.get(6)?,
+                has_pin: r.get(7)?,
             })
         })?
         .collect::<Result<Vec<_>, _>>()?;
@@ -212,7 +221,16 @@ fn check_discount(bp: i32) -> Result<(), AppError> {
 }
 
 /// Only Argon2id PHC strings are stored: a plaintext PIN reaching this point is a caller bug.
+/// The one exception is an owner's no-PIN sentinel ([`pin::NO_PIN`]), allowed at insert
+/// only (`allow_no_pin`); a PIN reset always stores a real hash.
 fn check_pin_hash(pin_hash: &str) -> Result<(), AppError> {
+    check_pin_hash_maybe_no_pin(pin_hash, false)
+}
+
+fn check_pin_hash_maybe_no_pin(pin_hash: &str, allow_no_pin: bool) -> Result<(), AppError> {
+    if allow_no_pin && pin::is_no_pin(pin_hash) {
+        return Ok(());
+    }
     if pin::is_pin_hash(pin_hash) {
         Ok(())
     } else {
@@ -334,7 +352,8 @@ fn insert(
     pin_hash: &str,
     from: Option<&str>,
 ) -> Result<User, AppError> {
-    check_pin_hash(pin_hash)?;
+    // No PIN is an owner's first-run choice only; every other user gets a real hash.
+    check_pin_hash_maybe_no_pin(pin_hash, input.role_id == OWNER_ROLE_ID)?;
     let display_name = clean_display_name(&input.display_name)?;
     check_discount(input.discount_limit_bp)?;
     roles::get(tx, &input.role_id)?;

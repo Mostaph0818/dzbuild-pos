@@ -6,7 +6,7 @@ import { useLogin } from "@/lib/ipc/auth";
 import { errorKey, toAppError } from "@/lib/ipc/client";
 import { qk } from "@/lib/ipc/keys";
 import { useUsers } from "@/lib/ipc/users";
-import { isTooSimplePin, pinErrors } from "@/lib/pin";
+import { pinErrors } from "@/lib/pin";
 import { createQueryClient } from "@/lib/query";
 import { applyTheme, nextTheme } from "@/lib/theme";
 import { ownerSession } from "@/test/fixtures";
@@ -58,13 +58,10 @@ describe("ipc layer", () => {
     expect([nextTheme("system"), nextTheme("light"), nextTheme("dark")]).toEqual(["light", "dark", "system"]);
   });
 
-  it("mirrors the Rust PIN simplicity rule", () => {
-    expect(["1111", "1234", "9876", "34567"].every(isTooSimplePin)).toBe(true);
-    expect(["2580", "7391", "20262026"].some(isTooSimplePin)).toBe(false);
-    expect(pinErrors("1234", "1243")).toEqual({
-      pin: "validation:pinTooSimple",
-      pinConfirm: "validation:pinMismatch",
-    });
+  it("accepts any 4-8 digit PIN, simple runs included", () => {
+    expect(pinErrors("1234", "1234")).toEqual({});
+    expect(pinErrors("1111", "1111")).toEqual({});
+    expect(pinErrors("1234", "1243")).toEqual({ pinConfirm: "validation:pinMismatch" });
     expect(pinErrors("12a", "12a")).toEqual({ pin: "validation:pinFormat" });
     expect(pinErrors("2580", "2580")).toEqual({});
   });

@@ -40,6 +40,11 @@ export function LoginScreen() {
     if (!selected) return;
     login.mutate({ user: selected.id, pin }, { onError: () => setPin("") });
   };
+  /** An owner who chose no PIN signs in straight from the tile; anyone else gets the pad. */
+  const pick = (tile: UserTile) => {
+    if (tile.hasPin) setSelected(tile);
+    else login.mutate({ user: tile.id, pin: "" });
+  };
 
   return (
     <div className="flex min-h-dvh flex-col bg-bg text-ink">
@@ -88,7 +93,7 @@ export function LoginScreen() {
                 <li key={tile.id}>
                   <button
                     type="button"
-                    onClick={() => setSelected(tile)}
+                    onClick={() => pick(tile)}
                     className="flex w-full flex-col items-center gap-2 rounded-card border border-line bg-surface p-4 hover:bg-surface-2"
                   >
                     <Avatar name={tile.displayName} size="lg" />
@@ -103,6 +108,11 @@ export function LoginScreen() {
                 </li>
               ))}
             </ul>
+            {login.error ? (
+              <p role="alert" className="text-center text-danger">
+                {errorText(login.error)}
+              </p>
+            ) : null}
             <DemoPins />
           </section>
         )}

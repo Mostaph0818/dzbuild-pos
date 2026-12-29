@@ -58,7 +58,7 @@ pub(crate) fn host_db(dir: &Path) -> (Db, String) {
             wilaya: Some("16".into()),
             phone: None,
             owner_name: "Amine Benali".into(),
-            owner_pin: OWNER_PIN.into(),
+            owner_pin: Some(OWNER_PIN.into()),
         },
     )
     .unwrap();
