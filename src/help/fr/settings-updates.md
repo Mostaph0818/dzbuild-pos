@@ -1,10 +1,10 @@
 # Mises à jour
 
-DZBuild POS se met à jour tout seul, sans jamais interrompre une journée de caisse.
+mizanpos se met à jour tout seul, sans jamais interrompre une journée de caisse.
 
 ## Comment ça marche
 
-- Une fois par jour, s'il y a Internet, DZBuild POS cherche une nouvelle version.
+- Une fois par jour, s'il y a Internet, mizanpos cherche une nouvelle version.
 - Il la télécharge quand la caisse est fermée et vérifie qu'elle vient bien de DZBuild : un fichier modifié ou incomplet est refusé.
 - Il ne l'installe jamais pendant qu'une caisse est ouverte. Elle vous est proposée après le Z, ou à la prochaine connexion.
 
@@ -21,4 +21,4 @@ DZBuild POS se met à jour tout seul, sans jamais interrompre une journée de ca
 
 ## En cas de problème
 
-Réinstallez la version précédente depuis dzbuild.com/pos : vos données restent en place. La sauvegarde faite avant la mise à jour est dans [Réglages › Sauvegardes](route:/settings/backups).
+Réinstallez la version précédente depuis github.com/Mostaph0818/dzbuild-pos/releases : vos données restent en place. La sauvegarde faite avant la mise à jour est dans [Réglages › Sauvegardes](route:/settings/backups).

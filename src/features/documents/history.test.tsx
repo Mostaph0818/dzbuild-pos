@@ -137,7 +137,7 @@ describe("audit and integrity", () => {
     renderWithProviders(<AuditSettings />);
     await user.click(await screen.findByRole("button", { name: "Vérifier les tickets et les clôtures" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(
-      "Reçus de versement : modification détectée au reçu RV2026-000002. Contactez le support DZBuild.",
+      "Reçus de versement : modification détectée au reçu RV2026-000002. Contactez le support mizanpos.",
     );
   });
 
@@ -164,12 +164,12 @@ describe("audit and integrity", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Journal du poste C3 : modification trouvée à partir de la ligne 7. Contactez le support DZBuild.",
+        "Journal du poste C3 : modification trouvée à partir de la ligne 7. Contactez le support mizanpos.",
       ),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Journaux des postes réunis sur ce poste principal : une modification a été trouvée. Contactez le support DZBuild.",
+        "Journaux des postes réunis sur ce poste principal : une modification a été trouvée. Contactez le support mizanpos.",
       ),
     ).toBeInTheDocument();
   });

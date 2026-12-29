@@ -1,6 +1,6 @@
 # Restaurer une sauvegarde
 
-Quand le fichier des données de la boutique est endommagé (disque en panne, coupure de courant), DZBuild POS affiche un écran rouge au lieu de s'ouvrir. Rien n'est perdu tant qu'une sauvegarde existe.
+Quand le fichier des données de la boutique est endommagé (disque en panne, coupure de courant), mizanpos affiche un écran rouge au lieu de s'ouvrir. Rien n'est perdu tant qu'une sauvegarde existe.
 
 ## Sur l'écran rouge
 
@@ -19,5 +19,5 @@ Quand le fichier des données de la boutique est endommagé (disque en panne, co
 ## Si ça ne marche pas
 
 - « Trop de codes PIN erronés » : attendez 15 minutes.
-- « Version plus récente » : installez d'abord la dernière version de DZBuild POS.
+- « Version plus récente » : installez d'abord la dernière version de mizanpos.
 - Sinon, exportez le [diagnostic](help:settings-diagnostics) et contactez l'assistance.

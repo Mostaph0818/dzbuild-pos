@@ -1,9 +1,9 @@
 // Both installers of a release into dist-release/<version>/ (spec §13, NFR-002):
-//   DZBuildPOS-<v>-setup.exe (+ .sig when the updater key is available) ≤ 15 MiB,
-//   DZBuildPOS-<v>-offline-setup.exe (WebView2 runtime inside) ≥ 100 MiB, SHA256SUMS.txt.
+//   mizanpos-<v>-setup.exe (+ .sig when the updater key is available) ≤ 15 MiB,
+//   mizanpos-<v>-offline-setup.exe (WebView2 runtime inside) ≥ 100 MiB, SHA256SUMS.txt.
 // Usage: pnpm release:build [--arch x64|x86]. x64 is the default; `--arch x86` (1.0.0) builds
 // i686-pc-windows-msvc (`rustup target add i686-pc-windows-msvc` once) into
-// DZBuildPOS-<v>-x86-setup.exe and DZBuildPOS-<v>-x86-offline-setup.exe. Both arches merge their
+// mizanpos-<v>-x86-setup.exe and mizanpos-<v>-x86-offline-setup.exe. Both arches merge their
 // lines into the one SHA256SUMS.txt of dist-release/<version>/.
 // The updater key comes from TAURI_SIGNING_PRIVATE_KEY (CI secret) or src-tauri/keys/ (the
 // owner's PC); it is never printed. Signing runs when DZPOS_SIGN_PROVIDER is set.
@@ -53,9 +53,9 @@ export function archLayout(root, version, arch) {
   const bundleDir = path.join(release, "bundle", "nsis");
   return {
     bundleDir,
-    built: path.join(bundleDir, `DZBuild POS_${version}_${bundleLabel}-setup.exe`),
-    setup: `DZBuildPOS-${version}${suffix}-setup.exe`,
-    offlineSetup: `DZBuildPOS-${version}${suffix}-offline-setup.exe`,
+    built: path.join(bundleDir, `mizanpos_${version}_${bundleLabel}-setup.exe`),
+    setup: `mizanpos-${version}${suffix}-setup.exe`,
+    offlineSetup: `mizanpos-${version}${suffix}-offline-setup.exe`,
   };
 }
 
@@ -231,6 +231,13 @@ export async function main(root = process.cwd(), argv = process.argv.slice(2)) {
   const out = path.join(root, "dist-release", version);
   mkdirSync(out, { recursive: true });
   const layout = archLayout(root, version, arch);
+
+  // mizanpos icons are generated from the SVG mark at build time (binary icons are
+  // not the source of truth), so the installer always carries the current logo.
+  execFileSync(process.execPath, [path.join(root, "assets", "brand", "gen-mizanpos-icons.mjs")], {
+    cwd: root,
+    stdio: "inherit",
+  });
 
   const online = path.join(configDir, "online.json");
   writeFileSync(online, JSON.stringify(releaseConfig({ updater, signScript, offline: false })));

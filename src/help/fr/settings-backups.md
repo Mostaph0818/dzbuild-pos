@@ -13,7 +13,7 @@ Vos ventes, votre stock et votre journal des opérations sont gardés dans un se
 - « Choisir une clé USB ou un dossier » : chaque sauvegarde y est copiée et vérifiée.
 - Si la clé est absente, un bandeau le dit ; la sauvegarde du PC, elle, est faite.
 - « Sauvegarder sur une clé USB maintenant » copie une sauvegarde fraîche sur la clé branchée.
-- La copie de secours n'est jamais dans le dossier de données de DZBuild POS, ni dans un dossier synchronisé avec Internet (OneDrive, Google Drive, Dropbox) : vos ventes, vos clients et les codes PIN partiraient sur Internet sans protection. Emportez régulièrement une copie chez vous : une copie gardée ailleurs résiste à un vol ou à un incendie.
+- La copie de secours n'est jamais dans le dossier de données de mizanpos, ni dans un dossier synchronisé avec Internet (OneDrive, Google Drive, Dropbox) : vos ventes, vos clients et les codes PIN partiraient sur Internet sans protection. Emportez régulièrement une copie chez vous : une copie gardée ailleurs résiste à un vol ou à un incendie.
 
 ## Restaurer
 

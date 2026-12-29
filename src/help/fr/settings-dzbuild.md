@@ -1,6 +1,6 @@
 # Liaison DZBuild
 
-Liée à votre compte DZBuild, votre boutique a son site et sa boutique en ligne sur dzbuild.com : votre catalogue y est publié et les commandes en ligne arrivent à la caisse. La liaison est facultative et DZBuild POS reste gratuit avec ou sans elle : sans elle, tout fonctionne (ventes, stock, Z, sauvegardes, impressions).
+Liée à votre compte DZBuild, votre boutique a son site et sa boutique en ligne sur dzbuild.com : votre catalogue y est publié et les commandes en ligne arrivent à la caisse. La liaison est facultative et mizanpos reste gratuit avec ou sans elle : sans elle, tout fonctionne (ventes, stock, Z, sauvegardes, impressions).
 
 ## Lier la boutique
 

@@ -4,26 +4,28 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/dzbuild-pos-logo-horizontal-on-dark.png">
-    <img src="assets/brand/dzbuild-pos-logo-horizontal.png" alt="DZBuild POS" width="420">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/mizanpos-logo-horizontal.svg">
+    <img src="assets/brand/mizanpos-logo-horizontal.svg" alt="mizanpos" width="420">
   </picture>
 </p>
+
+<p align="center"><i>Based on DZBuild POS. Not affiliated with DZBuild.</i></p>
 
 <h3 align="center">Free point of sale and stock management for Algerian shops. Works offline.</h3>
 
 <p align="center">
-  <a href="https://github.com/DZBuild-com/dzbuild-pos/actions/workflows/ci.yml"><img src="https://github.com/DZBuild-com/dzbuild-pos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/DZBuild-com/dzbuild-pos/releases"><img src="https://img.shields.io/github/v/release/DZBuild-com/dzbuild-pos?label=release&color=2EA043" alt="Release"></a>
+  <a href="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml"><img src="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/Mostaph0818/dzbuild-pos/releases"><img src="https://img.shields.io/github/v/release/DZBuild-com/dzbuild-pos?label=release&color=2EA043" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="Licence: GPL-3.0-or-later"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/languages-ar%20%C2%B7%20fr%20%C2%B7%20en-FFC300" alt="Arabic, French, English">
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/settings-ar.png" alt="DZBuild POS settings page, Arabic interface, dark theme" width="820">
+  <img src="assets/screenshots/settings-ar.png" alt="mizanpos settings page, Arabic interface, dark theme" width="820">
 </p>
 
-DZBuild POS is a Windows desktop application for shops in Algeria. It handles the till, stock,
+mizanpos is a Windows desktop application for shops in Algeria. It handles the till, stock,
 customer credit (kridi), suppliers and the invoices required by Algerian law. The interface and the
 printed documents are available in Arabic, French and English. It runs without an internet
 connection and without a subscription.
@@ -31,7 +33,7 @@ connection and without a subscription.
 ## Download
 
 Download the setup from [dzbuild.com/pos](https://dzbuild.com/pos). Each tagged version is also on
-[GitHub Releases](https://github.com/DZBuild-com/dzbuild-pos/releases).
+[GitHub Releases](https://github.com/Mostaph0818/dzbuild-pos/releases).
 
 | Setup | Use it for |
 | --- | --- |
@@ -48,7 +50,7 @@ Each release includes a `SHA256SUMS.txt` file to check the download.
 
 ## Why it is free
 
-DZBuild POS is made by DZBuild, which also runs the [DZBuild](https://dzbuild.com) online store
+mizanpos is made by DZBuild, which also runs the [DZBuild](https://dzbuild.com) online store
 platform. The POS is free: no licence key, no subscription, no account. All features work offline.
 
 A shop that also sells online can link the POS to a DZBuild store to share its catalogue and stock
@@ -75,7 +77,7 @@ in `src-tauri/license.toml`.
 
 ### What it will not do
 
-DZBuild POS does not and will not offer fictive invoices, hidden or "non-billable" stock, or deletion
+mizanpos does not and will not offer fictive invoices, hidden or "non-billable" stock, or deletion
 of sales. These practices are illegal in Algeria. A validated document cannot be edited. It is
 corrected with a credit note or a return, and every change is recorded in the audit journal.
 
@@ -136,9 +138,9 @@ including the list of features that must never be built.
 
 The project is maintained by the DZBuild team. Code, translations, documentation and hardware test reports are all welcome. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) first. Issues labelled
-[good first issue](https://github.com/DZBuild-com/dzbuild-pos/labels/good%20first%20issue) are a
+[good first issue](https://github.com/Mostaph0818/dzbuild-pos/labels/good%20first%20issue) are a
 good place to start. Questions go to
-[Discussions](https://github.com/DZBuild-com/dzbuild-pos/discussions). Everyone taking part follows
+[Discussions](https://github.com/Mostaph0818/dzbuild-pos/discussions). Everyone taking part follows
 the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Security
@@ -151,15 +153,15 @@ privately.
 Arabic, French and English have the same status. Every interface string is a key in
 `src/locales/{ar,fr,en}/*.json`. Words printed on documents are in `crates/pos-docs/locales/`.
 [`src/locales/GLOSSARY.md`](src/locales/GLOSSARY.md) lists the business terms. To fix a wording, open
-a [translation issue](https://github.com/DZBuild-com/dzbuild-pos/issues/new?template=translation.yml)
+a [translation issue](https://github.com/Mostaph0818/dzbuild-pos/issues/new?template=translation.yml)
 or a pull request.
 
 ## Licence
 
-DZBuild POS is free software, released under the
+mizanpos is free software, released under the
 [GNU General Public License, version 3 or later](LICENSE).
 
-The names "DZBuild" and "DZBuild POS" and the logo are trademarks of DZBuild and are not covered by
+The names "DZBuild" and "mizanpos" and the logo are trademarks of DZBuild and are not covered by
 the licence. See [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Links

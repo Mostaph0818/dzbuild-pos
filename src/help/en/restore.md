@@ -1,6 +1,6 @@
 # Restore a backup
 
-When the shop's data file is damaged (disk fault, power cut), DZBuild POS shows a red screen instead of opening. Nothing is lost as long as a backup exists.
+When the shop's data file is damaged (disk fault, power cut), mizanpos shows a red screen instead of opening. Nothing is lost as long as a backup exists.
 
 ## On the red screen
 
@@ -19,5 +19,5 @@ When the shop's data file is damaged (disk fault, power cut), DZBuild POS shows 
 ## When it does not work
 
 - "Too many wrong PINs": wait 15 minutes.
-- "Newer version": install the latest DZBuild POS first.
+- "Newer version": install the latest mizanpos first.
 - Otherwise, export the [diagnostic](help:settings-diagnostics) and contact support.

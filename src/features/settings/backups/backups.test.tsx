@@ -168,7 +168,7 @@ describe("Settings › Backups (M6)", () => {
     renderWithProviders(<BackupsSettings session={ownerSession} />);
     await user.click(await screen.findByRole("button", { name: "Aperçu et restauration" }));
     const dialog = await screen.findByRole("dialog");
-    expect(await within(dialog).findByText(/version plus récente de DZBuild POS/)).toBeInTheDocument();
+    expect(await within(dialog).findByText(/version plus récente de mizanpos/)).toBeInTheDocument();
     expect(
       within(dialog).queryByRole("button", { name: "Restaurer cette sauvegarde" }),
     ).not.toBeInTheDocument();

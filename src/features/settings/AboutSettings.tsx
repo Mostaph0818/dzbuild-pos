@@ -52,6 +52,7 @@ export function AboutSettings({ session }: { session: Session }) {
         </div>
         <p className="text-ink-2">{t("settings:about.tagline")}</p>
         <p className="font-medium">{t("settings:about.free")}</p>
+        <p className="text-ink-2">{t("settings:about.basedOn")}</p>
         <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2">
           {rows.map(([key, value]) => (
             <Fragment key={key}>

@@ -2,11 +2,11 @@
 
 ## Version et dossier
 
-L'écran donne la version de DZBuild POS, le code de caisse de ce PC (poste) et le dossier où il garde ses données.
+L'écran donne la version de mizanpos, le code de caisse de ce PC (poste) et le dossier où il garde ses données.
 
 ## Gratuit
 
-- DZBuild POS est gratuit : pas de licence, pas de clé, pas d'abonnement.
+- mizanpos est gratuit : pas de licence, pas de clé, pas d'abonnement.
 - Les mises à jour sont gratuites aussi ([Mises à jour](help:settings-updates)).
 - Il fonctionne sans internet et garde vos données sur ce PC.
 

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 360" role="img" aria-label="mizanpos">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B3D2E"/>
+      <stop offset="1" stop-color="#0E6B4F"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFE08A"/>
+      <stop offset="1" stop-color="#F5B301"/>
+    </linearGradient>
+    <linearGradient id="word" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0B3D2E"/>
+      <stop offset=".62" stop-color="#0E6B4F"/>
+      <stop offset="1" stop-color="#B97E00"/>
+    </linearGradient>
+  </defs>
+  <g transform="translate(8,8) scale(.672)">
+    <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+    <rect x="16" y="16" width="480" height="480" rx="112" fill="none" stroke="#F5B301" stroke-opacity=".45" stroke-width="6"/>
+    <path d="M84 64l14 20-14 20-14-20zM428 64l14 20-14 20-14-20z" fill="#F5B301" opacity=".85"/>
+    <g stroke="#F5B301" stroke-width="22" stroke-linecap="round" fill="none">
+      <path d="M96 150h320"/><path d="M256 118v226"/>
+      <path d="M128 150l-44 96M128 150l44 96"/>
+      <path d="M384 150l-44 96M384 150l44 96"/>
+    </g>
+    <circle cx="256" cy="112" r="26" fill="url(#gold)"/>
+    <circle cx="256" cy="112" r="11" fill="#0B3D2E"/>
+    <path d="M52 252a76 76 0 0 0 152 0z" fill="url(#gold)"/>
+    <path d="M308 252a76 76 0 0 0 152 0z" fill="url(#gold)"/>
+    <path d="M176 344h160l18 74-26-16-24 16-24-16-24 16-24-16-24 16-26-16z" fill="#FFFFFF"/>
+    <path d="M208 372h96M208 396h64" stroke="#0E6B4F" stroke-width="12" stroke-linecap="round"/>
+  </g>
+  <!-- decorative diamond over the i, echoing Arabic diacritics -->
+  <path d="M552 62l17 24-17 24-17-24z" fill="#F5B301"/>
+  <text x="392" y="238" font-family="Inter, 'Segoe UI', Arial, sans-serif" font-size="146" font-weight="800" letter-spacing="-4" fill="url(#word)">m&#305;zanpos</text>
+  <path d="M404 282c200 34 500 34 820-6" fill="none" stroke="#F5B301" stroke-width="10" stroke-linecap="round"/>
+  <path d="M1248 252l13 18-13 18-13-18z" fill="#0E6B4F"/>
+</svg>

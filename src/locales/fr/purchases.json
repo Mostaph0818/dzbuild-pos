@@ -195,7 +195,7 @@
   },
   "opening": {
     "title": "Solde d'ouverture du fournisseur",
-    "hint": "Ce que la boutique lui devait en commençant avec DZBuild POS, saisi une seule fois.",
+    "hint": "Ce que la boutique lui devait en commençant avec mizanpos, saisi une seule fois.",
     "owed": "La boutique doit au fournisseur",
     "advance": "Le fournisseur doit à la boutique (avance)"
   }

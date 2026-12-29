@@ -135,7 +135,7 @@
     "installHint": "Choisissez le fichier .json du pack, puis son fichier .sig (la signature de DZBuild). Un pack sans la signature de DZBuild est refusé.",
     "done": "Installé : il s'appliquera au prochain démarrage.",
     "restart": "Redémarrer pour l'appliquer",
-    "restarting": "DZBuild POS redémarre…"
+    "restarting": "mizanpos redémarre…"
   },
   "hardware": {
     "mode": "Mode d'impression",

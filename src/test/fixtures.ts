@@ -303,7 +303,7 @@ export const userFixture: User = {
 
 export const backupFixture: BackupInfo = {
   fileName: "pos-20260928-130000-000-manual.db",
-  path: "C:\\Users\\shop\\AppData\\Roaming\\dev.dzbuild.pos\\backups\\pos-20260928-130000-000-manual.db",
+  path: "C:\\Users\\shop\\AppData\\Roaming\\dev.mizanpos.app\\backups\\pos-20260928-130000-000-manual.db",
   at: 1_790_596_800_000,
   size: 524_288,
   kind: "manual",
@@ -348,9 +348,9 @@ export const auditRowFixture: AuditRow = {
 };
 
 export const appInfoFixture: AppInfo = {
-  name: "DZBuild POS",
+  name: "mizanpos",
   version: "0.1.0",
-  identifier: "dev.dzbuild.pos",
+  identifier: "dev.mizanpos.app",
   paths: {
     dataDir: "C:\\data",
     dbPath: "C:\\data\\pos.db",

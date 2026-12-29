@@ -8,8 +8,8 @@ use serde_json::Value;
 use specta::Type;
 use std::path::Path;
 
-pub const RULE_TCP: &str = "DZBuild POS LAN";
-pub const RULE_MDNS: &str = "DZBuild POS mDNS";
+pub const RULE_TCP: &str = "mizanpos LAN";
+pub const RULE_MDNS: &str = "mizanpos mDNS";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, Type)]
 #[serde(rename_all = "snake_case")]
@@ -285,11 +285,11 @@ mod tests {
     #[test]
     fn the_installer_rules_are_exact() {
         let [tcp, mdns] = install_commands(std::path::Path::new(
-            "C:\\Program Files\\DZBuild POS\\DZBuild POS.exe",
+            "C:\\Program Files\\mizanpos\\mizanpos.exe",
         ));
         assert_eq!(
             tcp,
-            "netsh advfirewall firewall add rule name=\"DZBuild POS LAN\" dir=in action=allow protocol=TCP localport=7345 profile=private program=\"C:\\Program Files\\DZBuild POS\\DZBuild POS.exe\" enable=yes"
+            "netsh advfirewall firewall add rule name=\"DZBuild POS LAN\" dir=in action=allow protocol=TCP localport=7345 profile=private program=\"C:\\Program Files\\mizanpos\\mizanpos.exe\" enable=yes"
         );
         assert!(
             mdns.contains("protocol=UDP localport=5353")
@@ -331,7 +331,7 @@ mod check_tests {
     #[test]
     fn the_script_names_both_rules() {
         let script = check_script(RULE_TCP, RULE_MDNS);
-        assert!(script.contains("'DZBuild POS LAN'") && script.contains("'DZBuild POS mDNS'"));
+        assert!(script.contains("'mizanpos LAN'") && script.contains("'mizanpos mDNS'"));
         assert!(
             !script.contains('"'),
             "no double quote to escape on the command line"

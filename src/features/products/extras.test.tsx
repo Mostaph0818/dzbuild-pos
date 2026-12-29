@@ -148,7 +148,7 @@ describe("product photo", () => {
     const picks: unknown[] = [];
     mockCommands({
       auth_session: () => managerSession,
-      app_data_dir: () => "C:\\Users\\a\\AppData\\Roaming\\dev.dzbuild.pos",
+      app_data_dir: () => "C:\\Users\\a\\AppData\\Roaming\\dev.mizanpos.app",
       products_pick_image: (args) => {
         picks.push(args);
         return null;
@@ -161,7 +161,7 @@ describe("product photo", () => {
     const img = await screen.findByRole("img", { name: "Photo de Lait Candia 1 L" });
     expect(img).toHaveAttribute(
       "src",
-      mediaUrl("C:\\Users\\a\\AppData\\Roaming\\dev.dzbuild.pos", image, true),
+      mediaUrl("C:\\Users\\a\\AppData\\Roaming\\dev.mizanpos.app", image, true),
     );
     await user.click(screen.getByRole("button", { name: "Choisir une photo" }));
     await waitFor(() => expect(picks).toEqual([{ id: "p-milk" }]));

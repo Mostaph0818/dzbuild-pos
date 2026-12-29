@@ -16,5 +16,5 @@ La carte « Assistance » ouvre WhatsApp ou la page web d'assistance que le prop
 
 ## Journaux techniques
 
-- « Détail des journaux techniques » règle ce que DZBuild POS note : Réduit, Normal ou Détaillé.
+- « Détail des journaux techniques » règle ce que mizanpos note : Réduit, Normal ou Détaillé.
 - Choisissez « Détaillé » seulement si l'assistance le demande.

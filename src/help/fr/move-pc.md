@@ -9,7 +9,7 @@
 
 ## Sur le nouveau PC
 
-1. Installez DZBuild POS.
+1. Installez mizanpos.
 2. Au premier écran, choisissez « Transférer ma boutique depuis un autre PC (fichier .dzpos) », puis le fichier `.dzpos`.
 3. L'application redémarre avec votre boutique.
 4. Connectez-vous avec votre code PIN.

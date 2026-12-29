@@ -1,7 +1,7 @@
 {
   "activation": {
-    "title": "Activate DZBuild POS",
-    "intro": "This PC needs a DZBuild POS licence: a 7-day trial or a lifetime licence. Send this PC's code to DZBuild, then paste the key you receive.",
+    "title": "Activate mizanpos",
+    "intro": "This PC needs a mizanpos licence: a 7-day trial or a lifetime licence. Send this PC's code to DZBuild, then paste the key you receive.",
     "language": "Language",
     "step1": "1. Send this code to DZBuild",
     "step2": "2. Paste the key you received",
@@ -36,7 +36,7 @@
     "otherDevice": "The licence found belongs to another PC ({{code}}): this PC changed (disk, Windows or processor). Send the new code below.",
     "tampered": "This PC's licence data was changed. Paste your key again to activate it again.",
     "refused": "This PC's licence is no longer accepted. Contact DZBuild for a new key.",
-    "deviceUnreadable": "Windows does not give this PC's identity. Restart it; if it continues, contact DZBuild support."
+    "deviceUnreadable": "Windows does not give this PC's identity. Restart it; if it continues, contact mizanpos support."
   },
   "banner": {
     "readOnly": "Read-only mode: sales and changes are blocked. Reports, exports and backups stay available.",

@@ -1,4 +1,4 @@
-import markUrl from "../../assets/brand/dzbuild-pos-mark.svg";
+import markUrl from "../../assets/brand/mizanpos-mark.svg";
 
-/** The DZBuild POS mark (yellow circle, smiling bag, torn receipt). */
+/** The mizanpos mark (gold balance scale over a receipt, on deep green). */
 export { markUrl };

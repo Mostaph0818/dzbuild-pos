@@ -1,4 +1,4 @@
-# DZBuild POS glossary (ar / fr / en)
+# mizanpos glossary (ar / fr / en)
 
 One concept, one word, everywhere (spec §10.6). Algerian business usage wins over textbook terms.
 Add a row before introducing a new business word in any catalogue.
@@ -91,8 +91,8 @@ Add a row before introducing a new business word in any catalogue.
 | 84 | Count variance | Écart | الفارق | Variance | counted minus expected, valued at the CMUP |
 | 85 | Minimum stock | Stock minimum | الحد الأدنى للمخزون | Minimum stock | per product and location; the low-stock alert |
 | 86 | Blind count | Inventaire à l'aveugle | جرد أعمى | Blind count | the counter does not see the expected quantities |
-| 87 | Opening balance | Solde d'ouverture | رصيد افتتاحي | Opening balance | kridi or supplier debt carried over from before DZBuild POS; once per account |
-| 88 | Opening stock | Stock d'ouverture | المخزون الافتتاحي | Opening stock | the quantities on hand when the shop starts with DZBuild POS (import) |
+| 87 | Opening balance | Solde d'ouverture | رصيد افتتاحي | Opening balance | kridi or supplier debt carried over from before mizanpos; once per account |
+| 88 | Opening stock | Stock d'ouverture | المخزون الافتتاحي | Opening stock | the quantities on hand when the shop starts with mizanpos (import) |
 | 89 | Mandatory mentions | Mentions obligatoires | البيانات الإلزامية | Mandatory mentions | décret 05-468 art. 3 |
 | 90 | Document archive | Archive des documents | أرشيف الوثائق | Document archive | every document, never deleted |
 | 91 | Fiscal archive | Archive fiscale | الأرشيف الجبائي | Fiscal archive | zip with manifest, 10 years |

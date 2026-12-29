@@ -14,7 +14,7 @@ Ces réglages s'appliquent aux factures, devis, bons et avoirs A4 ([les document
 
 ## L'arabe sur les documents
 
-L'information du consommateur se donne en arabe (décret 13-378) : choisissez quand DZBuild POS vous prévient avant d'imprimer un document ou une étiquette sans arabe.
+L'information du consommateur se donne en arabe (décret 13-378) : choisissez quand mizanpos vous prévient avant d'imprimer un document ou une étiquette sans arabe.
 
 ## Imprimantes A4 de ce poste
 

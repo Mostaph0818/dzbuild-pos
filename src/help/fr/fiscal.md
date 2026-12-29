@@ -1,6 +1,6 @@
 # Fiscalité
 
-L'écran [Fiscalité](route:/reports/fiscal) prépare vos déclarations ; DZBuild POS ne déclare rien à votre place.
+L'écran [Fiscalité](route:/reports/fiscal) prépare vos déclarations ; mizanpos ne déclare rien à votre place.
 
 ## Déclaration G50
 

@@ -1,5 +1,5 @@
 {
-  "appName": "DZBuild POS",
+  "appName": "mizanpos",
   "actions": {
     "save": "Enregistrer",
     "cancel": "Annuler",
@@ -37,22 +37,22 @@
   },
   "comingSoon": {
     "title": "{{module}} : bientôt disponible",
-    "body": "Ce module arrive dans une prochaine mise à jour de DZBuild POS. En attendant, préparez votre boutique dans les réglages.",
+    "body": "Ce module arrive dans une prochaine mise à jour de mizanpos. En attendant, préparez votre boutique dans les réglages.",
     "action": "Ouvrir les réglages"
   },
   "terminal": { "code": "Poste {{code}}" },
   "fatal": {
-    "title": "DZBuild POS ne peut pas ouvrir ses données",
-    "body": "Vos données n'ont pas été effacées. Ne déplacez, ne supprimez et ne remplacez aucun fichier du dossier des données. Ne copiez jamais une sauvegarde par-dessus le fichier pos.db : vous pourriez perdre vos ventes. Copiez tout le dossier des données sur une clé USB et contactez le support DZBuild.",
+    "title": "mizanpos ne peut pas ouvrir ses données",
+    "body": "Vos données n'ont pas été effacées. Ne déplacez, ne supprimez et ne remplacez aucun fichier du dossier des données. Ne copiez jamais une sauvegarde par-dessus le fichier pos.db : vous pourriez perdre vos ventes. Copiez tout le dossier des données sur une clé USB et contactez le support mizanpos.",
     "dataFolder": "Dossier des données",
     "openFolder": "Ouvrir le dossier des données"
   },
   "nativeFatal": {
-    "body": "DZBuild POS n'a pas pu démarrer. Vos données n'ont pas été touchées. Redémarrez l'ordinateur ; si cela se reproduit, contactez le support DZBuild et envoyez le fichier crash.log du dossier logs de %APPDATA%\\dev.dzbuild.pos."
+    "body": "mizanpos n'a pas pu démarrer. Vos données n'ont pas été touchées. Redémarrez l'ordinateur ; si cela se reproduit, contactez le support mizanpos et envoyez le fichier crash.log du dossier logs de %APPDATA%\\dev.mizanpos.app."
   },
   "recovery": {
     "start": "Restaurer une sauvegarde",
-    "newerDatabase": "Ces données ont été enregistrées par une version plus récente de DZBuild POS. Installez la dernière version.",
+    "newerDatabase": "Ces données ont été enregistrées par une version plus récente de mizanpos. Installez la dernière version.",
     "download": "Télécharger la dernière version",
     "found": "Sauvegardes trouvées",
     "none": "Aucune sauvegarde trouvée. Branchez la clé USB qui contient vos sauvegardes.",
@@ -67,7 +67,7 @@
     "invalid": "Cette sauvegarde est endommagée. Choisissez-en une autre.",
     "owner": "Propriétaire",
     "pin": "Code PIN du propriétaire (celui de cette sauvegarde)",
-    "moveAside": "Les fichiers endommagés seront déplacés dans le dossier des sauvegardes (corrupt-…), jamais effacés. DZBuild POS redémarrera sur cette sauvegarde.",
+    "moveAside": "Les fichiers endommagés seront déplacés dans le dossier des sauvegardes (corrupt-…), jamais effacés. mizanpos redémarrera sur cette sauvegarde.",
     "restore": "Restaurer et redémarrer",
     "restarting": "Redémarrage sur la sauvegarde du {{date}}…",
     "keptIn": "Fichiers endommagés conservés dans :",
@@ -76,7 +76,7 @@
       "body": "Ce PC est un poste de caisse : ses données viennent du poste principal. Une sauvegarde le ferait revenir en arrière ; rejoignez plutôt de nouveau le poste principal.",
       "host": "Poste principal",
       "start": "Rejoindre de nouveau le poste principal",
-      "explain": "Les fichiers endommagés seront déplacés dans le dossier des sauvegardes (corrupt-…), jamais effacés. DZBuild POS redémarrera comme un nouveau PC : choisissez « Poste de caisse d'une boutique », puis saisissez le code d'appairage que le poste principal affiche.",
+      "explain": "Les fichiers endommagés seront déplacés dans le dossier des sauvegardes (corrupt-…), jamais effacés. mizanpos redémarrera comme un nouveau PC : choisissez « Poste de caisse d'une boutique », puis saisissez le code d'appairage que le poste principal affiche.",
       "confirm": "Déplacer les fichiers et redémarrer",
       "restarting": "Redémarrage comme nouveau PC…",
       "unsent_one": "1 opération de ce poste n'est pas encore arrivée au poste principal : elle restera dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez l'assistance.",
@@ -104,7 +104,7 @@
   "startup": {
     "restoreFailed": {
       "title": "La sauvegarde n'a pas pu être restaurée",
-      "body": "DZBuild POS a conservé vos données actuelles. Le fichier de sauvegarde est peut-être endommagé ou était encore utilisé : relancez la restauration depuis Réglages, Sauvegardes."
+      "body": "mizanpos a conservé vos données actuelles. Le fichier de sauvegarde est peut-être endommagé ou était encore utilisé : relancez la restauration depuis Réglages, Sauvegardes."
     },
     "numbersReissued": {
       "title": "Des numéros déjà imprimés vont être réattribués",
@@ -112,7 +112,7 @@
     },
     "loggingUnavailable": {
       "title": "Les journaux techniques ne peuvent pas être écrits dans le dossier des données",
-      "body": "DZBuild POS fonctionne normalement. Vérifiez l'espace libre sur le disque et que le dossier des données n'est pas en lecture seule.",
+      "body": "mizanpos fonctionne normalement. Vérifiez l'espace libre sur le disque et que le dossier des données n'est pas en lecture seule.",
       "fallback": "Les journaux techniques de cette session vont dans ce dossier :",
       "none": "Aucun journal technique n'est écrit pendant cette session."
     },
@@ -126,20 +126,20 @@
       "body": "La dernière opération date du {{lastSeen}}, l'horloge indique {{now}}. Corrigez la date et l'heure de Windows : les tickets et le journal des opérations en dépendent. Ce recul est inscrit au journal des opérations."
     },
     "appUpdated": {
-      "title": "DZBuild POS a été mis à jour",
+      "title": "mizanpos a été mis à jour",
       "body": "Version {{from}} → {{to}}. Vos données ont été sauvegardées avant la mise à jour.",
       "whatsNew": "Voir les nouveautés"
     },
     "updateNotInstalled": {
       "title": "La mise à jour n'a pas été installée",
-      "body": "Windows n'a pas lancé l'installation de la version {{version}}, le plus souvent parce que sa demande d'autorisation a été refusée ou que ce compte Windows ne peut pas l'accepter. DZBuild POS a redémarré sur la version actuelle et vos données sont intactes. Pour l'installer, recommencez et acceptez la demande, avec un compte administrateur Windows si besoin."
+      "body": "Windows n'a pas lancé l'installation de la version {{version}}, le plus souvent parce que sa demande d'autorisation a été refusée ou que ce compte Windows ne peut pas l'accepter. mizanpos a redémarré sur la version actuelle et vos données sont intactes. Pour l'installer, recommencez et acceptez la demande, avec un compte administrateur Windows si besoin."
     },
     "datapackSkipped": "Le fichier réglementaire {{file}} n'a pas été utilisé ({{reason}})."
   },
   "tray": {
     "open": "Ouvrir",
     "quit": "Quitter",
-    "tooltip": "DZBuild POS {{version}}",
+    "tooltip": "mizanpos {{version}}",
     "updateReady": "Mise à jour {{version}} prête",
     "backupProblem": "Problème de sauvegarde : ouvrez Réglages › Sauvegardes"
   },
@@ -157,7 +157,7 @@
     },
     "damaged": {
       "title": "Les données de la boutique sont endommagées : arrêtez les ventes",
-      "body": "Une copie de sauvegarde a échoué à sa vérification, et le fichier des données de la boutique aussi. N'enregistrez plus de ventes. Le propriétaire doit restaurer la dernière bonne sauvegarde dans Réglages › Sauvegardes, ou appeler le support DZBuild.",
+      "body": "Une copie de sauvegarde a échoué à sa vérification, et le fichier des données de la boutique aussi. N'enregistrez plus de ventes. Le propriétaire doit restaurer la dernière bonne sauvegarde dans Réglages › Sauvegardes, ou appeler le support mizanpos.",
       "acknowledge": "J'ai compris"
     },
     "mirror": {
@@ -169,7 +169,7 @@
   "backToTop": "Revenir en haut",
   "updatePill": "Mise à jour prête",
   "updateOffer": {
-    "body": "La version {{version}} est prête. L'installer maintenant ? DZBuild POS redémarrera.",
+    "body": "La version {{version}} est prête. L'installer maintenant ? mizanpos redémarrera.",
     "install": "Installer maintenant",
     "later": "Plus tard"
   },

@@ -20,8 +20,8 @@ const firewallOk = {
     ok: true,
   },
   commands: [
-    'netsh advfirewall firewall add rule name="DZBuild POS LAN" dir=in action=allow protocol=TCP localport=7345 profile=private program="C:\\Program Files\\DZBuild POS\\DZBuild POS.exe" enable=yes',
-    'netsh advfirewall firewall add rule name="DZBuild POS mDNS" dir=in action=allow protocol=UDP localport=5353 profile=private program="C:\\Program Files\\DZBuild POS\\DZBuild POS.exe" enable=yes',
+    'netsh advfirewall firewall add rule name="mizanpos LAN" dir=in action=allow protocol=TCP localport=7345 profile=private program="C:\\Program Files\\mizanpos\\mizanpos.exe" enable=yes',
+    'netsh advfirewall firewall add rule name="mizanpos mDNS" dir=in action=allow protocol=UDP localport=5353 profile=private program="C:\\Program Files\\mizanpos\\mizanpos.exe" enable=yes',
   ],
 };
 

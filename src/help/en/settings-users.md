@@ -4,7 +4,7 @@
 
 - Create one user per person: the action log then says who did what.
 - Each one has their own PIN of 4 to 8 digits.
-- Each one has their own language: DZBuild POS shows in it when they sign in.
+- Each one has their own language: mizanpos shows in it when they sign in.
 
 ## Roles
 

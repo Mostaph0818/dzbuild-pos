@@ -879,7 +879,7 @@
     }
   },
   "archive": {
-    "readme": "Complete data of your shop, exported by DZBuild POS. One CSV file per table (semicolon separated). Amounts are in centimes (119000 = 1,190.00 DA), quantities in thousandths (1500 = 1.5), rates in basis points (1900 = 19 %), date-times in Unix milliseconds. PIN codes and pictures are not exported. To restore your shop on another PC, use the .dzpos backup file instead."
+    "readme": "Complete data of your shop, exported by mizanpos. One CSV file per table (semicolon separated). Amounts are in centimes (119000 = 1,190.00 DA), quantities in thousandths (1500 = 1.5), rates in basis points (1900 = 19 %), date-times in Unix milliseconds. PIN codes and pictures are not exported. To restore your shop on another PC, use the .dzpos backup file instead."
   },
   "a4": {
     "route": {
@@ -1123,7 +1123,7 @@
   },
   "fiscalArchive": {
     "readme": {
-      "title": "FISCAL ARCHIVE — DZBuild POS",
+      "title": "FISCAL ARCHIVE — mizanpos",
       "content": "For the period given in manifest.json, this archive holds every validated document (receipts, invoices, credit notes, notes…) with its lines, taxes, payments, parties and links, the audit journal of the period, the Z closures, the versement receipts, the numbering counters with their journaled skips and the company's identity. Nothing is deleted from the database: this archive is a copy of it.",
       "files": "Files: company.csv, documents.csv, document_lines.csv, document_taxes.csv, payments.csv, document_parties.csv, document_links.csv, audit_log.csv, cash_closures.csv, counters.csv, receipts.csv (versement receipts), counter_skips.csv (numbers a restore skipped, journaled), lan_journal.csv (the tills' journals kept by the main PC) (UTF-8 CSV, comma separated, one header row), schema.sql (database structure), chains.json (chain checks), summary.pdf (summary), manifest.json (fingerprints).",
       "hashes": "Every audit journal row and every validated document carries a SHA-256 hash chained to the previous one; the formulas are in manifest.json (algorithms). The SHA-256 of manifest.json is written in the application's audit journal on the day of the export.",
@@ -1147,7 +1147,7 @@
   },
   "diagnostics": {
     "readme": {
-      "title": "DZBuild POS diagnostic",
+      "title": "mizanpos diagnostic",
       "contains": "This file holds: the versions of the software, Windows and WebView2, memory and disk, the settings, the printer list, the technical logs of the last 7 days and the crashes.",
       "excludes": "It does not hold: your sales, your customers and their phone numbers, PIN codes, passwords or the database.",
       "send": "Send it to your support by WhatsApp or e-mail only when they ask for it."

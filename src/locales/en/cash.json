@@ -72,7 +72,7 @@
     "counted": "Counted cash",
     "variance": "Difference",
     "intact": "Receipts and action log checked: nothing was changed.",
-    "broken": "The action log or the receipts were changed. Stop selling on this PC and contact DZBuild support.",
+    "broken": "The action log or the receipts were changed. Stop selling on this PC and contact mizanpos support.",
     "printX": "Print the X report",
     "printZ": "Reprint the Z report",
     "blind": "Blind close: the drawer amounts are not shown. Count the drawer; the variance is worked out at the close."

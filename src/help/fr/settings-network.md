@@ -20,7 +20,7 @@ Plusieurs PC dans la boutique : un poste principal tient les comptes, les postes
 ## Le pare-feu
 
 - Le carton « Pare-feu Windows » du poste principal dit si les postes de caisse peuvent le joindre.
-- L'installation ajoute les règles « DZBuild POS LAN » (TCP 7345) et « DZBuild POS mDNS » (UDP 5353), pour les réseaux privés.
+- L'installation ajoute les règles « mizanpos LAN » (TCP 7345) et « mizanpos mDNS » (UDP 5353), pour les réseaux privés.
 - Si Windows classe le réseau de la boutique comme public, passez-le en réseau privé dans les paramètres de Windows.
 - Un administrateur peut aussi ajouter les règles avec les commandes affichées (« Copier »).
 

@@ -1,10 +1,10 @@
 # Updates
 
-DZBuild POS updates itself, without ever interrupting a till's day.
+mizanpos updates itself, without ever interrupting a till's day.
 
 ## How it works
 
-- Once a day, when there is Internet, DZBuild POS looks for a new version.
+- Once a day, when there is Internet, mizanpos looks for a new version.
 - It downloads it when the till is closed and checks that it really comes from DZBuild: a changed or incomplete file is refused.
 - It never installs it while a till is open. It is offered to you after the Z, or at the next sign-in.
 
@@ -21,4 +21,4 @@ DZBuild POS updates itself, without ever interrupting a till's day.
 
 ## When something goes wrong
 
-Reinstall the previous version from dzbuild.com/pos: your data stays in place. The backup made before the update is in [Settings › Backups](route:/settings/backups).
+Reinstall the previous version from github.com/Mostaph0818/dzbuild-pos/releases: your data stays in place. The backup made before the update is in [Settings › Backups](route:/settings/backups).

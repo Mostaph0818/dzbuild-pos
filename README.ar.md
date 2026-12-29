@@ -4,35 +4,37 @@
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/dzbuild-pos-logo-horizontal-on-dark.png">
-    <img src="assets/brand/dzbuild-pos-logo-horizontal.png" alt="DZBuild POS" width="420">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/brand/mizanpos-logo-horizontal.svg">
+    <img src="assets/brand/mizanpos-logo-horizontal.svg" alt="mizanpos" width="420">
   </picture>
 </p>
+
+<p align="center"><i>Based on DZBuild POS. Not affiliated with DZBuild.</i></p>
 
 <div dir="rtl">
 
 <h3 align="center">برنامج مجاني للبيع وتسيير المخزون للمحلات الجزائرية، يعمل دون إنترنت.</h3>
 
 <p align="center">
-  <a href="https://github.com/DZBuild-com/dzbuild-pos/actions/workflows/ci.yml"><img src="https://github.com/DZBuild-com/dzbuild-pos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/DZBuild-com/dzbuild-pos/releases"><img src="https://img.shields.io/github/v/release/DZBuild-com/dzbuild-pos?label=release&color=2EA043" alt="Release"></a>
+  <a href="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml"><img src="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://github.com/Mostaph0818/dzbuild-pos/releases"><img src="https://img.shields.io/github/v/release/DZBuild-com/dzbuild-pos?label=release&color=2EA043" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="GPL-3.0-or-later"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/languages-ar%20%C2%B7%20fr%20%C2%B7%20en-FFC300" alt="العربية، الفرنسية، الإنجليزية">
 </p>
 
 <p align="center">
-  <img src="assets/screenshots/settings-ar.png" alt="صفحة الإعدادات في DZBuild POS، واجهة عربية، مظهر داكن" width="820">
+  <img src="assets/screenshots/settings-ar.png" alt="صفحة الإعدادات في mizanpos، واجهة عربية، مظهر داكن" width="820">
 </p>
 
-DZBuild POS برنامج لويندوز موجّه للمحلات في الجزائر: الصندوق، المخزون، الكريدي، الموردون، والفواتير
+mizanpos برنامج لويندوز موجّه للمحلات في الجزائر: الصندوق، المخزون، الكريدي، الموردون، والفواتير
 المطابقة للقانون الجزائري. الواجهة والوثائق المطبوعة متوفرة بالعربية والفرنسية والإنجليزية. يعمل دون
 إنترنت ودون اشتراك.
 
 ## التحميل
 
 المثبّتات متوفرة على [dzbuild.com/pos](https://dzbuild.com/pos) وفي صفحة
-[GitHub Releases](https://github.com/DZBuild-com/dzbuild-pos/releases).
+[GitHub Releases](https://github.com/Mostaph0818/dzbuild-pos/releases).
 
 | المثبّت | لمن |
 | --- | --- |
@@ -78,12 +80,12 @@ DZBuild POS برنامج لويندوز موجّه للمحلات في الجز�
 
 يتولى فريق DZBuild صيانة المشروع. المساهمات في البرمجة والترجمة وتجارب العتاد مرحّب بها: اقرأ
 [CONTRIBUTING.md](CONTRIBUTING.md) (بالإنجليزية)، واطرح أسئلتك في
-[Discussions](https://github.com/DZBuild-com/dzbuild-pos/discussions). للتبليغ عن ثغرة أمنية اتبع
+[Discussions](https://github.com/Mostaph0818/dzbuild-pos/discussions). للتبليغ عن ثغرة أمنية اتبع
 [SECURITY.md](SECURITY.md) ولا تفتح تذكرة علنية.
 
 ## الرخصة
 
-برنامج حر تحت رخصة [GNU GPL الإصدار 3 أو أحدث](LICENSE). «DZBuild» و«DZBuild POS» والشعار علامات
+برنامج حر تحت رخصة [GNU GPL الإصدار 3 أو أحدث](LICENSE). «DZBuild» و«mizanpos» والشعار علامات
 تجارية لـ DZBuild غير مشمولة بالرخصة: انظر [TRADEMARKS.md](TRADEMARKS.md).
 
 روابط: [dzbuild.com/pos](https://dzbuild.com/pos) · [المساعدة](https://dzbuild.com/pos/support) ·

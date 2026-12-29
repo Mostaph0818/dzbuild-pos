@@ -4,7 +4,7 @@
 
 - Créez un utilisateur par personne : le journal des opérations dit alors qui a fait quoi.
 - Chacun a son code PIN de 4 à 8 chiffres.
-- Chacun a sa langue : DZBuild POS s'affiche dans la sienne quand il se connecte.
+- Chacun a sa langue : mizanpos s'affiche dans la sienne quand il se connecte.
 
 ## Rôles
 

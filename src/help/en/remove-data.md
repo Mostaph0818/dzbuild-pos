@@ -7,11 +7,11 @@
 
 ## Uninstalling keeps the data
 
-- Uninstalling DZBuild POS never deletes the folder `%APPDATA%\dev.dzbuild.pos`.
+- Uninstalling mizanpos never deletes the folder `%APPDATA%\dev.mizanpos.app`.
 - The box in the uninstaller only removes temporary display files, never your data.
 
 ## Really deleting
 
 1. Close the app.
-2. Delete the folder `%APPDATA%\dev.dzbuild.pos` by hand: in File Explorer, type this path in the address bar.
+2. Delete the folder `%APPDATA%\dev.mizanpos.app` by hand: in File Explorer, type this path in the address bar.
 3. On the next start, the setup wizard opens.

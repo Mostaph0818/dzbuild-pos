@@ -334,7 +334,7 @@ describe("Settings › Backups", () => {
     await user.click(within(dialog).getByRole("button", { name: "Restaurer cette sauvegarde" }));
     await waitFor(() => expect(received).toEqual([{ fileName: backupFixture.fileName, pin: "2580" }]));
     expect(
-      await within(dialog).findByText("Restauration… DZBuild POS redémarre dans un instant."),
+      await within(dialog).findByText("Restauration… mizanpos redémarre dans un instant."),
     ).toBeInTheDocument();
   });
 

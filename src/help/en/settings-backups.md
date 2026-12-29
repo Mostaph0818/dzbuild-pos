@@ -13,7 +13,7 @@ Your sales, stock and action log are kept in one data file on this PC. Backups a
 - "Choose a USB stick or a folder": every backup is copied there and checked.
 - When the stick is missing, a banner says so; the PC's backup is still made.
 - "Back up to a USB stick now" copies a fresh backup to the stick plugged in.
-- The second copy is never inside DZBuild POS's data folder, nor in a folder synced with the Internet (OneDrive, Google Drive, Dropbox): your sales, customers and PINs would go to the Internet without protection. Take a copy home regularly: a copy kept elsewhere survives a theft or a fire.
+- The second copy is never inside mizanpos's data folder, nor in a folder synced with the Internet (OneDrive, Google Drive, Dropbox): your sales, customers and PINs would go to the Internet without protection. Take a copy home regularly: a copy kept elsewhere survives a theft or a fire.
 
 ## Restoring
 

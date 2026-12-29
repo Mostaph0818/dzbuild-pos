@@ -7,7 +7,7 @@
 
 ## Mandatory mentions
 
-- Before validation, DZBuild POS checks the shop's and the buyer's identifiers (NIF, RC…).
+- Before validation, mizanpos checks the shop's and the buyer's identifiers (NIF, RC…).
 - An invoice cannot be validated without these mentions (décret 05-468).
 
 ## Printing and PDF

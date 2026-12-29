@@ -54,11 +54,11 @@ describe("the activation screen", () => {
       },
     });
     renderWithProviders(<App />);
-    expect(await screen.findByRole("heading", { name: "Activer DZBuild POS" })).toBeInTheDocument();
-    expect(screen.queryByText("Installation de DZBuild POS")).not.toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Activer mizanpos" })).toBeInTheDocument();
+    expect(screen.queryByText("Installation de mizanpos")).not.toBeInTheDocument();
     await userEvent.type(screen.getByLabelText("Clé de licence"), "  DZL1.abc.def  ");
     await userEvent.click(screen.getByRole("button", { name: "Activer la licence" }));
-    expect(await screen.findByRole("heading", { name: "Installation de DZBuild POS" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Installation de mizanpos" })).toBeInTheDocument();
     expect(keys).toEqual(["DZL1.abc.def"]);
   });
 

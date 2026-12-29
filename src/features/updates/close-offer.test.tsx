@@ -53,7 +53,7 @@ describe("the offer after the Z", () => {
     await user.click(within(dialog).getByRole("button", { name: "Clôturer et imprimer le Z" }));
     expect(
       await screen.findByText(
-        "La version 0.6.1 est prête. L'installer maintenant ? DZBuild POS redémarrera.",
+        "La version 0.6.1 est prête. L'installer maintenant ? mizanpos redémarrera.",
       ),
     ).toBeInTheDocument();
   });
@@ -89,7 +89,7 @@ describe("the offer after the Z", () => {
     expect(await screen.findByRole("dialog", { name: "Caisse clôturée" })).toBeInTheDocument();
     expect(
       await screen.findByText(
-        "La version 0.6.1 est prête. L'installer maintenant ? DZBuild POS redémarrera.",
+        "La version 0.6.1 est prête. L'installer maintenant ? mizanpos redémarrera.",
       ),
     ).toBeInTheDocument();
   });

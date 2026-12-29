@@ -61,7 +61,7 @@
     "rows": "Lignes",
     "bytes": "Octets",
     "chainsIntact": "Aucun document n'a été modifié.",
-    "chainsBroken": "Une modification a été trouvée dans les documents : l'archive montre où. Contactez le support DZBuild.",
+    "chainsBroken": "Une modification a été trouvée dans les documents : l'archive montre où. Contactez le support mizanpos.",
     "verify": "Vérifier une archive",
     "verifyOk": "Archive intacte : aucun fichier n'a été modifié depuis l'export.",
     "verifyBad": "Fichiers modifiés depuis l'export : {{files}}"

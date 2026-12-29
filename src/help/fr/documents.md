@@ -7,7 +7,7 @@
 
 ## Mentions obligatoires
 
-- Avant la validation, DZBuild POS vérifie les identifiants de la boutique et ceux de l'acheteur (NIF, RC…).
+- Avant la validation, mizanpos vérifie les identifiants de la boutique et ceux de l'acheteur (NIF, RC…).
 - Une facture ne peut pas être validée sans ces mentions (décret 05-468).
 
 ## Imprimer et PDF

@@ -7,7 +7,7 @@ import { mediaUrl } from "@/lib/media";
 import { productHitsFixture } from "@/test/fixtures-m1";
 import { mockCommands, renderWithProviders } from "@/test/render";
 
-const DATA_DIR = "C:\\Users\\a\\AppData\\Roaming\\dev.dzbuild.pos";
+const DATA_DIR = "C:\\Users\\a\\AppData\\Roaming\\dev.mizanpos.app";
 const IMAGE = "products/01923f4e-8a1b-7c2d-9e3f-4a5b6c7d8e9f-1790593200000.jpg";
 
 describe("Light mode at the till", () => {

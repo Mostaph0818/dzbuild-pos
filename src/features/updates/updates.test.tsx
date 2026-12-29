@@ -119,7 +119,7 @@ describe("updates", () => {
     renderWithProviders(<UpdateAfterClose session={ownerSession} />);
     expect(
       await screen.findByText(
-        "La version 0.6.1 est prête. L'installer maintenant ? DZBuild POS redémarrera.",
+        "La version 0.6.1 est prête. L'installer maintenant ? mizanpos redémarrera.",
       ),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Plus tard" }));

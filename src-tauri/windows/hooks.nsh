@@ -1,5 +1,5 @@
-; NSIS hooks for the DZBuild POS installer (tauri.conf.json > bundle.windows.nsis.installerHooks).
-; ${MAINBINARYNAME} is dzbuild-pos, ${BUNDLEID} dev.dzbuild.pos; $UpdateMode is 1 when the
+; NSIS hooks for the mizanpos installer (tauri.conf.json > bundle.windows.nsis.installerHooks).
+; ${MAINBINARYNAME} is dzbuild-pos, ${BUNDLEID} dev.mizanpos.app; $UpdateMode is 1 when the
 ; updater runs the setup with /UPDATE.
 
 ; NFR-002 (online setup <= 15 MB): Tauri includes this file right after its `SetCompressor /SOLID
@@ -21,11 +21,11 @@ SetCompressorDictSize 64
   ; Recreated on every install and update, so a moved $INSTDIR never leaves a stale rule.
   nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="DZBuild POS LAN"'
   Pop $0
-  nsExec::ExecToLog 'netsh advfirewall firewall add rule name="DZBuild POS LAN" dir=in action=allow protocol=TCP localport=7345 profile=private program="$INSTDIR\${MAINBINARYNAME}.exe" enable=yes'
+  nsExec::ExecToLog 'netsh advfirewall firewall add rule name="mizanpos LAN" dir=in action=allow protocol=TCP localport=7345 profile=private program="$INSTDIR\${MAINBINARYNAME}.exe" enable=yes'
   Pop $0
   nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="DZBuild POS mDNS"'
   Pop $0
-  nsExec::ExecToLog 'netsh advfirewall firewall add rule name="DZBuild POS mDNS" dir=in action=allow protocol=UDP localport=5353 profile=private program="$INSTDIR\${MAINBINARYNAME}.exe" enable=yes'
+  nsExec::ExecToLog 'netsh advfirewall firewall add rule name="mizanpos mDNS" dir=in action=allow protocol=UDP localport=5353 profile=private program="$INSTDIR\${MAINBINARYNAME}.exe" enable=yes'
   Pop $0
   ; PLT-017: Windows Error Reporting keeps the last 5 minidumps of the app on this PC. Nothing
   ; is uploaded; the Diagnostic screen only counts them (diagnostics::crash_dumps_dir).
@@ -36,8 +36,8 @@ SetCompressorDictSize 64
 !macroend
 
 ; The confirm page's box ("Supprimer aussi le cache d'affichage…", customLanguageFiles) removes
-; only what can be rebuilt: %LOCALAPPDATA%\dev.dzbuild.pos (WebView2 cache, crash dumps).
-; %APPDATA%\dev.dzbuild.pos (pos.db with the sales and the hash-chained journal, the backups,
+; only what can be rebuilt: %LOCALAPPDATA%\dev.mizanpos.app (WebView2 cache, crash dumps).
+; %APPDATA%\dev.mizanpos.app (pos.db with the sales and the hash-chained journal, the backups,
 ; the logs) always survives an uninstall: erasing it would be a sales-deletion path the product
 ; must never ship (LF 2026 preservation). Removing everything is a documented manual step
 ; (help page "Supprimer toutes les données", remove-data). This hook runs at the start of the
@@ -55,6 +55,10 @@ Var DisplayCacheBoxState
     nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="DZBuild POS LAN"'
     Pop $0
     nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="DZBuild POS mDNS"'
+    Pop $0
+    nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="mizanpos LAN"'
+    Pop $0
+    nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="mizanpos mDNS"'
     Pop $0
     SetRegView 64
     DeleteRegKey HKLM "SOFTWARE\Microsoft\Windows\Windows Error Reporting\LocalDumps\${MAINBINARYNAME}.exe"

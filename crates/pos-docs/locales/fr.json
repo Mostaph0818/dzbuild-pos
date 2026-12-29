@@ -879,7 +879,7 @@
     }
   },
   "archive": {
-    "readme": "Données complètes de votre commerce, exportées par DZBuild POS. Un fichier CSV par table (séparateur ;). Les montants sont en centimes (119000 = 1 190,00 DA), les quantités en millièmes (1500 = 1,5), les taux en points de base (1900 = 19 %), les dates-heures en millisecondes Unix. Les codes PIN et les images ne sont pas exportés. Pour restaurer votre commerce sur un autre PC, utilisez plutôt le fichier de sauvegarde .dzpos."
+    "readme": "Données complètes de votre commerce, exportées par mizanpos. Un fichier CSV par table (séparateur ;). Les montants sont en centimes (119000 = 1 190,00 DA), les quantités en millièmes (1500 = 1,5), les taux en points de base (1900 = 19 %), les dates-heures en millisecondes Unix. Les codes PIN et les images ne sont pas exportés. Pour restaurer votre commerce sur un autre PC, utilisez plutôt le fichier de sauvegarde .dzpos."
   },
   "a4": {
     "route": {
@@ -1123,7 +1123,7 @@
   },
   "fiscalArchive": {
     "readme": {
-      "title": "ARCHIVE FISCALE — DZBuild POS",
+      "title": "ARCHIVE FISCALE — mizanpos",
       "content": "Cette archive contient, pour la période indiquée dans manifest.json, tous les documents validés (tickets, factures, avoirs, bons…) avec leurs lignes, taxes, paiements, parties et liens, le journal d'audit de la période, les clôtures Z, les reçus de versement, les compteurs de numérotation avec leurs sauts journalisés et l'identité de l'entreprise. Rien n'est supprimé de la base : cette archive en est une copie.",
       "files": "Fichiers : company.csv, documents.csv, document_lines.csv, document_taxes.csv, payments.csv, document_parties.csv, document_links.csv, audit_log.csv, cash_closures.csv, counters.csv, receipts.csv (reçus de versement), counter_skips.csv (sauts de numérotation journalisés d'une restauration), lan_journal.csv (journaux des caisses gardés par le PC principal) (CSV UTF-8, séparateur virgule, une ligne d'en-tête), schema.sql (structure de la base), chains.json (vérification des chaînes), summary.pdf (résumé), manifest.json (empreintes).",
       "hashes": "Chaque ligne du journal d'audit et chaque document validé porte une empreinte SHA-256 chaînée à la précédente ; les formules sont dans manifest.json (algorithms). L'empreinte SHA-256 de manifest.json est inscrite dans le journal d'audit de l'application le jour de l'export.",
@@ -1147,7 +1147,7 @@
   },
   "diagnostics": {
     "readme": {
-      "title": "Diagnostic DZBuild POS",
+      "title": "Diagnostic mizanpos",
       "contains": "Ce fichier contient : la version du logiciel, de Windows et de WebView2, la mémoire et le disque, les réglages, la liste des imprimantes, les journaux techniques des 7 derniers jours et les plantages.",
       "excludes": "Il ne contient pas : vos ventes, vos clients et leurs numéros de téléphone, les codes PIN, les mots de passe ni la base de données.",
       "send": "Envoyez-le à votre assistance par WhatsApp ou par e-mail seulement si elle vous le demande."

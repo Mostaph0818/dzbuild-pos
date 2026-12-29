@@ -54,7 +54,7 @@ test("a new install without a licence: a refused key, a good one, then the setup
   await expect(page.getByText("n'est pas une clé de licence", { exact: false })).toBeVisible();
   await page.getByLabel("Clé de licence").fill("DZL1.e2e.key");
   await page.getByRole("button", { name: "Activer la licence" }).click();
-  await expect(page.getByRole("heading", { name: "Installation de DZBuild POS" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Installation de mizanpos" })).toBeVisible();
 });
 
 test("a scanned sale confirmed in one tap, a tile sale with Ctrl+Space, a return with a manager's PIN, then the Z", async ({

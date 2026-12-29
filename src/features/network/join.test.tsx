@@ -116,7 +116,7 @@ describe("JoinWizard", () => {
     await user.click(await screen.findByRole("button", { name: "Choisir" }));
     expect(
       await screen.findByText(
-        "Le poste principal n'a pas la même version de DZBuild POS. Mettez les deux PC à la même version.",
+        "Le poste principal n'a pas la même version de mizanpos. Mettez les deux PC à la même version.",
       ),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Rejoindre" })).toBeDisabled();

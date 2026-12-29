@@ -16,5 +16,5 @@ The "Support" card opens WhatsApp or the support web page the owner saved.
 
 ## Technical logs
 
-- "Technical log detail" sets what DZBuild POS records: Reduced, Normal or Detailed.
+- "Technical log detail" sets what mizanpos records: Reduced, Normal or Detailed.
 - Choose "Detailed" only when support asks for it.

@@ -81,10 +81,10 @@ test("x86 builds i686-pc-windows-msvc under its own target folder and names; x64
   const x64 = archLayout("C:\\repo", "1.0.0", "x64");
   assert.equal(
     x64.built,
-    path.join("C:\\repo", "target", "release", "bundle", "nsis", "DZBuild POS_1.0.0_x64-setup.exe"),
+    path.join("C:\\repo", "target", "release", "bundle", "nsis", "mizanpos_1.0.0_x64-setup.exe"),
   );
-  assert.equal(x64.setup, "DZBuildPOS-1.0.0-setup.exe");
-  assert.equal(x64.offlineSetup, "DZBuildPOS-1.0.0-offline-setup.exe");
+  assert.equal(x64.setup, "mizanpos-1.0.0-setup.exe");
+  assert.equal(x64.offlineSetup, "mizanpos-1.0.0-offline-setup.exe");
   const x86 = archLayout("C:\\repo", "1.0.0", "x86");
   assert.equal(
     x86.built,
@@ -95,29 +95,29 @@ test("x86 builds i686-pc-windows-msvc under its own target folder and names; x64
       "release",
       "bundle",
       "nsis",
-      "DZBuild POS_1.0.0_x86-setup.exe",
+      "mizanpos_1.0.0_x86-setup.exe",
     ),
   );
-  assert.equal(x86.setup, "DZBuildPOS-1.0.0-x86-setup.exe");
-  assert.equal(x86.offlineSetup, "DZBuildPOS-1.0.0-x86-offline-setup.exe");
+  assert.equal(x86.setup, "mizanpos-1.0.0-x86-setup.exe");
+  assert.equal(x86.offlineSetup, "mizanpos-1.0.0-x86-offline-setup.exe");
 });
 
 test("both arches merge their lines into one SHA256SUMS.txt", () => {
   const h = (c) => c.repeat(64);
   const x64 = mergeSums("", [
-    { hash: h("a"), name: "DZBuildPOS-1.0.0-setup.exe" },
-    { hash: h("b"), name: "DZBuildPOS-1.0.0-offline-setup.exe" },
+    { hash: h("a"), name: "mizanpos-1.0.0-setup.exe" },
+    { hash: h("b"), name: "mizanpos-1.0.0-offline-setup.exe" },
   ]);
-  assert.equal(x64, `${h("a")}  DZBuildPOS-1.0.0-setup.exe\n${h("b")}  DZBuildPOS-1.0.0-offline-setup.exe\n`);
+  assert.equal(x64, `${h("a")}  mizanpos-1.0.0-setup.exe\n${h("b")}  mizanpos-1.0.0-offline-setup.exe\n`);
   const both = mergeSums(x64.replace(/\n/g, "\r\n"), [
-    { hash: h("c"), name: "DZBuildPOS-1.0.0-x86-setup.exe" },
-    { hash: h("d"), name: "DZBuildPOS-1.0.0-x86-offline-setup.exe" },
+    { hash: h("c"), name: "mizanpos-1.0.0-x86-setup.exe" },
+    { hash: h("d"), name: "mizanpos-1.0.0-x86-offline-setup.exe" },
   ]);
   assert.equal(both.trim().split("\n").length, 4, "the x64 lines are kept");
   assert.ok(both.startsWith(x64));
-  const rebuilt = mergeSums(both, [{ hash: h("e"), name: "DZBuildPOS-1.0.0-setup.exe" }]);
+  const rebuilt = mergeSums(both, [{ hash: h("e"), name: "mizanpos-1.0.0-setup.exe" }]);
   assert.equal(rebuilt.trim().split("\n").length, 4, "a rebuilt setup replaces its own line");
-  assert.ok(rebuilt.startsWith(`${h("e")}  DZBuildPOS-1.0.0-setup.exe\n`));
+  assert.ok(rebuilt.startsWith(`${h("e")}  mizanpos-1.0.0-setup.exe\n`));
   assert.ok(!rebuilt.includes(h("a")));
   assert.equal(mergeSums("not a sums line\n", []), "", "junk is dropped");
 });

@@ -12,7 +12,7 @@ import { mockCommands, renderWithProviders } from "@/test/render";
  */
 const tillFailure = (code: string) => ({
   error: { code },
-  dataDir: "C:\\Users\\amine\\AppData\\Roaming\\dev.dzbuild.pos",
+  dataDir: "C:\\Users\\amine\\AppData\\Roaming\\dev.mizanpos.app",
   tillOf: "Supérette El Amel",
 });
 

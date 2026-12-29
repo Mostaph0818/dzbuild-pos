@@ -81,16 +81,16 @@ describe("App", () => {
     const calls = mockApp({
       app_startup_error: () => ({
         error: { code: "database_corrupt" },
-        dataDir: "C:\\Users\\shop\\AppData\\Roaming\\dev.dzbuild.pos",
+        dataDir: "C:\\Users\\shop\\AppData\\Roaming\\dev.mizanpos.app",
       }),
       app_open_folder: () => null,
     });
     render(<App />);
-    expect(await screen.findByText("DZBuild POS ne peut pas ouvrir ses données")).toBeInTheDocument();
+    expect(await screen.findByText("mizanpos ne peut pas ouvrir ses données")).toBeInTheDocument();
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Le fichier qui contient les données de la boutique est endommagé",
     );
-    expect(screen.getByText(/dev\.dzbuild\.pos/)).toBeInTheDocument();
+    expect(screen.getByText(/dev\.mizanpos\.app/)).toBeInTheDocument();
     await userEvent.setup().click(screen.getByRole("button", { name: /Ouvrir le dossier des données/ }));
     await waitFor(() => expect(calls).toContain("app_open_folder"));
     expect(calls).not.toContain("setup_status");
@@ -99,7 +99,7 @@ describe("App", () => {
   it("shows the fatal screen without a folder to open when Windows gave no data folder", async () => {
     mockApp({ app_startup_error: () => ({ error: { code: "io_error" }, dataDir: "" }) });
     render(<App />);
-    expect(await screen.findByText("DZBuild POS ne peut pas ouvrir ses données")).toBeInTheDocument();
+    expect(await screen.findByText("mizanpos ne peut pas ouvrir ses données")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: /Ouvrir le dossier des données/ })).toBeNull();
   });
 

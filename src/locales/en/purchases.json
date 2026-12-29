@@ -195,7 +195,7 @@
   },
   "opening": {
     "title": "Supplier opening balance",
-    "hint": "What the shop owed this supplier when it started with DZBuild POS, entered once.",
+    "hint": "What the shop owed this supplier when it started with mizanpos, entered once.",
     "owed": "The shop owes the supplier",
     "advance": "The supplier owes the shop (advance)"
   }

@@ -14,7 +14,7 @@ These settings apply to A4 invoices, quotes, notes and credit notes ([documents]
 
 ## Arabic on documents
 
-Consumer information is given in Arabic (décret 13-378): choose when DZBuild POS warns you before printing a document or a label without Arabic.
+Consumer information is given in Arabic (décret 13-378): choose when mizanpos warns you before printing a document or a label without Arabic.
 
 ## A4 printers of this PC
 

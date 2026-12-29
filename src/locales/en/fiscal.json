@@ -61,7 +61,7 @@
     "rows": "Rows",
     "bytes": "Bytes",
     "chainsIntact": "No document was changed.",
-    "chainsBroken": "A change was found in the documents: the archive shows where. Contact DZBuild support.",
+    "chainsBroken": "A change was found in the documents: the archive shows where. Contact mizanpos support.",
     "verify": "Verify an archive",
     "verifyOk": "Archive intact: no file was changed since the export.",
     "verifyBad": "Files changed since the export: {{files}}"

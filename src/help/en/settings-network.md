@@ -20,7 +20,7 @@ Several PCs in the shop: a main PC holds the books, the tills sell on its copy, 
 ## The firewall
 
 - The "Windows Firewall" card of the main PC says whether the tills can reach it.
-- The installer adds the rules "DZBuild POS LAN" (TCP 7345) and "DZBuild POS mDNS" (UDP 5353), for private networks.
+- The installer adds the rules "mizanpos LAN" (TCP 7345) and "mizanpos mDNS" (UDP 5353), for private networks.
 - When Windows classes the shop's network as public, make it private in Windows settings.
 - An administrator can also add the rules with the commands shown ("Copy").
 

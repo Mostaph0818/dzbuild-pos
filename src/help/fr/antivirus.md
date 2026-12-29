@@ -6,7 +6,7 @@ Un antivirus qui analyse le fichier des données de la boutique pendant l'enregi
 
 ## Que faire
 
-- Ajoutez le dossier `%APPDATA%\dev.dzbuild.pos` aux exclusions de Sécurité Windows : Protection contre les virus et menaces › Gérer les paramètres › Ajouter ou supprimer des exclusions › Ajouter une exclusion › Dossier.
+- Ajoutez le dossier `%APPDATA%\dev.mizanpos.app` aux exclusions de Sécurité Windows : Protection contre les virus et menaces › Gérer les paramètres › Ajouter ou supprimer des exclusions › Ajouter une exclusion › Dossier.
 - Avec un autre antivirus, ajoutez le même dossier à ses exclusions.
 - N'excluez jamais tout le disque.
 

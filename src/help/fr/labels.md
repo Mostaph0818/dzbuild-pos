@@ -6,7 +6,7 @@ L'écran [Étiquettes](route:/products/labels) réunit les modèles, les étique
 
 - Dans [Produits](route:/products), cochez des articles puis « Imprimer des étiquettes » ; une réception ou un inventaire en propose aussi.
 - Choisissez le modèle, la langue des étiquettes, le nombre de copies et l'imprimante d'étiquettes.
-- Un article alimentaire ou réglementé doit avoir une étiquette en arabe (décret 13-378) : DZBuild POS vous prévient.
+- Un article alimentaire ou réglementé doit avoir une étiquette en arabe (décret 13-378) : mizanpos vous prévient.
 
 ## Les modèles
 

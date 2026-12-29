@@ -40,7 +40,7 @@ const valid = {
 
 const failure = (code: string) => ({
   error: { code },
-  dataDir: "C:\\Users\\amine\\AppData\\Roaming\\dev.dzbuild.pos",
+  dataDir: "C:\\Users\\amine\\AppData\\Roaming\\dev.mizanpos.app",
 });
 
 describe("guided restore from the fatal screen", () => {
@@ -138,7 +138,7 @@ describe("guided restore from the fatal screen", () => {
     renderWithProviders(<FatalScreen failure={failure("database_missing")} />);
     await user.click(screen.getByRole("button", { name: "Restaurer une sauvegarde" }));
     await user.click(await screen.findByRole("button", { name: "Vérifier cette sauvegarde" }));
-    expect(await screen.findByText(/version plus récente de DZBuild POS/)).toBeInTheDocument();
+    expect(await screen.findByText(/version plus récente de mizanpos/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Continuer" })).not.toBeInTheDocument();
   });
 

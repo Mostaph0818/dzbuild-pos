@@ -61,7 +61,7 @@
     "host": {
       "title": "Poste principal",
       "listening": "Prêt pour les postes de caisse à l'adresse {{address}}",
-      "notListening": "Les postes de caisse ne peuvent pas se connecter à ce PC : {{reason}}. Redémarrez DZBuild POS ; si cela continue, vérifiez le pare-feu ci-dessous.",
+      "notListening": "Les postes de caisse ne peuvent pas se connecter à ce PC : {{reason}}. Redémarrez mizanpos ; si cela continue, vérifiez le pare-feu ci-dessous.",
       "tills": "Postes de caisse connectés : {{online}} / {{total}}",
       "addTill": "Ajouter un poste de caisse",
       "addressHelp": "Donnez cette adresse aux postes de caisse qui ne trouvent pas ce PC tout seuls.",
@@ -69,7 +69,7 @@
     },
     "pairing": {
       "title": "Ajouter un poste de caisse",
-      "howTo": "Sur le nouveau PC, ouvrez DZBuild POS, choisissez « Rejoindre le poste principal », puis tapez ce code.",
+      "howTo": "Sur le nouveau PC, ouvrez mizanpos, choisissez « Rejoindre le poste principal », puis tapez ce code.",
       "code": "Code d'appairage",
       "expiresIn": "Valable encore {{time}}",
       "expired": "Ce code a expiré. Demandez-en un nouveau.",
@@ -162,7 +162,7 @@
       "addressHelp": "Affichée sur le poste principal, dans Réglages › Réseau (ex. 192.168.1.10).",
       "check": "Vérifier",
       "shop": "Boutique : {{name}}",
-      "versionMismatch": "Le poste principal n'a pas la même version de DZBuild POS. Mettez les deux PC à la même version.",
+      "versionMismatch": "Le poste principal n'a pas la même version de mizanpos. Mettez les deux PC à la même version.",
       "code": "Code d'appairage (6 chiffres)",
       "name": "Nom de ce poste",
       "series": "Série du poste",
@@ -203,7 +203,7 @@
       "leaveBody": "La copie de ce poste sera rangée dans ses sauvegardes et le PC redémarrera comme un PC neuf.",
       "leaveConfirm": "Quitter le réseau",
       "pin": "Code PIN du propriétaire",
-      "restarting": "DZBuild POS redémarre dans un instant."
+      "restarting": "mizanpos redémarre dans un instant."
     },
     "setup": {
       "choiceTitle": "Comment utiliser ce PC ?",
@@ -280,13 +280,13 @@
     }
   },
   "loopback": {
-    "title": "DZBuild POS",
-    "done": "Connexion réussie. Revenez à DZBuild POS pour terminer la liaison.",
-    "failed": "La connexion n'a pas abouti. Revenez à DZBuild POS pour réessayer.",
+    "title": "mizanpos",
+    "done": "Connexion réussie. Revenez à mizanpos pour terminer la liaison.",
+    "failed": "La connexion n'a pas abouti. Revenez à mizanpos pour réessayer.",
     "close": "Vous pouvez fermer cet onglet."
   },
   "section": "Liaison DZBuild",
-  "intro": "La liaison est facultative, et DZBuild POS reste gratuit avec ou sans elle. Liée à votre compte DZBuild, votre boutique a son site et sa boutique en ligne sur dzbuild.com : votre catalogue et votre stock y sont publiés, et les commandes en ligne arrivent à la caisse. La caisse, le stock, les documents et les sauvegardes fonctionnent sans elle et sans internet.",
+  "intro": "La liaison est facultative, et mizanpos reste gratuit avec ou sans elle. Liée à votre compte DZBuild, votre boutique a son site et sa boutique en ligne sur dzbuild.com : votre catalogue et votre stock y sont publiés, et les commandes en ligne arrivent à la caisse. La caisse, le stock, les documents et les sauvegardes fonctionnent sans elle et sans internet.",
   "till": "Ce poste de caisse vend avec le poste principal « {{host}} » : la liaison DZBuild et ses réglages se gèrent sur le poste principal.",
   "nudge": {
     "body": "Pas encore de boutique en ligne ? Un compte DZBuild est gratuit.",
@@ -410,7 +410,7 @@
     "cloud_relink_required": "Liaison à refaire : liez à nouveau la même boutique.",
     "cloud_revoked": "Cette caisse a été retirée depuis DZBuild.",
     "cloud_request_invalid": "{{subject}} : {{count}} envoi(s) refusé(s) par DZBuild, voir ci-dessous.",
-    "cloud_event_unreadable": "Cette version n'a pas pu lire une modification envoyée par DZBuild et l'a ignorée. Mettez DZBuild POS à jour.",
+    "cloud_event_unreadable": "Cette version n'a pas pu lire une modification envoyée par DZBuild et l'a ignorée. Mettez mizanpos à jour.",
     "cloud_product_refused": "« {{subject}} » a été modifié sur DZBuild mais la caisse ne l'a pas repris : corrigez-le sur DZBuild. Motif : {{reason}}",
     "cloud_variant_refused": "DZBuild n'a pas accepté {{count}} déclinaison(s) de « {{product}} ». Motif : {{reason}}",
     "cloud_order_refused": "La commande {{subject}} reçue de DZBuild n'a pas pu être enregistrée à la caisse : vérifiez-la sur DZBuild. Motif : {{reason}}",

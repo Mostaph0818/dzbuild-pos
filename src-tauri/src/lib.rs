@@ -789,7 +789,7 @@ pub fn run() {
                 .and_then(|u| u.get("endpoints"))
                 .and_then(|e| e.get(0))
                 .and_then(|e| e.as_str())
-                .unwrap_or("https://dzbuild.com/pos/updates/stable/latest.json")
+                .unwrap_or_default()
                 .to_owned();
             // A till checks the setup its main PC mirrors with the plugin's public key.
             let pubkey = updater

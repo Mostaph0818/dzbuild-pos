@@ -1,5 +1,5 @@
 {
-  "title": "Installation de DZBuild POS",
+  "title": "Installation de mizanpos",
   "progress": "Étape {{step}} sur {{total}}",
   "steps": {
     "language": "Langue",
@@ -57,7 +57,7 @@
   "skip": "Passer",
   "finish": "Terminer et ouvrir le logiciel",
   "free": {
-    "note": "DZBuild POS est gratuit pour toujours. Envie d'un site pour votre boutique aussi ?",
+    "note": "mizanpos est gratuit pour toujours. Envie d'un site pour votre boutique aussi ?",
     "link": "dzbuild.com/register"
   },
   "first": {

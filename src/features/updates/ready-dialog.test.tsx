@@ -8,7 +8,7 @@ import { createQueryClient } from "@/lib/query";
 import { cashierSession, ownerSession } from "@/test/fixtures";
 import { mockCommands, renderWithProviders } from "@/test/render";
 
-const BODY = "La version 0.6.1 est prête. L'installer maintenant ? DZBuild POS redémarrera.";
+const BODY = "La version 0.6.1 est prête. L'installer maintenant ? mizanpos redémarrera.";
 
 const ready = (blockers: unknown[] = []) => ({
   currentVersion: "0.6.0",

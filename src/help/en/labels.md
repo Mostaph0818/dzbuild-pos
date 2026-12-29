@@ -6,7 +6,7 @@ The [Labels](route:/products/labels) screen gathers the templates, the labels to
 
 - In [Products](route:/products), tick items, then "Print labels"; a goods receipt or a stock count offers it too.
 - Choose the template, the label language, the number of copies and the label printer.
-- A food or regulated item must have a label in Arabic (décret 13-378): DZBuild POS warns you.
+- A food or regulated item must have a label in Arabic (décret 13-378): mizanpos warns you.
 
 ## Templates
 

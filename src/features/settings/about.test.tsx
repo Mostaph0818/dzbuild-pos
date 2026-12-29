@@ -26,7 +26,7 @@ describe("Settings › About (free edition)", () => {
     renderWithProviders(<AboutSettings session={ownerSession} />);
     expect(
       await screen.findByText(
-        "DZBuild POS est gratuit : pas de licence, pas de clé, pas d'abonnement. Les mises à jour sont gratuites aussi.",
+        "mizanpos est gratuit : pas de licence, pas de clé, pas d'abonnement. Les mises à jour sont gratuites aussi.",
       ),
     ).toBeInTheDocument();
     expect(screen.queryByText(/Réglages › Licence/)).toBeNull();

@@ -9,7 +9,7 @@
 
 ## On the new PC
 
-1. Install DZBuild POS.
+1. Install mizanpos.
 2. On the first screen, choose "Move my shop from another PC (.dzpos file)", then the `.dzpos` file.
 3. The app restarts with your shop.
 4. Sign in with your PIN.

@@ -1,6 +1,6 @@
 # Tax
 
-The [Tax](route:/reports/fiscal) screen prepares your returns; DZBuild POS files nothing for you.
+The [Tax](route:/reports/fiscal) screen prepares your returns; mizanpos files nothing for you.
 
 ## G50 return
 

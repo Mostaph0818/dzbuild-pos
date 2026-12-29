@@ -1,5 +1,5 @@
 {
-  "title": "Set up DZBuild POS",
+  "title": "Set up mizanpos",
   "progress": "Step {{step}} of {{total}}",
   "steps": {
     "language": "Language",
@@ -57,7 +57,7 @@
   "skip": "Skip",
   "finish": "Finish and open the app",
   "free": {
-    "note": "DZBuild POS is free forever. Want a website for your shop too?",
+    "note": "mizanpos is free forever. Want a website for your shop too?",
     "link": "dzbuild.com/register"
   },
   "first": {

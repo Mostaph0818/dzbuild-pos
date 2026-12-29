@@ -1,5 +1,5 @@
 {
-  "appName": "DZBuild POS",
+  "appName": "mizanpos",
   "actions": {
     "save": "Save",
     "cancel": "Cancel",
@@ -37,22 +37,22 @@
   },
   "comingSoon": {
     "title": "{{module}}: coming soon",
-    "body": "This module arrives in a next update of DZBuild POS. Meanwhile, prepare your shop in the settings.",
+    "body": "This module arrives in a next update of mizanpos. Meanwhile, prepare your shop in the settings.",
     "action": "Open settings"
   },
   "terminal": { "code": "Terminal {{code}}" },
   "fatal": {
-    "title": "DZBuild POS cannot open its data",
-    "body": "Your data has not been deleted. Do not move, delete or replace any file in the data folder. Never copy a backup over the file pos.db: you could lose your sales. Copy the whole data folder to a USB stick and contact DZBuild support.",
+    "title": "mizanpos cannot open its data",
+    "body": "Your data has not been deleted. Do not move, delete or replace any file in the data folder. Never copy a backup over the file pos.db: you could lose your sales. Copy the whole data folder to a USB stick and contact mizanpos support.",
     "dataFolder": "Data folder",
     "openFolder": "Open the data folder"
   },
   "nativeFatal": {
-    "body": "DZBuild POS could not start. Your data has not been touched. Restart the computer; if it happens again, contact DZBuild support and send the file crash.log from the logs folder of %APPDATA%\\dev.dzbuild.pos."
+    "body": "mizanpos could not start. Your data has not been touched. Restart the computer; if it happens again, contact mizanpos support and send the file crash.log from the logs folder of %APPDATA%\\dev.mizanpos.app."
   },
   "recovery": {
     "start": "Restore a backup",
-    "newerDatabase": "This data was saved by a newer version of DZBuild POS. Install the latest version.",
+    "newerDatabase": "This data was saved by a newer version of mizanpos. Install the latest version.",
     "download": "Download the latest version",
     "found": "Backups found",
     "none": "No backup found. Plug in the USB stick that holds your backups.",
@@ -67,7 +67,7 @@
     "invalid": "This backup is damaged. Choose another one.",
     "owner": "Owner",
     "pin": "Owner's PIN (the one of this backup)",
-    "moveAside": "The damaged files will be moved to the backups folder (corrupt-…), never deleted. DZBuild POS will restart on this backup.",
+    "moveAside": "The damaged files will be moved to the backups folder (corrupt-…), never deleted. mizanpos will restart on this backup.",
     "restore": "Restore and restart",
     "restarting": "Restarting on the backup of {{date}}…",
     "keptIn": "Damaged files kept in:",
@@ -76,7 +76,7 @@
       "body": "This PC is a till: its data comes from the main PC. A backup would take it back in time; join the main PC again instead.",
       "host": "Main PC",
       "start": "Join the main PC again",
-      "explain": "The damaged files will be moved to the backups folder (corrupt-…), never deleted. DZBuild POS will restart as a new PC: choose \"Till of a shop\", then type the pairing code the main PC shows.",
+      "explain": "The damaged files will be moved to the backups folder (corrupt-…), never deleted. mizanpos will restart as a new PC: choose \"Till of a shop\", then type the pairing code the main PC shows.",
       "confirm": "Move the files and restart",
       "restarting": "Restarting as a new PC…",
       "unsent_one": "1 operation of this till has not reached the main PC yet: it stays in the backups' corrupt-… folder. Keep that folder and tell support.",
@@ -104,7 +104,7 @@
   "startup": {
     "restoreFailed": {
       "title": "The backup could not be restored",
-      "body": "DZBuild POS kept your current data. The backup file may be damaged or was still in use: try the restore again from Settings, Backups."
+      "body": "mizanpos kept your current data. The backup file may be damaged or was still in use: try the restore again from Settings, Backups."
     },
     "numbersReissued": {
       "title": "Numbers already printed will be issued again",
@@ -112,7 +112,7 @@
     },
     "loggingUnavailable": {
       "title": "Technical logs cannot be written in the data folder",
-      "body": "DZBuild POS works normally. Check the free disk space and that the data folder is not read-only.",
+      "body": "mizanpos works normally. Check the free disk space and that the data folder is not read-only.",
       "fallback": "The technical logs of this session go to this folder:",
       "none": "No technical log is written during this session."
     },
@@ -126,20 +126,20 @@
       "body": "The last operation is dated {{lastSeen}}; the clock says {{now}}. Fix Windows' date and time: receipts and the action log depend on them. This change is written in the action log."
     },
     "appUpdated": {
-      "title": "DZBuild POS was updated",
+      "title": "mizanpos was updated",
       "body": "Version {{from}} → {{to}}. Your data was backed up before the update.",
       "whatsNew": "See what's new"
     },
     "updateNotInstalled": {
       "title": "The update was not installed",
-      "body": "Windows did not start the setup of version {{version}}, most often because its permission request was refused or this Windows account cannot approve it. DZBuild POS restarted on the current version and your data is intact. To install it, try again and approve the request, with a Windows administrator account if needed."
+      "body": "Windows did not start the setup of version {{version}}, most often because its permission request was refused or this Windows account cannot approve it. mizanpos restarted on the current version and your data is intact. To install it, try again and approve the request, with a Windows administrator account if needed."
     },
     "datapackSkipped": "The regulatory file {{file}} was not used ({{reason}})."
   },
   "tray": {
     "open": "Open",
     "quit": "Quit",
-    "tooltip": "DZBuild POS {{version}}",
+    "tooltip": "mizanpos {{version}}",
     "updateReady": "Update {{version}} ready",
     "backupProblem": "Backup problem: open Settings › Backups"
   },
@@ -157,7 +157,7 @@
     },
     "damaged": {
       "title": "The shop's data is damaged: stop selling",
-      "body": "A backup copy failed its check, and so did the shop's data file itself. Do not record any more sales. The owner must restore the latest good backup in Settings › Backups, or call DZBuild support.",
+      "body": "A backup copy failed its check, and so did the shop's data file itself. Do not record any more sales. The owner must restore the latest good backup in Settings › Backups, or call mizanpos support.",
       "acknowledge": "I understand"
     },
     "mirror": {
@@ -169,7 +169,7 @@
   "backToTop": "Back to top",
   "updatePill": "Update ready",
   "updateOffer": {
-    "body": "Version {{version}} is ready. Install it now? DZBuild POS will restart.",
+    "body": "Version {{version}} is ready. Install it now? mizanpos will restart.",
     "install": "Install now",
     "later": "Later"
   },

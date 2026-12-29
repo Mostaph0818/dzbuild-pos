@@ -1,6 +1,6 @@
 # DZBuild link
 
-Linked to your DZBuild account, your shop gets its own website and online store on dzbuild.com: your catalogue is published there and online orders reach the till. The link is optional and DZBuild POS stays free with or without it: without it everything works (sales, stock, Z, backups, printing).
+Linked to your DZBuild account, your shop gets its own website and online store on dzbuild.com: your catalogue is published there and online orders reach the till. The link is optional and mizanpos stays free with or without it: without it everything works (sales, stock, Z, backups, printing).
 
 ## Linking the store
 

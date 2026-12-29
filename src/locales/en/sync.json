@@ -61,7 +61,7 @@
     "host": {
       "title": "Main PC",
       "listening": "Ready for the tills at {{address}}",
-      "notListening": "The tills cannot connect to this PC: {{reason}}. Restart DZBuild POS; if it continues, check the firewall below.",
+      "notListening": "The tills cannot connect to this PC: {{reason}}. Restart mizanpos; if it continues, check the firewall below.",
       "tills": "Tills connected: {{online}} / {{total}}",
       "addTill": "Add a till",
       "addressHelp": "Give this address to the tills that do not find this PC on their own.",
@@ -69,7 +69,7 @@
     },
     "pairing": {
       "title": "Add a till",
-      "howTo": "On the new PC, open DZBuild POS, choose \"Join the main PC\", then type this code.",
+      "howTo": "On the new PC, open mizanpos, choose \"Join the main PC\", then type this code.",
       "code": "Pairing code",
       "expiresIn": "Valid for {{time}}",
       "expired": "This code has expired. Ask for a new one.",
@@ -162,7 +162,7 @@
       "addressHelp": "Shown on the main PC, in Settings › Network (e.g. 192.168.1.10).",
       "check": "Check",
       "shop": "Shop: {{name}}",
-      "versionMismatch": "The main PC runs another version of DZBuild POS. Put both PCs on the same version.",
+      "versionMismatch": "The main PC runs another version of mizanpos. Put both PCs on the same version.",
       "code": "Pairing code (6 digits)",
       "name": "Name of this till",
       "series": "Till series",
@@ -203,7 +203,7 @@
       "leaveBody": "This till's copy is put away in its backups and the PC restarts like a new one.",
       "leaveConfirm": "Leave the network",
       "pin": "Owner's PIN",
-      "restarting": "DZBuild POS restarts in a moment."
+      "restarting": "mizanpos restarts in a moment."
     },
     "setup": {
       "choiceTitle": "How will this PC be used?",
@@ -280,13 +280,13 @@
     }
   },
   "loopback": {
-    "title": "DZBuild POS",
-    "done": "Signed in. Go back to DZBuild POS to finish linking.",
-    "failed": "The sign-in did not complete. Go back to DZBuild POS to try again.",
+    "title": "mizanpos",
+    "done": "Signed in. Go back to mizanpos to finish linking.",
+    "failed": "The sign-in did not complete. Go back to mizanpos to try again.",
     "close": "You can close this tab."
   },
   "section": "DZBuild link",
-  "intro": "Linking is optional, and DZBuild POS stays free with or without it. Linked to your DZBuild account, your shop gets its own website and online store on dzbuild.com: your catalogue and stock are published there, and online orders reach the till. The till, stock, documents and backups keep working without the link and without internet.",
+  "intro": "Linking is optional, and mizanpos stays free with or without it. Linked to your DZBuild account, your shop gets its own website and online store on dzbuild.com: your catalogue and stock are published there, and online orders reach the till. The till, stock, documents and backups keep working without the link and without internet.",
   "till": "This till sells with the main PC “{{host}}”: the DZBuild link and its settings are managed on the main PC.",
   "nudge": {
     "body": "No online store yet? A DZBuild account is free.",
@@ -410,7 +410,7 @@
     "cloud_relink_required": "Link needed again: link the same store again.",
     "cloud_revoked": "This till was removed from DZBuild.",
     "cloud_request_invalid": "{{subject}}: DZBuild refused {{count}} upload(s), see below.",
-    "cloud_event_unreadable": "This version could not read a change sent by DZBuild, so it skipped it. Update DZBuild POS.",
+    "cloud_event_unreadable": "This version could not read a change sent by DZBuild, so it skipped it. Update mizanpos.",
     "cloud_product_refused": "“{{subject}}” was edited on DZBuild but the till did not take the change: correct it on DZBuild. Reason: {{reason}}",
     "cloud_variant_refused": "DZBuild did not accept {{count}} variant(s) of “{{product}}”. Reason: {{reason}}",
     "cloud_order_refused": "Order {{subject}} from DZBuild could not be recorded at the till: check it on DZBuild. Reason: {{reason}}",
