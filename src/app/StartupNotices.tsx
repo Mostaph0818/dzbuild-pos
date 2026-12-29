@@ -1,9 +1,12 @@
 import { TriangleAlert, X } from "lucide-react";
-import { useState } from "react";
+import { Suspense, lazy, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { hasReleaseNotes } from "@/features/updates/release-notes";
-import { WhatsNewDialog } from "@/features/updates/WhatsNewDialog";
+// Read only when the user asks for the release notes, not with the till's first paint.
+const WhatsNewDialog = lazy(() =>
+  import("@/features/updates/WhatsNewDialog").then((m) => ({ default: m.WhatsNewDialog })),
+);
 import { formatDate } from "@/lib/format";
 import { useOpenLink, useStartupError, useStartupNotices } from "@/lib/ipc/app";
 import type { StartupNotice } from "@/lib/ipc/types";
@@ -146,7 +149,11 @@ function Notice({ notice }: { notice: StartupNotice }) {
               {t("common:startup.appUpdated.whatsNew")}
             </Button>
           ) : null}
-          {whatsNew ? <WhatsNewDialog version={whatsNew} onClose={() => setWhatsNew(null)} /> : null}
+          {whatsNew ? (
+            <Suspense fallback={null}>
+              <WhatsNewDialog version={whatsNew} onClose={() => setWhatsNew(null)} />
+            </Suspense>
+          ) : null}
         </div>
       );
     case "updateNotInstalled":

@@ -13,23 +13,13 @@ import type { TillAction } from "@/lib/key-map";
 import { localizedName } from "@/lib/names";
 import { useLang } from "@/lib/use-language";
 import { UnprintedSheet } from "@/app/PrintFailures";
-import { LoadQuoteDialog } from "@/features/documents/LoadQuoteDialog";
 import { loadBackOffice } from "@/lib/i18n";
 import { toCart, useCart } from "./cart-store";
 import { useExtras } from "./extras-store";
 import { CustomerPicker } from "./CustomerPicker";
-import { DiscountDialog } from "./DiscountDialog";
 import { HeldTicketsSheet } from "./HeldTicketsSheet";
-import { HelpDialog } from "./HelpDialog";
-import { HoldDialog } from "./HoldDialog";
-import { LineEditDialog } from "./LineEditDialog";
-import { NoSaleDialog } from "./NoSaleDialog";
-import { OpenItemDialog } from "./OpenItemDialog";
 import { PackDialog } from "./pack-slots";
 import { PaymentDialog } from "./PaymentDialog";
-import { PosMenu } from "./PosMenu";
-import { PriceCheckDialog } from "./PriceCheckDialog";
-import { SaleDoneDialog } from "./SaleDoneDialog";
 import type { WeighedAdd } from "./ScalePanel";
 import type { Weighing } from "./use-customer-display";
 
@@ -68,6 +58,22 @@ const TILL_PIECES = { PaymentDialog, useCart, PackDialog };
 const ReturnDialog = lazy(() => import("./ReturnDialog").then((m) => ({ default: m.ReturnDialog })));
 const ScalePanel = lazy(() => import("./ScalePanel").then((m) => ({ default: m.ScalePanel })));
 const OpenPriceDialog = lazy(() => import("./OpenPriceDialog").then((m) => ({ default: m.OpenPriceDialog })));
+
+// On-demand till dialogs, read the first time they open, so the /pos entry stays within budget.
+const DiscountDialog = lazy(() => import("./DiscountDialog").then((m) => ({ default: m.DiscountDialog })));
+const HelpDialog = lazy(() => import("./HelpDialog").then((m) => ({ default: m.HelpDialog })));
+const HoldDialog = lazy(() => import("./HoldDialog").then((m) => ({ default: m.HoldDialog })));
+const NoSaleDialog = lazy(() => import("./NoSaleDialog").then((m) => ({ default: m.NoSaleDialog })));
+const OpenItemDialog = lazy(() => import("./OpenItemDialog").then((m) => ({ default: m.OpenItemDialog })));
+const LoadQuoteDialog = lazy(() =>
+  import("@/features/documents/LoadQuoteDialog").then((m) => ({ default: m.LoadQuoteDialog })),
+);
+const LineEditDialog = lazy(() => import("./LineEditDialog").then((m) => ({ default: m.LineEditDialog })));
+const PosMenu = lazy(() => import("./PosMenu").then((m) => ({ default: m.PosMenu })));
+const SaleDoneDialog = lazy(() => import("./SaleDoneDialog").then((m) => ({ default: m.SaleDoneDialog })));
+const PriceCheckDialog = lazy(() =>
+  import("./PriceCheckDialog").then((m) => ({ default: m.PriceCheckDialog })),
+);
 
 /** Empties the till once its cart became a signed contract or a recorded order. */
 const clearTill = () => useCart.getState().clear(useCart.getState().lang);
@@ -191,7 +197,11 @@ export function PosDialogs({
     case "customer":
       return <CustomerPicker ctx={ctx} onClose={onClose} />;
     case "edit":
-      return <LineEditDialog index={dialog.index} ctx={ctx} onClose={onClose} />;
+      return (
+        <Suspense fallback={null}>
+          <LineEditDialog index={dialog.index} ctx={ctx} onClose={onClose} />
+        </Suspense>
+      );
     case "openPrice":
       return (
         <Suspense fallback={null}>
@@ -223,21 +233,49 @@ export function PosDialogs({
         </Suspense>
       );
     case "discount":
-      return <DiscountDialog onClose={onClose} />;
+      return (
+        <Suspense fallback={null}>
+          <DiscountDialog onClose={onClose} />
+        </Suspense>
+      );
     case "hold":
-      return <HoldDialog ctx={ctx} onClose={onClose} />;
+      return (
+        <Suspense fallback={null}>
+          <HoldDialog ctx={ctx} onClose={onClose} />
+        </Suspense>
+      );
     case "held":
       return <HeldTicketsSheet ctx={ctx} onClose={onClose} />;
     case "price":
-      return <PriceCheckDialog onClose={onClose} />;
+      return (
+        <Suspense fallback={null}>
+          <PriceCheckDialog onClose={onClose} />
+        </Suspense>
+      );
     case "drawer":
-      return <NoSaleDialog ctx={ctx} onClose={onClose} />;
+      return (
+        <Suspense fallback={null}>
+          <NoSaleDialog ctx={ctx} onClose={onClose} />
+        </Suspense>
+      );
     case "openItem":
-      return <OpenItemDialog onClose={onClose} />;
+      return (
+        <Suspense fallback={null}>
+          <OpenItemDialog onClose={onClose} />
+        </Suspense>
+      );
     case "menu":
-      return <PosMenu ctx={ctx} onClose={onClose} />;
+      return (
+        <Suspense fallback={null}>
+          <PosMenu ctx={ctx} onClose={onClose} />
+        </Suspense>
+      );
     case "help":
-      return <HelpDialog keys={ctx.keys} actions={ctx.actions} onClose={onClose} />;
+      return (
+        <Suspense fallback={null}>
+          <HelpDialog keys={ctx.keys} actions={ctx.actions} onClose={onClose} />
+        </Suspense>
+      );
     case "return":
       return (
         <Suspense fallback={null}>
@@ -245,11 +283,19 @@ export function PosDialogs({
         </Suspense>
       );
     case "done":
-      return <SaleDoneDialog done={dialog.done} onNewSale={onClose} />;
+      return (
+        <Suspense fallback={null}>
+          <SaleDoneDialog done={dialog.done} onNewSale={onClose} />
+        </Suspense>
+      );
     case "unprinted":
       return <UnprintedSheet onClose={onClose} />;
     case "quote":
-      return <LoadQuoteDialog ctx={ctx} onClose={onClose} />;
+      return (
+        <Suspense fallback={null}>
+          <LoadQuoteDialog ctx={ctx} onClose={onClose} />
+        </Suspense>
+      );
     case "scale":
       return (
         <Suspense fallback={null}>
