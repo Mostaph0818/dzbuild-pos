@@ -408,7 +408,7 @@ impl WebviewSurface {
             PRINT_HOST,
             tauri::WebviewUrl::App("print-host.html".into()),
         )
-        .title("DZBuild POS")
+        .title("mizanpos")
         .visible(false)
         .skip_taskbar(true)
         .focused(false)

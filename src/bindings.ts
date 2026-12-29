@@ -3506,7 +3506,7 @@ export type FirstRunInput = {
 	phone: string | null,
 	ownerName: string,
 	/**  `None` (or empty): the owner chose no PIN and signs in straight from their tile. */
-	ownerPin: string | null,
+	ownerPin?: string | null,
 };
 
 /**  Fiscal thresholds and forms (M3). */

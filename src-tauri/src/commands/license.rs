@@ -154,7 +154,7 @@ pub async fn license_import_file(
 ) -> Result<Option<LicenseStatus>, AppError> {
     let st = state.inner().clone();
     blocking(move || {
-        let Some(path) = super::pick_dialog(&app, &window, "DZBuild POS", &["dzlic"])? else {
+        let Some(path) = super::pick_dialog(&app, &window, "mizanpos", &["dzlic"])? else {
             return Ok(None);
         };
         import_from(&st, &path).map(Some)

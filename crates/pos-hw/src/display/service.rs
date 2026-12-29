@@ -334,7 +334,7 @@ mod tests {
         )
         .unwrap();
         display.test().unwrap();
-        assert!(String::from_utf8_lossy(&links.written("COM2")).contains("DZBuild POS"));
+        assert!(String::from_utf8_lossy(&links.written("COM2")).contains("mizanpos"));
     }
 
     #[test]

@@ -321,7 +321,7 @@ fn only_known_codes_and_actions_are_emitted() {
 #[test]
 fn the_native_fatal_message_speaks_the_three_languages() {
     let (title, body) = crate::native_fatal_text("window creation failed");
-    assert_eq!(title, "DZBuild POS");
+    assert_eq!(title, "mizanpos");
     for lang in LANGS {
         let text =
             std::fs::read_to_string(repo_file(&format!("src/locales/{lang}/common.json"))).unwrap();
@@ -468,33 +468,18 @@ fn the_bundled_config_carries_no_secret() {
     }
 }
 
-/// The updater the app starts with (M6 signing rules 1–3): the plugin accepts the committed
-/// config (a bad one stops the app at start), its key is a minisign public key, the endpoint is
-/// the stable `https://` manifest, the signed version is required, no downgrade, the setup runs
-/// passive, and a plain build makes no updater artifact.
+/// mizanpos ships without the DZBuild updater: the plugin accepts the committed config (a bad
+/// one stops the app at start), but it carries no public key and no endpoint, so no update is
+/// ever fetched. Downgrades and insecure transport stay off, the setup runs passive, and a plain
+/// build makes no updater artifact.
 #[test]
-fn the_updater_takes_signed_https_updates_only() {
-    use base64::Engine;
+fn the_updater_is_disabled() {
     let text = std::fs::read_to_string(manifest_dir().join("tauri.conf.json")).unwrap();
     let conf: Value = serde_json::from_str(&text).unwrap();
     let updater: tauri_plugin_updater::Config =
         serde_json::from_value(conf["plugins"]["updater"].clone()).unwrap();
-    let public = base64::engine::general_purpose::STANDARD
-        .decode(updater.pubkey.trim())
-        .unwrap();
-    let public = String::from_utf8(public).unwrap();
-    assert!(
-        public.contains("minisign public key") && !public.contains("secret key"),
-        "plugins.updater.pubkey is the public half (scripts/release/set-pubkey.mjs)"
-    );
-    assert_eq!(
-        updater
-            .endpoints
-            .iter()
-            .map(|u| u.as_str())
-            .collect::<Vec<_>>(),
-        ["https://dzbuild.com/pos/updates/stable/latest.json"]
-    );
+    assert!(updater.pubkey.trim().is_empty(), "no updater public key");
+    assert!(updater.endpoints.is_empty(), "no updater endpoint");
     assert!(updater.require_signed_version);
     assert!(!updater.allow_downgrades);
     assert!(!updater.dangerous_insecure_transport_protocol);

@@ -248,10 +248,10 @@ pub fn bytes(lines: &[String], cfg: &VfdConfig) -> Vec<u8> {
     out
 }
 
-/// "DZBuild POS" and the digits: the settings' "Tester l'afficheur".
+/// "mizanpos" and the digits: the settings' "Tester l'afficheur".
 pub fn test_lines(cfg: &VfdConfig) -> Vec<String> {
     let w = usize::from(cfg.columns);
-    let all = vec![center("DZBuild POS", w), center("0123456789 ,.-/", w)];
+    let all = vec![center("mizanpos", w), center("0123456789 ,.-/", w)];
     all.into_iter().take(usize::from(cfg.rows)).collect()
 }
 

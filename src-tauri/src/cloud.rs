@@ -437,9 +437,9 @@ mod tests {
     fn the_loopback_pages_speak_the_language_and_carry_no_script() {
         let ar = loopback_pages(Lang::Ar);
         assert!(ar.done.contains("dir=\"rtl\"") && ar.done.contains("lang=\"ar\""));
-        assert!(ar.done.contains("عُد إلى DZBuild POS"));
+        assert!(ar.done.contains("عُد إلى mizanpos"));
         let fr = loopback_pages(Lang::Fr);
-        assert!(fr.failed.contains("dir=\"ltr\"") && fr.failed.contains("Revenez à DZBuild POS"));
+        assert!(fr.failed.contains("dir=\"ltr\"") && fr.failed.contains("Revenez à mizanpos"));
         for page in [&ar.done, &ar.failed, &fr.done, &fr.failed] {
             assert!(
                 !page.contains("<script") && !page.contains("http"),

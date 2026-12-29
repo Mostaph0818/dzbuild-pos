@@ -16,7 +16,7 @@ use tracing_subscriber::{Registry, fmt, reload};
 
 /// The bundle identifier (`tauri.conf.json`): Tauri keeps the app data in
 /// `%APPDATA%\<identifier>` on Windows. A contract test compares the two.
-pub const IDENTIFIER: &str = "dev.dzbuild.pos";
+pub const IDENTIFIER: &str = "dev.mizanpos.app";
 
 /// Written by the panic hook next to the daily log files.
 pub const CRASH_FILE: &str = "crash.log";

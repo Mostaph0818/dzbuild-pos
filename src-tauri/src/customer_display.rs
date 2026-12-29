@@ -94,7 +94,7 @@ fn build(
     preview: bool,
 ) -> Result<WebviewWindow, AppError> {
     WebviewWindowBuilder::new(app, LABEL, WebviewUrl::App(ENTRY.into()))
-        .title("DZBuild POS")
+        .title("mizanpos")
         .position(x, y)
         .inner_size(w, h)
         .decorations(preview)

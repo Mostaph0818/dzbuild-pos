@@ -150,7 +150,7 @@ mod tests {
     #[test]
     fn the_tooltip_speaks_the_ui_language_and_carries_the_status() {
         let quiet = TrayStatus::default();
-        assert_eq!(tooltip_text(Lang::Fr, "0.6.0", &quiet), "DZBuild POS 0.6.0");
+        assert_eq!(tooltip_text(Lang::Fr, "0.6.0", &quiet), "mizanpos 0.6.0");
         let busy = TrayStatus {
             update_ready: Some("0.6.1".into()),
             backup_problem: true,

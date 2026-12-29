@@ -354,7 +354,7 @@ pub(crate) fn sheet_name(title: &str) -> String {
         .trim_matches(|c: char| c == '\'' || c.is_whitespace())
         .to_owned();
     if clean.is_empty() {
-        "DZBuild POS".to_owned()
+        "mizanpos".to_owned()
     } else {
         clean
     }
@@ -915,7 +915,7 @@ mod tests {
             sheet_name("Achats [2026]: fournisseurs/produits"),
             "Achats 2026 fournisseursproduit"
         );
-        assert_eq!(sheet_name(""), "DZBuild POS");
+        assert_eq!(sheet_name(""), "mizanpos");
         // Cut at 31 characters, this title ends with `'`, which Excel refuses.
         let title = "Ventes du magasin central ab d'Alger";
         assert_eq!(sheet_name(title), "Ventes du magasin central ab d");
