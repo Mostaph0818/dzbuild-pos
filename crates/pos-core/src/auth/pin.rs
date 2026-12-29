@@ -90,7 +90,9 @@ mod tests {
     #[test]
     fn pin_rules() {
         // Any 4-8 digits go, simple runs included: the owner chooses their code.
-        for ok in ["2580", "13579", "20262026", "7391", "1111", "1234", "9876", "34567"] {
+        for ok in [
+            "2580", "13579", "20262026", "7391", "1111", "1234", "9876", "34567",
+        ] {
             assert!(validate_pin(ok).is_ok(), "{ok}");
         }
         for (pin, code) in [

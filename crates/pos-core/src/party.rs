@@ -47,7 +47,7 @@ pub fn is_valid_phone(digits: &str) -> bool {
     }
     matches!(
         (b.len(), b.get(1)),
-        (10, Some(b'5' | b'6' | b'7')) | (9, Some(b'1'..=b'4' | b'9'))
+        (10, Some(b'5'..=b'7')) | (9, Some(b'1'..=b'4' | b'9'))
     )
 }
 

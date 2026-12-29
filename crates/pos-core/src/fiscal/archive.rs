@@ -205,11 +205,7 @@ fn text(v: ValueRef<'_>) -> String {
 /// The column names of `part`: the CSV header, written before the rows are streamed.
 pub fn header(conn: &Connection, part: ArchivePart) -> Result<Vec<String>, AppError> {
     let stmt = conn.prepare(part.sql())?;
-    Ok(stmt
-        .column_names()
-        .iter()
-        .map(|c| (*c).to_owned())
-        .collect())
+    Ok(stmt.column_names().map(str::to_owned).collect())
 }
 
 /// Hands every row of `part` in `scope` to `visit`, one at a time (nothing is collected: a
@@ -233,11 +229,7 @@ pub fn dump(
     let params: Vec<(&str, &dyn ToSql)> =
         all.into_iter().filter(|(n, _)| sql.contains(n)).collect();
     let mut stmt = conn.prepare(sql)?;
-    let header: Vec<String> = stmt
-        .column_names()
-        .iter()
-        .map(|c| (*c).to_owned())
-        .collect();
+    let header: Vec<String> = stmt.column_names().map(str::to_owned).collect();
     let width = header.len();
     let mut rows = stmt.query(params.as_slice())?;
     let mut count = 0_i64;

@@ -23,6 +23,7 @@ ignore = [
   { id = "RUSTSEC-2026-0368", reason = "zip extract() is never called; zip 8 stays through calamine and rust_xlsxwriter" },
   { id = "RUSTSEC-2026-0369", reason = "zip extract() is never called; zip 8 stays through calamine and rust_xlsxwriter" },
   { id = "RUSTSEC-2026-0387", reason = "crypto-bigint 0.5 comes through age 0.12 in pos-license-cli; no age release on 0.7 yet" },
+  { id = "RUSTSEC-2026-0543", reason = "chrono is unmaintained but has no vulnerability; replacing it (jiff/time) is a planned migration, not a release blocker" },
 ]
 
 # The code is GPL-3.0-or-later: every dependency must carry a licence compatible with it.

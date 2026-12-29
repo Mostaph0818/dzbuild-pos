@@ -968,7 +968,7 @@ mod tests {
             calamine::Cell::new((1_999, 16_383), Data::String("x".into())),
         ]);
         assert_eq!(
-            range_sheet(&far).unwrap_err().code(),
+            range_sheet(&far.unwrap()).unwrap_err().code(),
             "import_file_too_large"
         );
         let near = Range::from_sparse(vec![
@@ -976,7 +976,7 @@ mod tests {
             calamine::Cell::new((2, 2), Data::Int(7)),
         ]);
         assert_eq!(
-            range_sheet(&near).unwrap(),
+            range_sheet(&near.unwrap()).unwrap(),
             vec![vec![], vec!["", "Code"], vec!["", "", "7"]]
         );
     }

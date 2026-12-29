@@ -618,7 +618,7 @@ mod tests {
         let mut out = zip::ZipWriter::new(std::fs::File::create(&tampered).unwrap());
         for i in 0..src.len() {
             let mut f = src.by_index(i).unwrap();
-            let name = f.name().to_owned();
+            let name = f.name().unwrap().into_owned();
             let mut bytes = Vec::new();
             f.read_to_end(&mut bytes).unwrap();
             if name == "documents.csv" {
