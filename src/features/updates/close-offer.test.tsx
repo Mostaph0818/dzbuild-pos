@@ -52,9 +52,7 @@ describe("the offer after the Z", () => {
     const dialog = await screen.findByRole("dialog");
     await user.click(within(dialog).getByRole("button", { name: "Clôturer et imprimer le Z" }));
     expect(
-      await screen.findByText(
-        "La version 0.6.1 est prête. L'installer maintenant ? mizanpos redémarrera.",
-      ),
+      await screen.findByText("La version 0.6.1 est prête. L'installer maintenant ? mizanpos redémarrera."),
     ).toBeInTheDocument();
   });
 
@@ -88,9 +86,7 @@ describe("the offer after the Z", () => {
     );
     expect(await screen.findByRole("dialog", { name: "Caisse clôturée" })).toBeInTheDocument();
     expect(
-      await screen.findByText(
-        "La version 0.6.1 est prête. L'installer maintenant ? mizanpos redémarrera.",
-      ),
+      await screen.findByText("La version 0.6.1 est prête. L'installer maintenant ? mizanpos redémarrera."),
     ).toBeInTheDocument();
   });
 });

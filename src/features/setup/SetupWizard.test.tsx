@@ -147,9 +147,7 @@ describe("SetupWizard", () => {
     await fillUpToPrinter(user, undefined, "Restaurant, café, fast-food");
     // the last step says once that the POS is free, with the DZBuild sign-up a click away
     expect(
-      screen.getByText(
-        /mizanpos est gratuit pour toujours\. Envie d'un site pour votre boutique aussi \?/,
-      ),
+      screen.getByText(/mizanpos est gratuit pour toujours\. Envie d'un site pour votre boutique aussi \?/),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "dzbuild.com/register" }));
     await waitFor(() => expect(opened).toEqual(["dzbuild_register"]));

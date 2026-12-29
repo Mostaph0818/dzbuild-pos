@@ -39,7 +39,7 @@ fn the_exported_zip_names_its_sections_and_holds_no_customer() {
         assert!(
             !text.contains("Karim") && !text.contains("0550123456"),
             "{}",
-            entry.name()
+            entry.name().unwrap()
         );
     }
     let journaled: i64 = st
@@ -181,7 +181,7 @@ fn the_zip_carries_no_secret_and_no_database() {
     let mut archive = zip::ZipArchive::new(std::fs::File::open(&out).unwrap()).unwrap();
     for i in 0..archive.len() {
         let mut entry = archive.by_index(i).unwrap();
-        let name = entry.name().to_owned();
+        let name = entry.name().unwrap().into_owned();
         assert!(!name.ends_with(".db") && !name.ends_with(".dmp"), "{name}");
         let mut bytes = Vec::new();
         entry.read_to_end(&mut bytes).unwrap();

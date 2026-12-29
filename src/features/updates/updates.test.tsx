@@ -118,9 +118,7 @@ describe("updates", () => {
     const user = userEvent.setup();
     renderWithProviders(<UpdateAfterClose session={ownerSession} />);
     expect(
-      await screen.findByText(
-        "La version 0.6.1 est prête. L'installer maintenant ? mizanpos redémarrera.",
-      ),
+      await screen.findByText("La version 0.6.1 est prête. L'installer maintenant ? mizanpos redémarrera."),
     ).toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Plus tard" }));
     expect(calls).not.toContain("updates_install");

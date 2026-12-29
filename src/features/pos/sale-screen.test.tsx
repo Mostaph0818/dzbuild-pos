@@ -908,9 +908,7 @@ describe("SaleScreen", () => {
     // the till's link is known (in the app, since sign-in): its pill shows in the banner
     expect(await screen.findByRole("status", { name: "Connecté" })).toBeInTheDocument();
     scan(field, "6130000000099");
-    expect(
-      await screen.findByRole("dialog", { name: "Ce produit n’est pas ajouté" }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole("dialog", { name: "Ce produit n’est pas ajouté" })).toBeInTheDocument();
   });
 
   it("works right to left in Arabic with Arabic product names", async () => {
