@@ -180,7 +180,7 @@ describe("online orders", () => {
     const { NavRail } = await import("@/app/NavRail");
     const calls = mockCommands({ cloud_status: () => unlinkedStatus });
     renderWithProviders(<NavRail session={cashierSession} />);
-    expect(await screen.findByRole("link", { name: "Vendre" })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: "Réglages" })).toBeInTheDocument();
     await waitFor(() => expect(calls).toContain("cloud_status"));
     expect(screen.queryByRole("link", { name: /Commandes en ligne/ })).not.toBeInTheDocument();
   });

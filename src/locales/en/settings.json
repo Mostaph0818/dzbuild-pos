@@ -407,7 +407,7 @@
     "intro": "Every important action is written here. Each line is locked to the one before it, so no line can be changed or removed without it showing.",
     "verify": "Check the log",
     "intact": "Lines checked: {{n}}. Nothing was changed.",
-    "broken": "Line no. {{seq}} of the log was changed. Stop selling on this PC and contact DZBuild support.",
+    "broken": "Line no. {{seq}} of the log was changed. Stop selling on this PC and contact mizanpos support.",
     "empty": "No entry yet.",
     "system": "System",
     "filter": "Show",
@@ -861,14 +861,14 @@
   "integrity": {
     "verify": "Check receipts and closes",
     "chainIntact": "{{type}} {{series}}: {{n}} documents checked, nothing was changed.",
-    "chainBroken": "{{type}} {{series}}: a change was found from {{number}}. Stop selling on this computer and contact DZBuild support.",
+    "chainBroken": "{{type}} {{series}}: a change was found from {{number}}. Stop selling on this computer and contact mizanpos support.",
     "closuresIntact": "Z closes: {{n}} checked, nothing was changed.",
-    "closuresBroken": "Z closes: a change was found at report {{z}}. Contact DZBuild support.",
+    "closuresBroken": "Z closes: a change was found at report {{z}}. Contact mizanpos support.",
     "receiptsIntact": "Payment receipts: {{n}} checked, nothing was changed.",
-    "receiptsBroken": "Payment receipts: a change was found at receipt {{number}}. Contact DZBuild support.",
+    "receiptsBroken": "Payment receipts: a change was found at receipt {{number}}. Contact mizanpos support.",
     "tillJournalIntact": "Log of till {{code}}: {{n}} lines checked, nothing was changed.",
-    "tillJournalBroken": "Log of till {{code}}: a change was found from line {{seq}}. Contact DZBuild support.",
-    "tillMergeBroken": "The tills' logs gathered on this main PC: a change was found. Contact DZBuild support."
+    "tillJournalBroken": "Log of till {{code}}: a change was found from line {{seq}}. Contact mizanpos support.",
+    "tillMergeBroken": "The tills' logs gathered on this main PC: a change was found. Contact mizanpos support."
   },
   "history": {
     "title": "History of {{name}}",

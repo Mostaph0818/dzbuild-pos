@@ -289,11 +289,11 @@ mod tests {
         ));
         assert_eq!(
             tcp,
-            "netsh advfirewall firewall add rule name=\"DZBuild POS LAN\" dir=in action=allow protocol=TCP localport=7345 profile=private program=\"C:\\Program Files\\mizanpos\\mizanpos.exe\" enable=yes"
+            "netsh advfirewall firewall add rule name=\"mizanpos LAN\" dir=in action=allow protocol=TCP localport=7345 profile=private program=\"C:\\Program Files\\mizanpos\\mizanpos.exe\" enable=yes"
         );
         assert!(
             mdns.contains("protocol=UDP localport=5353")
-                && mdns.contains("name=\"DZBuild POS mDNS\"")
+                && mdns.contains("name=\"mizanpos mDNS\"")
         );
     }
 }
