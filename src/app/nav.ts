@@ -9,7 +9,6 @@ import {
   Package,
   ReceiptText,
   Settings,
-  ShoppingCart,
   Truck,
   Users,
   Wallet,
@@ -71,7 +70,6 @@ export const ARCHIVE_PERMISSIONS: readonly Permission[] = [
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { path: "/dashboard", labelKey: "nav:dashboard", icon: LayoutDashboard, anyOf: ["reports.sales"] },
-  { path: "/pos", labelKey: "nav:pos", icon: ShoppingCart, anyOf: ["sales.create"] },
   { path: "/orders", labelKey: "nav:orders", icon: Globe, anyOf: ["sales.create"], linkedOnly: true },
   {
     path: "/sales",
@@ -219,8 +217,8 @@ export function backOfficeHome(session: Session): string {
   return live?.path ?? "/settings";
 }
 
-/** Where a sign-in lands (after an idle lock too): the sale screen for whoever sells, else
- * {@link backOfficeHome}. */
+/** Where a sign-in lands (after an idle lock too): the dashboard (the till opens in its
+ * own window from the top bar, never from the sidebar). */
 export function landingRoute(session: Session): string {
-  return session.permissions.includes("sales.create") ? "/pos" : backOfficeHome(session);
+  return backOfficeHome(session);
 }

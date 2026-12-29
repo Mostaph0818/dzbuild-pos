@@ -10,10 +10,18 @@
     "variantParent": "Ce produit existe en plusieurs variantes : scannez ou choisissez la variante vendue.",
     "closeDialog": "Fermez d'abord cette fenêtre pour ajouter un article.",
     "scaleDifference": "Étiquette de balance : {{amount}} d'écart avec le prix de la caisse (le poids est arrondi au gramme).",
-    "typeName": "Rechercher par nom"
+    "typeName": "Rechercher par nom",
+    "unknownTitle": "Ce produit n’est pas ajouté",
+    "unknownBody": "Aucun produit pour le code « {{code}} ». L’ajouter maintenant ?",
+    "stripsEmpty": "Scannez un produit ou cherchez-le par son nom, il apparaîtra ici en bande.",
+    "qtyMinus": "Diminuer la quantité",
+    "qtyPlus": "Augmenter la quantité"
   },
   "lastScan": "Dernier article : {{name}}",
-  "categories": { "label": "Catégories", "all": "Tout" },
+  "categories": {
+    "label": "Catégories",
+    "all": "Tout"
+  },
   "grid": {
     "label": "Produits",
     "empty": "Aucun produit ici. Ajoutez des produits depuis l'écran Produits."

@@ -57,10 +57,15 @@ export function ProductDialog({
   product,
   session,
   onClose,
+  initialBarcode,
+  onSaved,
 }: {
   product: Product | null;
   session: Session;
   onClose: () => void;
+  onSaved?: () => void;
+  /** A code scanned at the till that no product carries yet: prefilled for the new product. */
+  initialBarcode?: string;
 }) {
   const units = useUnits();
   const rates = useTaxRates();
@@ -72,6 +77,8 @@ export function ProductDialog({
       product={product}
       session={session}
       onClose={onClose}
+      initialBarcode={initialBarcode}
+      onSaved={onSaved}
       units={units.data.filter((u) => !u.archived)}
       rates={rates.data.filter((r) => r.active)}
       categories={categories.data.filter((c) => !c.archived)}
@@ -84,6 +91,8 @@ function ProductEditor({
   product,
   session,
   onClose,
+  initialBarcode,
+  onSaved,
   units,
   rates,
   categories,
@@ -92,6 +101,8 @@ function ProductEditor({
   product: Product | null;
   session: Session;
   onClose: () => void;
+  initialBarcode?: string;
+  onSaved?: () => void;
   units: Unit[];
   rates: TaxRate[];
   categories: Category[];
@@ -122,7 +133,9 @@ function ProductEditor({
   const defaultRate = rates.find((r) => r.rateBp === 1_900)?.id ?? rates[0]?.id ?? "";
   const { register, control, handleSubmit, formState, setValue } = useForm<ProductForm>({
     resolver: productResolver,
-    defaultValues: product ? toForm(product, lang) : emptyForm(units[0]?.id ?? "", defaultRate),
+    defaultValues: product
+      ? toForm(product, lang)
+      : { ...emptyForm(units[0]?.id ?? "", defaultRate), barcode: initialBarcode ?? "" },
   });
   const [typedPrice, typedCost, taxRateId, typedPlu] = useWatch({
     control,
@@ -155,7 +168,13 @@ function ProductEditor({
           },
         },
       );
-    } else create.mutate(input, { onSuccess: onClose });
+    } else
+      create.mutate(input, {
+        onSuccess: () => {
+          onSaved?.();
+          onClose();
+        },
+      });
   });
   const title = product ? localizedName(product, lang) : t("products:dialog.new");
   // M8: the medicine's tab while the pharmacy module is on, a variant model's stock grid while the

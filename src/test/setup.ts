@@ -48,6 +48,9 @@ i18n.options.saveMissing = true;
 
 beforeEach(async () => {
   await setLanguage("fr");
+  // Most till tests exercise the product squares; the strips layout is the app default
+  // and has its own tests that turn this off.
+  window.localStorage.setItem("mizanpos.pos.productTiles", "1");
   // Typing in tests is instant, which the numeric fields' burst guard would take for a scanner.
   setBurstGuard(false);
 });
@@ -65,6 +68,8 @@ afterEach(() => {
   document.documentElement.removeAttribute("data-osk");
   document.documentElement.style.removeProperty("font-size");
   // The wizard's language, remembered per PC.
+  window.localStorage.removeItem("mizanpos.pos.productTiles");
+  window.localStorage.removeItem("mizanpos.ui.colors");
   window.localStorage.removeItem("dzpos.setup.lang");
   window.localStorage.removeItem("dzpos.lang");
 });

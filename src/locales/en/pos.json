@@ -10,11 +10,22 @@
     "variantParent": "This product comes in several variants: scan or pick the variant sold.",
     "closeDialog": "Close this window first to add an item.",
     "scaleDifference": "Scale label: {{amount}} different from the till's price (the weight is rounded to the gram).",
-    "typeName": "Search by name"
+    "typeName": "Search by name",
+    "unknownTitle": "This product is not added",
+    "unknownBody": "No product for the code \"{{code}}\". Add it now?",
+    "stripsEmpty": "Scan a product or search it by name and it will appear here as a strip.",
+    "qtyMinus": "Decrease quantity",
+    "qtyPlus": "Increase quantity"
   },
   "lastScan": "Last item: {{name}}",
-  "categories": { "label": "Categories", "all": "All" },
-  "grid": { "label": "Products", "empty": "No product here. Add products from the Products screen." },
+  "categories": {
+    "label": "Categories",
+    "all": "All"
+  },
+  "grid": {
+    "label": "Products",
+    "empty": "No product here. Add products from the Products screen."
+  },
   "cart": {
     "title": "Receipt",
     "empty": "Scan an item or tap a product to start.",
@@ -145,7 +156,11 @@
   "drawer": {
     "title": "Open the drawer",
     "reason": "Reason",
-    "reasons": { "change_request": "Make change", "check": "Drawer check", "other": "Other reason" },
+    "reasons": {
+      "change_request": "Make change",
+      "check": "Drawer check",
+      "other": "Other reason"
+    },
     "note": "Details",
     "submit": "Open the drawer",
     "done": "Drawer opened"

@@ -154,7 +154,11 @@ describe("SaleScreen", () => {
     renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
     const field = await screen.findByLabelText("Scanner ou rechercher un produit");
     await user.type(field, "0000{Enter}");
-    expect(await screen.findByRole("alert")).toHaveTextContent("Aucun produit pour le code « 0000 »");
+    const unknown = await screen.findByRole("dialog", { name: "Ce produit n’est pas ajouté" });
+    expect(unknown).toHaveTextContent("Aucun produit pour le code « 0000 »");
+    expect(within(unknown).getByRole("button", { name: "Annuler" })).toBeInTheDocument();
+    await user.click(within(unknown).getByRole("button", { name: "Annuler" }));
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     await user.clear(field);
     await user.type(field, "6130000000017{Enter}");
     expect(await screen.findByText("1 × Lait Candia 1 L")).toBeInTheDocument();
@@ -904,7 +908,9 @@ describe("SaleScreen", () => {
     // the till's link is known (in the app, since sign-in): its pill shows in the banner
     expect(await screen.findByRole("status", { name: "Connecté" })).toBeInTheDocument();
     scan(field, "6130000000099");
-    expect(await screen.findByText("Introuvable, même sur le poste principal.")).toBeInTheDocument();
+    expect(
+      await screen.findByRole("dialog", { name: "Ce produit n’est pas ajouté" }),
+    ).toBeInTheDocument();
   });
 
   it("works right to left in Arabic with Arabic product names", async () => {
@@ -1259,5 +1265,20 @@ describe("SaleScreen: removing a line", () => {
     await user.click(screen.getByRole("button", { name: "Autoriser" }));
     await waitFor(() => expect(screen.queryByRole("dialog", { name: "Modifier la ligne" })).toBeNull());
     expect(useCart.getState().lines).toHaveLength(0);
+  });
+
+  it("strips layout by default: no squares, added item as a strip with + and -", async () => {
+    window.localStorage.setItem("mizanpos.pos.productTiles", "0");
+    mockPos({ sales_record_event: () => null });
+    const user = userEvent.setup();
+    renderWithProviders(<SaleScreen session={cashierSession} />, { route: "/pos" });
+    const field = await screen.findByLabelText("Scanner ou rechercher un produit");
+    expect(screen.queryByRole("button", { name: /Huile Elio 5 L/ })).toBeNull();
+    scan(field, "6130000000017");
+    expect(await screen.findByRole("button", { name: "Augmenter la quantité" })).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Augmenter la quantité" }));
+    await waitFor(() => expect(useCart.getState().lines[0]?.line.qty).toBe(2_000));
+    await user.click(screen.getByRole("button", { name: "Diminuer la quantité" }));
+    await waitFor(() => expect(useCart.getState().lines[0]?.line.qty).toBe(1_000), { timeout: 3_000 });
   });
 });

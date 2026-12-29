@@ -15,7 +15,8 @@ import { useLicenseStatus } from "@/lib/ipc/license";
 import { useThemePreference } from "@/lib/ipc/settings";
 import { useSetupStatus } from "@/lib/ipc/setup";
 import { createQueryClient } from "@/lib/query";
-import { applyTheme } from "@/lib/theme";
+import { applyColors, applyTheme, readColors } from "@/lib/theme";
+import { isPosWindow } from "@/lib/pos-window";
 import { useLang } from "@/lib/use-language";
 import { ClosingOverlay } from "./ClosingOverlay";
 import { HostCloseGuard } from "./HostCloseGuard";
@@ -81,6 +82,17 @@ function Root() {
   const session = useSession(setup.data?.completed === true);
   const theme = useThemePreference(ready);
   useEffect(() => applyTheme(theme), [theme]);
+  // The user's own colours (Settings › Display), kept in sync across windows.
+  useEffect(() => {
+    const sync = () => applyColors(readColors());
+    sync();
+    window.addEventListener("storage", sync);
+    window.addEventListener("mizanpos:colors", sync);
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("mizanpos:colors", sync);
+    };
+  }, []);
   // This PC's light mode and text size, from the first paint on (the login and the wizard too).
   useApplyDisplay();
   // NFR-003: the cold start ends when the activation, setup, login or sale screen is up.
@@ -99,7 +111,7 @@ function Root() {
   if (session.isPending) return <Splash />;
   if (!session.data) return <LoginScreen />;
   return (
-    <MemoryRouter>
+    <MemoryRouter initialEntries={[isPosWindow() ? "/pos" : "/"]}>
       {import.meta.env.VITE_E2E === "1" ? <E2eNavigator /> : null}
       <AppRoutes session={session.data} />
     </MemoryRouter>

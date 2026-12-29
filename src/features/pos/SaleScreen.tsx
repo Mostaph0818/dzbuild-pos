@@ -1,6 +1,6 @@
 import { useQueryClient } from "@tanstack/react-query";
-import { Lock, Menu, Percent, Pause, Scale, Undo2, User, Wallet, X } from "lucide-react";
-import { type PointerEvent, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Lock, Menu, Minus, Percent, Pause, Plus, Scale, Undo2, User, Wallet, X } from "lucide-react";
+import { type PointerEvent, Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router";
 import { toast } from "sonner";
@@ -8,6 +8,7 @@ import { Amount } from "@/components/amount";
 import { EmptyState } from "@/components/empty-state";
 import { useApproval } from "@/components/manager-approval";
 import { Button } from "@/components/ui/button";
+import { Dialog } from "@/components/ui/dialog";
 import { isApprovalCancelled } from "@/lib/approval";
 import { useCurrentSession, useOpenSession } from "@/lib/ipc/cash";
 import { useUnits } from "@/lib/ipc/catalog";
@@ -21,6 +22,9 @@ import { useFindByCode } from "@/lib/ipc/products";
 import { useHeldCarts, usePreviewSale, useRecallCart, useRecordCartEvent } from "@/lib/ipc/sales";
 import type { Module, ProductHit, ScanHit, Session } from "@/lib/ipc/types";
 import { formatAmountInput, formatDZD } from "@/lib/format";
+import { loadBackOffice } from "@/lib/i18n";
+import { formatQty } from "@/lib/numeric";
+import { readProductTiles } from "@/lib/theme";
 import { type Hotkey, useCtrlHotkey, useHotkeys, useSaleShortcuts } from "@/lib/hotkeys";
 import { DEFAULT_KEYS, type TillAction, ariaKey, keyLabel, useKeyMap } from "@/lib/key-map";
 import { localizedName } from "@/lib/names";
@@ -50,6 +54,14 @@ import { ScanField } from "./ScanField";
 import { unitDecimalsOf } from "./unit-decimals";
 import { useCartPreview, usePricedLines } from "./use-cart-preview";
 import { useCustomerDisplayFeed, type Weighing } from "./use-customer-display";
+
+// Adding the scanned-but-unknown product without leaving the till: the back office's
+// product form, a chunk of its own read only when that happens.
+const ProductDialog = lazy(() =>
+  Promise.all([import("@/features/products/ProductDialog"), loadBackOffice()]).then(([m]) => ({
+    default: m.ProductDialog,
+  })),
+);
 
 interface Notice {
   tone: "info" | "error";
@@ -143,6 +155,18 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
   const [notice, setNotice] = useState<Notice | null>(null);
   const [text, setText] = useState("");
   const [category, setCategory] = useState<string | null>(null);
+  const [unknownCode, setUnknownCode] = useState<string | null>(null);
+  const [addingUnknown, setAddingUnknown] = useState<string | null>(null);
+  const [productTiles, setProductTiles] = useState(readProductTiles);
+  useEffect(() => {
+    const sync = () => setProductTiles(readProductTiles());
+    window.addEventListener("storage", sync);
+    window.addEventListener("mizanpos:tiles", sync);
+    return () => {
+      window.removeEventListener("storage", sync);
+      window.removeEventListener("mizanpos:tiles", sync);
+    };
+  }, []);
   // F11's weight, shown on the customer display while the scale panel is open (VRT-010)
   const [weighing, setWeighing] = useState<Weighing | null>(null);
   const scanRef = useRef<HTMLInputElement>(null);
@@ -194,8 +218,9 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
 
   // focus returns to the scan field whenever no dialog holds it (UX-010)
   useEffect(() => {
-    if (dialog === null && !approval.pending) scanRef.current?.focus();
-  }, [dialog, approval.pending]);
+    if (dialog === null && unknownCode === null && addingUnknown === null && !approval.pending)
+      scanRef.current?.focus();
+  }, [dialog, unknownCode, addingUnknown, approval.pending]);
 
   // the ticket sent by the sales history (or the repair board, or an order's page) is consumed: the
   // screen mounting again on this history entry (after a lock, say) does not open it a second time
@@ -320,11 +345,11 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
             syncNow.mutate();
           } else {
             beep("error");
-            notify("error", t("sync:lan.shell.notFoundAnywhere"));
+            setUnknownCode(code);
           }
         } else {
           beep("error");
-          notify("error", t("pos:scan.notFound", { code }));
+          setUnknownCode(code);
         }
       } catch (error) {
         beep("error");
@@ -356,10 +381,13 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
     }
   };
   const ownScanField = dialog?.kind === "return" || dialog?.kind === "price" || dialog?.kind === "quote";
-  useScanner(onScan, { ...scanner, enabled: sessionReady && !ownScanField });
+  useScanner(onScan, {
+    ...scanner,
+    enabled: sessionReady && !ownScanField && unknownCode === null && addingUnknown === null,
+  });
   // a scanner in USB-COM mode reads into the same lookup (HW-020); a dialog that reads its own
   // scans gets them in its scan field instead
-  useSerialScans(onScan, sessionReady && !ownScanField);
+  useSerialScans(onScan, sessionReady && !ownScanField && unknownCode === null && addingUnknown === null);
   useCustomerDisplayFeed(dialog?.kind === "scale" ? weighing : null);
 
   // Voids and cancellations send the cart as it stands and the backend values it (AUD-001): a
@@ -594,6 +622,15 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
     sessionReady && dialog === null && !approval.pending && !confirmBusy,
   );
 
+  const bumpLine = (index: number, direction: 1 | -1) => {
+    const state = useCart.getState();
+    const line = state.lines[index];
+    if (!line) return;
+    state.select(index);
+    if (direction === 1) state.bump(index, 1);
+    else if (line.line.qty > 1_000) void reduceQty(index, line.line.qty - 1_000);
+  };
+
   const ctx: PosContext = {
     session,
     preview: preview.data,
@@ -757,12 +794,8 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
               onPick={pickProduct}
               onMultiplier={(qty) => useCart.getState().setMultiplier(qty)}
               onBump={(direction) => {
-                const state = useCart.getState();
-                const index = state.selected;
-                const line = index === null ? undefined : state.lines[index];
-                if (index === null || !line) return;
-                if (direction === 1) state.bump(index, 1);
-                else if (line.line.qty > 1_000) void reduceQty(index, line.line.qty - 1_000);
+                const index = useCart.getState().selected;
+                if (index !== null) bumpLine(index, direction);
               }}
               onVoid={() => {
                 const index = useCart.getState().selected;
@@ -809,8 +842,76 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
               <Suspense fallback={null}>
                 <DepartmentKeysPanel />
               </Suspense>
-            ) : (
+            ) : productTiles ? (
               <ProductGrid onPick={pickProduct} category={category} onCategory={setCategory} />
+            ) : (
+              <div
+                className="flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto"
+                aria-label={t("pos:cart.title")}
+              >
+                {lines.length === 0 ? (
+                  <p className="grid flex-1 place-items-center p-6 text-center text-ink-2">
+                    {t("pos:scan.stripsEmpty")}
+                  </p>
+                ) : (
+                  lines.map((draft, index) => (
+                    <div
+                      key={draft.key}
+                      className={cn(
+                        "flex w-full items-center gap-3 rounded-card border border-line bg-surface px-4 py-3",
+                        index === selected && "border-brand bg-brand-soft",
+                      )}
+                    >
+                      <button
+                        type="button"
+                        className="min-w-0 flex-1 text-start"
+                        aria-current={index === selected ? "true" : undefined}
+                        onClick={() =>
+                          index === selected
+                            ? setDialog({ kind: "edit", index })
+                            : useCart.getState().select(index)
+                        }
+                      >
+                        <span className="block truncate font-semibold">
+                          {priced[index]?.description ?? draft.display.name}
+                        </span>
+                        <span className="text-sm text-ink-2">
+                          <bdi dir="ltr">{formatQty(draft.line.qty, lang)}</bdi>
+                          {priced[index] ? (
+                            <>
+                              {" · "}
+                              <Amount value={priced[index].amounts.totalTtc} />
+                            </>
+                          ) : null}
+                        </span>
+                      </button>
+                      <div className="ms-auto flex shrink-0 items-center gap-2">
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          aria-label={t("pos:scan.qtyMinus")}
+                          title={t("pos:scan.qtyMinus")}
+                          onClick={() => bumpLine(index, -1)}
+                        >
+                          <Minus aria-hidden />
+                        </Button>
+                        <span className="min-w-10 text-center font-bold tabular-nums">
+                          <bdi dir="ltr">{formatQty(draft.line.qty, lang)}</bdi>
+                        </span>
+                        <Button
+                          variant="outline"
+                          size="icon"
+                          aria-label={t("pos:scan.qtyPlus")}
+                          title={t("pos:scan.qtyPlus")}
+                          onClick={() => bumpLine(index, 1)}
+                        >
+                          <Plus aria-hidden />
+                        </Button>
+                      </div>
+                    </div>
+                  ))
+                )}
+              </div>
             )}
           </main>
           <CartPanel
@@ -916,6 +1017,44 @@ export function SaleScreen({ session, withTables = false }: { session: Session; 
           />
         </div>
       )}
+      {unknownCode !== null ? (
+        <Dialog
+          open
+          onOpenChange={(open) => (open ? undefined : setUnknownCode(null))}
+          title={t("pos:scan.unknownTitle")}
+          footer={
+            <>
+              <Button variant="outline" onClick={() => setUnknownCode(null)}>
+                {t("common:actions.cancel")}
+              </Button>
+              {can("products.edit") ? (
+                <Button
+                  variant="primary"
+                  onClick={() => {
+                    setAddingUnknown(unknownCode);
+                    setUnknownCode(null);
+                  }}
+                >
+                  {t("common:actions.add")}
+                </Button>
+              ) : null}
+            </>
+          }
+        >
+          <p>{t("pos:scan.unknownBody", { code: unknownCode })}</p>
+        </Dialog>
+      ) : null}
+      {addingUnknown !== null ? (
+        <Suspense fallback={null}>
+          <ProductDialog
+            product={null}
+            session={session}
+            initialBarcode={addingUnknown}
+            onSaved={() => void lookup(addingUnknown)}
+            onClose={() => setAddingUnknown(null)}
+          />
+        </Suspense>
+      ) : null}
       <PosDialogs dialog={dialog} onClose={() => setDialog(null)} ctx={ctx} />
       {approval.dialog}
     </div>

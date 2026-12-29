@@ -423,8 +423,8 @@ fn the_customer_display_capability_allows_two_commands_and_listening_only() {
     let main = read("capabilities/default.json");
     assert_eq!(
         main["windows"],
-        serde_json::json!(["main"]),
-        "the display window never gets pos-commands"
+        serde_json::json!(["main", "pos"]),
+        "the display window never gets pos-commands; the POS window does"
     );
     let toml =
         std::fs::read_to_string(manifest_dir().join("permissions/pos-commands.toml")).unwrap();

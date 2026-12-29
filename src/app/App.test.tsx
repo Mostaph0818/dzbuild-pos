@@ -37,10 +37,14 @@ const supplierHit: SupplierHit = {
   archived: false,
 };
 
-/** Whoever sells lands on the sale screen; in these shell tests its session cannot open
- * (`cash_open_session` refuses), so the closed-till page leads to the back office. */
-async function toBackOffice(user: ReturnType<typeof userEvent.setup>) {
-  await user.click(await screen.findByRole("button", { name: "Retour au menu" }));
+/** Sign-in lands on the back office (dashboard/first module); the till opens from the
+ * top bar button (its own window in the app, the /pos route as fallback here), and in
+ * these shell tests its session cannot open (`cash_open_session` refuses). */
+async function toBackOffice() {
+  await screen.findByRole("navigation", { name: "Menu principal" });
+}
+async function openTill(user: ReturnType<typeof userEvent.setup>) {
+  await user.click(await screen.findByRole("button", { name: "Vendre" }));
 }
 
 function mockApp(extra: Record<string, Handler> = {}) {
@@ -130,22 +134,24 @@ describe("App", () => {
     expect(await screen.findByText("Supérette El Amel")).toBeInTheDocument();
   });
 
-  it("lands a cashier on the sale screen, and the shell shows only their modules", async () => {
+  it("lands a cashier on the back office, till only from the top bar, never the sidebar", async () => {
     mockApp({ auth_session: () => cashierSession });
     const user = userEvent.setup();
     render(<App />);
-    // After every sign-in (an idle lock too), the till, never the "coming soon" dashboard.
-    // Its session cannot open here, so the closed till is what shows.
+    await toBackOffice();
+    const nav = await screen.findByRole("navigation", { name: "Menu principal" });
+    expect(within(nav).queryByRole("link", { name: "Vendre" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Vendre" })).toBeInTheDocument();
+    await openTill(user);
     expect(await screen.findByText("La caisse est fermée")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Ouvrir la caisse" })).toBeNull();
-    await toBackOffice(user);
-    const nav = await screen.findByRole("navigation", { name: "Menu principal" });
-    expect(within(nav).getByRole("link", { name: "Vendre" })).toBeInTheDocument();
-    expect(within(nav).getByRole("link", { name: "Réglages" })).toBeInTheDocument();
-    expect(within(nav).queryByRole("link", { name: "Achats" })).toBeNull();
+    await user.click(await screen.findByRole("button", { name: "Retour au menu" }));
+    const navBack = await screen.findByRole("navigation", { name: "Menu principal" });
+    expect(within(navBack).getByRole("link", { name: "Réglages" })).toBeInTheDocument();
+    expect(within(navBack).queryByRole("link", { name: "Achats" })).toBeNull();
     // `credit.view` runs the customers reports (`ReportGroup::permission()`), not the dashboard
-    expect(within(nav).getByRole("link", { name: "Rapports" })).toBeInTheDocument();
-    expect(within(nav).queryByRole("link", { name: "Tableau de bord" })).toBeNull();
+    expect(within(navBack).getByRole("link", { name: "Rapports" })).toBeInTheDocument();
+    expect(within(navBack).queryByRole("link", { name: "Tableau de bord" })).toBeNull();
     expect(screen.queryByText("Tableau de bord : bientôt disponible")).toBeNull();
     expect(screen.getByText("Poste C1")).toBeInTheDocument();
   });
@@ -257,7 +263,7 @@ describe("App", () => {
     });
     const user = userEvent.setup();
     render(<App />);
-    await toBackOffice(user);
+    await toBackOffice();
     await user.click(await screen.findByRole("radio", { name: "العربية" }));
     await waitFor(() => expect(document.documentElement).toHaveAttribute("dir", "rtl"));
     expect(await screen.findByRole("navigation", { name: "القائمة الرئيسية" })).toBeInTheDocument();
@@ -267,7 +273,7 @@ describe("App", () => {
     mockApp({ auth_session: () => cashierSession, app_info: () => appInfoFixture });
     const user = userEvent.setup();
     render(<App />);
-    await toBackOffice(user);
+    await toBackOffice();
     await user.click(await screen.findByRole("link", { name: "Réglages" }));
     // a cashier's settings open on this PC's licence (M9), the section before About
     await user.click(await screen.findByRole("link", { name: "À propos" }));
@@ -284,7 +290,7 @@ describe("App", () => {
     });
     const user = userEvent.setup();
     render(<App />);
-    await toBackOffice(user);
+    await toBackOffice();
     await user.click(await screen.findByRole("link", { name: "Réglages" }));
     await user.click(await screen.findByRole("link", { name: "À propos" }));
     await user.click(await screen.findByRole("button", { name: "Ouvrir les journaux techniques" }));
@@ -325,7 +331,7 @@ describe("App", () => {
   it("lists the receipts history for a cashier and shows the closed till", async () => {
     mockApp({ auth_session: () => cashierSession });
     render(<App />);
-    await toBackOffice(userEvent.setup());
+    await toBackOffice();
     const nav = await screen.findByRole("navigation", { name: "Menu principal" });
     expect(within(nav).getByRole("link", { name: "Tickets" })).toBeInTheDocument();
     expect(await screen.findByRole("link", { name: "Caisse fermée" })).toBeInTheDocument();
@@ -340,6 +346,7 @@ describe("App", () => {
     });
     const user = userEvent.setup();
     render(<App />);
+    await openTill(user);
     expect(await screen.findByLabelText("Scanner ou rechercher un produit")).toBeInTheDocument();
     await emit("print-failed", { documentId: "d-1", number: "TK2026-C1-000123", code: "printer_offline" });
     expect(await screen.findByText("Le ticket TK2026-C1-000123 n'a pas été imprimé")).toBeInTheDocument();
@@ -359,7 +366,7 @@ describe("App", () => {
     });
     const user = userEvent.setup();
     render(<App />);
-    await toBackOffice(user);
+    await toBackOffice();
     await emit("print-failed", { documentId: "d-7", number: "TK2026-C1-000124", code: "printer_offline" });
     await user.click(await screen.findByRole("button", { name: "Reçus non imprimés : 1" }));
     const sheet = await screen.findByRole("dialog", { name: "Reçus non imprimés" });
@@ -377,6 +384,7 @@ describe("App", () => {
     });
     const user = userEvent.setup();
     render(<App />);
+    await openTill(user);
     await screen.findByText("La caisse est fermée");
     await emit("print-failed", { documentId: "d-1", number: "TK2026-C1-000123", code: "printer_timeout" });
     await user.click(await screen.findByRole("button", { name: "Réimprimer" }));
@@ -395,6 +403,7 @@ describe("App", () => {
     });
     const user = userEvent.setup();
     render(<App />);
+    await openTill(user);
     await screen.findByText("La caisse est fermée");
     await emit("print-failed", {
       documentId: "e-versement",
@@ -421,6 +430,7 @@ describe("App", () => {
     });
     const user = userEvent.setup();
     render(<App />);
+    await openTill(user);
     await screen.findByText("La caisse est fermée");
     await emit("print-failed", {
       documentId: "k-1",
@@ -447,6 +457,7 @@ describe("App", () => {
     });
     const user = userEvent.setup();
     render(<App />);
+    await openTill(user);
     await screen.findByText("La caisse est fermée");
     await emit("print-failed", {
       documentId: "t-1",

@@ -182,7 +182,9 @@ describe("a shift", () => {
       await waitFor(() => expect(screen.getByRole("group", { name: "Code PIN" })).toHaveFocus());
       await user.keyboard("[Digit4][Digit8][Digit2][Digit6]{Enter}");
 
-      // the cashier lands on the sale screen, which opens the day's session by itself
+      // the cashier lands on the back office and opens the till from the top bar;
+      // the sale screen opens the day's session by itself
+      await user.click(await screen.findByRole("button", { name: "Vendre" }));
 
       // the sale screen says where this PC stands on the network (the cashier has no
       // `settings.data`: the pill is a status, not a link to the network settings)

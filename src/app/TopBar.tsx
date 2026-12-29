@@ -1,4 +1,5 @@
-import { LogOut } from "lucide-react";
+import { LogOut, ShoppingCart } from "lucide-react";
+import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Avatar } from "@/components/avatar";
 import { LanguageToggle } from "@/components/language-toggle";
@@ -10,6 +11,7 @@ import { useSetTheme, useThemePreference } from "@/lib/ipc/settings";
 import type { Session } from "@/lib/ipc/types";
 import { localizedName } from "@/lib/names";
 import { useLang } from "@/lib/use-language";
+import { openPosWindow } from "@/lib/pos-window";
 import { StatusPills } from "./StatusPills";
 
 export function TopBar({ session }: { session: Session }) {
@@ -20,6 +22,7 @@ export function TopBar({ session }: { session: Session }) {
   const logout = useLogout();
   const theme = useThemePreference();
   const setTheme = useSetTheme();
+  const navigate = useNavigate();
   const shopName = company.data ? localizedName(company.data, lang) : "";
   const roleName = localizedName(
     { nameAr: session.roleNameAr, nameFr: session.roleNameFr, nameEn: session.roleNameEn },
@@ -33,6 +36,12 @@ export function TopBar({ session }: { session: Session }) {
       </span>
       <StatusPills session={session} />
       <div className="ms-auto flex items-center gap-2">
+        {session.permissions.includes("sales.create") ? (
+          <Button variant="primary" onClick={() => void openPosWindow(() => void navigate("/pos"))}>
+            <ShoppingCart aria-hidden />
+            {t("nav:pos")}
+          </Button>
+        ) : null}
         <LanguageToggle value={lang} onChange={(next) => setLanguage.mutate(next)} />
         <ThemeToggle value={theme} onChange={setTheme} />
         <div className="flex items-center gap-2 ps-2">

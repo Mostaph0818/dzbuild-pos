@@ -113,10 +113,11 @@ function mockTill(settings: Record<string, unknown>, extra: Record<string, Handl
   });
 }
 
-/** The cashier lands on the sale screen and scans two bottles of milk. */
+/** The cashier lands on the back office, opens the till from the top bar, scans two bottles. */
 async function ringUp() {
   const user = userEvent.setup();
   render(<App />);
+  await user.click(await screen.findByRole("button", { name: "Vendre" }, WAIT));
   const field = await screen.findByLabelText("Scanner ou rechercher un produit", {}, WAIT);
   await scanUntilLooked(field, "6130000000017", () => lookups);
   await screen.findByText("2 × Lait Candia 1 L", {}, WAIT);
