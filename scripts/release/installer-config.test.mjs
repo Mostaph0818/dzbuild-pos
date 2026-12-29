@@ -112,12 +112,10 @@ test("the setup is compressed with one LZMA dictionary over the whole app (NFR-0
   assert.equal(Number(size[1]), 64);
 });
 
-test("the updater requires signed versions and https", () => {
+test("the DZBuild updater is removed", () => {
   const updater = conf.plugins.updater;
-  assert.equal(updater.requireSignedVersion, true);
-  assert.ok(updater.endpoints.length > 0);
-  for (const url of updater.endpoints) assert.match(url, /^https:\/\/.+\/stable\/latest\.json$/);
-  assert.match(Buffer.from(updater.pubkey, "base64").toString("utf8"), /minisign public key/);
+  assert.deepEqual(updater.endpoints, []);
+  assert.equal(updater.pubkey, "");
   assert.equal(updater.windows.installMode, "passive");
   assert.equal(conf.bundle.createUpdaterArtifacts, false, "only release:build signs update artifacts");
   assert.equal(windows.signCommand ?? null, null, "signing is added by release:build when configured");

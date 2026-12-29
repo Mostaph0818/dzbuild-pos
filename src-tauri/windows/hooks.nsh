@@ -21,9 +21,13 @@ SetCompressorDictSize 64
   ; Recreated on every install and update, so a moved $INSTDIR never leaves a stale rule.
   nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="DZBuild POS LAN"'
   Pop $0
+  nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="mizanpos LAN"'
+  Pop $0
   nsExec::ExecToLog 'netsh advfirewall firewall add rule name="mizanpos LAN" dir=in action=allow protocol=TCP localport=7345 profile=private program="$INSTDIR\${MAINBINARYNAME}.exe" enable=yes'
   Pop $0
   nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="DZBuild POS mDNS"'
+  Pop $0
+  nsExec::ExecToLog 'netsh advfirewall firewall delete rule name="mizanpos mDNS"'
   Pop $0
   nsExec::ExecToLog 'netsh advfirewall firewall add rule name="mizanpos mDNS" dir=in action=allow protocol=UDP localport=5353 profile=private program="$INSTDIR\${MAINBINARYNAME}.exe" enable=yes'
   Pop $0

@@ -47,7 +47,7 @@ export function renderReleaseNotes({ version, notes, changelog }) {
     ];
   });
   return [
-    `## DZBuild POS ${version}`,
+    `## mizanpos ${version}`,
     "",
     bullets("en"),
     "",
@@ -75,7 +75,7 @@ export function renderReleaseNotes({ version, notes, changelog }) {
     ...files,
     "",
     "Check a download against `SHA256SUMS.txt` (PowerShell: `Get-FileHash <file> -Algorithm SHA256`).",
-    "Download page, help and support: https://dzbuild.com/pos",
+    "Download page, help and support: https://github.com/Mostaph0818/dzbuild-pos/releases",
     "",
     "### Changelog",
     "",

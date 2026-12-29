@@ -47,17 +47,17 @@ test("the release body puts the English notes first, then French and Arabic, the
   const en = body.indexOf("- Version 1.0.0, the free edition.");
   const fr = body.indexOf("- Version 1.0.0, édition gratuite.");
   const ar = body.indexOf("- الإصدار 1.0.0، النسخة المجانية.");
-  const files = body.indexOf("DZBuildPOS-1.0.0-x86-offline-setup.exe");
+  const files = body.indexOf("mizanpos-1.0.0-x86-offline-setup.exe");
   const log = body.indexOf("- **release**: a 32-bit Windows build");
   assert.ok(en > 0 && en < fr && fr < ar && ar < files && files < log, "sections out of order");
   assert.match(body, /<summary>Français<\/summary>/);
   assert.match(body, /<div dir="rtl">/);
   assert.match(body, /SHA256SUMS\.txt/);
-  assert.match(body, /https:\/\/dzbuild\.com\/pos/);
+  assert.match(body, /https:\/\/github\.com\/Mostaph0818\/dzbuild-pos\/releases/);
   for (const file of [
-    "DZBuildPOS-1.0.0-setup.exe",
-    "DZBuildPOS-1.0.0-offline-setup.exe",
-    "DZBuildPOS-1.0.0-x86-setup.exe",
+    "mizanpos-1.0.0-setup.exe",
+    "mizanpos-1.0.0-offline-setup.exe",
+    "mizanpos-1.0.0-x86-setup.exe",
   ]) {
     assert.ok(body.includes(file), file);
   }
