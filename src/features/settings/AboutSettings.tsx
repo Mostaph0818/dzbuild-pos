@@ -8,11 +8,10 @@ import { Card } from "@/components/ui/card";
 import { ltrIn } from "@/features/updates/ready";
 import { markUrl } from "@/lib/brand";
 import { useAppInfo, useOpenFolder } from "@/lib/ipc/app";
-import { useLastCrash, useSupportContact } from "@/lib/ipc/diagnostics";
+import { useLastCrash } from "@/lib/ipc/diagnostics";
 import type { Session } from "@/lib/ipc/types";
 import { useErrorText } from "@/lib/use-error-text";
 import { useLang } from "@/lib/use-language";
-import { SupportCard } from "./SupportCard";
 
 export function AboutSettings({ session }: { session: Session }) {
   const { t } = useTranslation();
@@ -21,8 +20,6 @@ export function AboutSettings({ session }: { session: Session }) {
   const info = useAppInfo();
   const open = useOpenFolder();
   const crash = useLastCrash();
-  // Asked with the page, not once the card mounts after the version: the page shows at once.
-  useSupportContact();
   // The folders hold pos.db and its backups: `app_open_folder` requires settings.data, as does
   // the Diagnostic screen.
   const canOpenFolders = session.permissions.includes("settings.data");
@@ -42,7 +39,6 @@ export function AboutSettings({ session }: { session: Session }) {
           <h2 className="text-2xl font-bold">{info.data.name}</h2>
         </div>
         <p className="text-ink-2">{t("settings:about.tagline")}</p>
-        <p className="font-medium">{t("settings:about.free")}</p>
         <p className="text-ink-2">{t("settings:about.basedOn")}</p>
         <dl className="grid grid-cols-[max-content_1fr] gap-x-6 gap-y-2">
           {rows.map(([key, value]) => (
@@ -84,7 +80,6 @@ export function AboutSettings({ session }: { session: Session }) {
           </p>
         ) : null}
       </Card>
-      <SupportCard session={session} editable={false} />
     </div>
   );
 }

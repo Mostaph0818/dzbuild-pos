@@ -17,8 +17,8 @@ use crate::keys::{Keyring, keyring_intact};
 use crate::payload::{ISSUE_SKEW_MS, LicenseKind};
 use crate::record::{Record, TrialMark};
 use crate::state::{
-    CLOCK_TOLERANCE_MS, Licence, LicenseState, Problem, Reconciled, SourceProblem, evaluate,
-    reconcile,
+    CLOCK_TOLERANCE_MS, LOCAL_TRIAL_ID, Licence, LicenseState, Problem, Reconciled, SourceProblem,
+    evaluate, reconcile,
 };
 use crate::store::{META_KEY, Source, read_texts, write_outside};
 use crate::verify::verify;
@@ -351,4 +351,96 @@ pub fn remove(ctx: &Context<'_>) -> Result<Outcome, AppError> {
     })?;
     write_outside(ctx.vault, ctx.file, &record)?;
     Ok(unlicensed)
+}
+
+/// Whether the self-started one-day trial was never used on this PC.
+pub fn trial_available(ctx: &Context<'_>) -> bool {
+    match snapshot(ctx) {
+        Ok(snap) => {
+            snap.journal.is_none()
+                && snap
+                    .reconciled
+                    .record
+                    .as_ref()
+                    .is_none_or(|r| r.first_trial.is_none())
+        }
+        Err(_) => false,
+    }
+}
+
+/// Starts the one-day free trial once per PC: sealed record in all three stores plus a
+/// `license.activated` journal row (the witness the stores cannot erase). A second start,
+/// or a start after any earlier trial, is `license_trial_used`.
+pub fn start_trial(ctx: &Context<'_>) -> Result<Outcome, AppError> {
+    let _engine = one_at_a_time();
+    if !keyring_intact() {
+        return Err(AppError::conflict(codes::TAMPERED));
+    }
+    let Snapshot {
+        reconciled,
+        journal,
+        high_water,
+    } = snapshot(ctx)?;
+    if !reconciled.problems.is_empty() {
+        return Err(AppError::conflict(codes::TAMPERED));
+    }
+    let current = reconciled
+        .record
+        .unwrap_or_else(|| Record::new(ctx.device.code()));
+    if journal.is_some() || current.first_trial.is_some() {
+        return Err(AppError::conflict(codes::TRIAL_USED));
+    }
+    if current.key.is_some() {
+        return Err(AppError::conflict(codes::DOWNGRADE));
+    }
+    if ctx.now.saturating_add(CLOCK_TOLERANCE_MS) < high_water {
+        return Err(AppError::conflict(codes::CLOCK_BEHIND));
+    }
+    let mark = TrialMark {
+        id: LOCAL_TRIAL_ID.to_owned(),
+        issued_at: ctx.now,
+        activated_at: ctx.now,
+    };
+    let record = Record {
+        key: None,
+        activated_at: Some(ctx.now),
+        first_trial: Some(mark),
+        seen_at: current.seen_at.max(high_water),
+        rev: current.rev + 1,
+        ..Record::new(ctx.device.code())
+    }
+    .sealed(ctx.device)?;
+    let event = ctx.actor.event(
+        "license.activated",
+        "license",
+        Some(LOCAL_TRIAL_ID),
+        json!({
+            "licenseId": LOCAL_TRIAL_ID,
+            "kind": LicenseKind::Trial,
+            "deviceCode": ctx.device.code(),
+            "issuedAt": ctx.now,
+            "expiresAt": ctx.now + crate::payload::DAY_MS,
+            "activatedAt": ctx.now,
+            "replaced": null,
+        }),
+    );
+    let meta_text = record.to_text()?;
+    ctx.db.write(move |tx| {
+        meta_set(tx, META_KEY, &meta_text)?;
+        audit::append(tx, &event).map(drop)
+    })?;
+    write_outside(ctx.vault, ctx.file, &record)?;
+    let state = evaluate(
+        &Reconciled {
+            record: Some(record),
+            problems: Vec::new(),
+            heal: Vec::new(),
+            foreign: None,
+        },
+        ctx.device,
+        ctx.keyring,
+        high_water,
+    )
+    .at_clock(ctx.now, high_water);
+    Ok(Outcome { state, high_water })
 }

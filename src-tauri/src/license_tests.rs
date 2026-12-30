@@ -252,19 +252,7 @@ fn the_seller_contact_is_valid_and_the_qr_names_the_device() {
         "digits only, international form"
     );
     let code = testkit::device().code().to_owned();
-    let with = license::LicenseSeller {
-        whatsapp: "213550123456".into(),
-        ..seller.clone()
-    };
-    assert_eq!(
-        license::qr_text(&with, &code),
-        format!("https://wa.me/213550123456?text=DZBuild%20POS%20{code}")
-    );
-    let without = license::LicenseSeller {
-        whatsapp: String::new(),
-        ..seller
-    };
-    assert_eq!(license::qr_text(&without, &code), code);
+    assert_eq!(license::qr_text(&seller, &code), seller.url);
 }
 
 /// The shell's licence code logs no licence material (pos-license has the same scan for itself).
@@ -423,6 +411,6 @@ fn the_free_edition_opens_every_write_with_no_key_and_journals_nothing() {
         })
         .unwrap();
     assert_eq!(journaled, 0, "nothing about licences is journaled");
-    // this build is the free edition
-    assert!(license::free_edition());
+    // this build is the paid edition: the activation overlay applies
+    assert!(!license::free_edition());
 }

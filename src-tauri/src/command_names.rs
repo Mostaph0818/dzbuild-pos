@@ -336,8 +336,6 @@ pub const COMMANDS: &[&str] = &[
     "display_get",
     "display_set",
     "app_last_crash",
-    "support_contact",
-    "support_open",
     "demo_status",
     "demo_enter",
     "demo_leave",
@@ -466,6 +464,7 @@ pub const COMMANDS: &[&str] = &[
     "license_activate",
     "license_import_file",
     "license_remove",
+    "license_start_trial",
     // M8 (Task 19): activity templates and modules, superette, restaurant, pharmacy, butcher.
     "packs_templates",
     "packs_state",

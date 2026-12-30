@@ -3,7 +3,6 @@ import { Printer } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useInRouterContext, useNavigate } from "react-router";
 import { Button } from "@/components/ui/button";
-import { SupportCard } from "@/features/settings/SupportCard";
 import { useLang } from "@/lib/use-language";
 import { HelpMarkdown } from "./markdown";
 import { loadHelpPage } from "./pages";
@@ -57,9 +56,6 @@ function HelpPageBody({ topic, onTopic, onRoute }: HelpPageProps & { onRoute?: (
           </Button>
         </div>
       ) : null}
-      <div className="max-w-3xl">
-        <SupportCard session={null} title={t("help:needHelp")} />
-      </div>
     </div>
   );
 }

@@ -103,9 +103,10 @@ function Root() {
   if (startup.data) return <FatalScreen failure={startup.data} />;
   if (setup.isPending) return <Splash />;
   if (setup.isError) return <FatalScreen failure={{ error: toAppError(setup.error), dataDir: "" }} />;
+  // The activation overlay blocks entry until the trial runs or the app is activated.
+  if (license.isPending) return <Splash />;
+  if (license.data && !license.data.canWrite) return <ActivationScreen status={license.data} />;
   if (!setup.data.completed) {
-    if (license.isPending) return <Splash />;
-    if (license.data && !license.data.canWrite) return <ActivationScreen status={license.data} />;
     return <SetupWizard />;
   }
   if (session.isPending) return <Splash />;

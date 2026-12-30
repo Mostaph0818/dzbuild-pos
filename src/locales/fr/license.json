@@ -1,15 +1,15 @@
 {
   "activation": {
     "title": "Activer mizanpos",
-    "intro": "Ce PC a besoin d'une licence mizanpos : un essai de 7 jours ou une licence à vie. Envoyez le code de ce PC à DZBuild, puis collez la clé reçue.",
+    "intro": "Activez l'application à vie, ou essayez-la gratuitement pendant un jour. Après l'essai, cette page revient et l'application ne fonctionne qu'avec l'activation.",
     "language": "Langue",
-    "step1": "1. Envoyez ce code à DZBuild",
-    "step2": "2. Collez la clé reçue",
-    "scan": "Scannez avec votre téléphone pour l'envoyer par WhatsApp.",
-    "scanCode": "Scannez avec votre téléphone pour copier le code.",
-    "demo": "Essayer d'abord la boutique de démonstration",
-    "demoHint": "Sans licence et sans valeur fiscale : pour découvrir le logiciel.",
-    "openingDemo": "Ouverture de la boutique de démonstration…"
+    "step1": "1. Voici le code de votre appareil (16 symboles) — cliquez pour le copier",
+    "step2": "3. Saisissez le code d'activation reçu",
+    "scan": "Scannez avec votre téléphone pour contacter le propriétaire sur Instagram.",
+    "payOnce": "Payez une seule fois et obtenez l'application à vie.",
+    "activateNow": "Activer maintenant",
+    "trial": "Essai gratuit d'un jour",
+    "stepSend": "2. Envoyez ce code au propriétaire de l'application pour obtenir le code d'activation."
   },
   "device": {
     "label": "Code de ce PC",
@@ -23,20 +23,17 @@
     "activate": "Activer la licence",
     "activating": "Activation…",
     "file": "Charger un fichier .dzlic",
-    "done": "Licence activée"
+    "done": "Activation à vie réussie. Nous soutenons les petits projets en baissant le prix pour réduire leurs coûts."
   },
   "seller": {
-    "title": "Pour obtenir une licence : {{seller}}",
-    "whatsapp": "WhatsApp :",
-    "phone": "Téléphone :",
-    "web": "Site :"
+    "title": "Contactez le propriétaire si vous voulez lui parler :"
   },
   "state": {
     "expired": "La période d'essai de ce PC est terminée. Activez une licence à vie pour vendre à nouveau.",
     "otherDevice": "La licence trouvée appartient à un autre PC ({{code}}) : ce PC a changé (disque, Windows ou processeur). Envoyez le nouveau code ci-dessous.",
     "tampered": "Les données de licence de ce PC ont été modifiées. Collez de nouveau votre clé pour la réactiver.",
-    "refused": "La licence de ce PC n'est plus acceptée. Contactez DZBuild pour une nouvelle clé.",
-    "deviceUnreadable": "Windows ne donne pas l'identité de ce PC. Redémarrez-le ; si cela continue, contactez le support mizanpos."
+    "refused": "La licence de ce PC n'est plus acceptée. Contactez mizanpos pour une nouvelle clé.",
+    "deviceUnreadable": "Windows ne donne pas l'identité de ce PC. Redémarrez-le ; si cela continue, contactez le propriétaire de l'application."
   },
   "banner": {
     "readOnly": "Mode consultation : ventes et modifications bloquées. Rapports, exports et sauvegardes restent disponibles.",
@@ -69,7 +66,10 @@
       "deviceUnreadable": "Identité du PC illisible"
     },
     "kind": "Type",
-    "kinds": { "trial": "Essai", "lifetime": "À vie" },
+    "kinds": {
+      "trial": "Essai",
+      "lifetime": "À vie"
+    },
     "customer": "Client",
     "issued": "Délivrée le",
     "expires": "Fin",
@@ -87,5 +87,6 @@
     "pin": "Votre code PIN",
     "confirmRemove": "Retirer la licence",
     "removed": "Licence retirée : ce PC est en mode consultation."
-  }
+  },
+  "smallProjects": "Nous soutenons les petits projets en baissant le prix pour réduire leurs coûts."
 }

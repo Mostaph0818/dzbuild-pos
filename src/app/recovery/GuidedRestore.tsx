@@ -27,7 +27,7 @@ function ltr(text: string): string {
   return `\u2066${text}\u2069`;
 }
 
-/** Where the damaged files went, for support: shown once the app is about to restart. */
+/** Where the damaged files went, for the app owner: shown once the app is about to restart. */
 export function DamagedFolder({ path }: { path: string }) {
   const { t } = useTranslation();
   if (!path) return null;

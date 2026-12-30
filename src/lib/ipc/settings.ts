@@ -57,7 +57,6 @@ export type SettingKey =
   | "updates.channel"
   | "updates.auto_check"
   | "updates.auto_download"
-  | "support.contact"
   | "packs.modules"
   | "packs.till_mode"
   | "sales.regulated_policy"

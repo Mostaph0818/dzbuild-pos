@@ -127,7 +127,6 @@ export const qk = {
   updates: ["updates"] as const,
   diagnostics: ["diagnostics"] as const,
   lastCrash: ["diagnostics", "lastCrash"] as const,
-  support: ["support"] as const,
   demo: ["demo"] as const,
   license: ["license"] as const,
   // This PC's display choices (local.json): the same for every user, kept across sign-ins.

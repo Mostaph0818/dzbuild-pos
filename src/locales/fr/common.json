@@ -43,12 +43,12 @@
   "terminal": { "code": "Poste {{code}}" },
   "fatal": {
     "title": "mizanpos ne peut pas ouvrir ses données",
-    "body": "Vos données n'ont pas été effacées. Ne déplacez, ne supprimez et ne remplacez aucun fichier du dossier des données. Ne copiez jamais une sauvegarde par-dessus le fichier pos.db : vous pourriez perdre vos ventes. Copiez tout le dossier des données sur une clé USB et contactez le support mizanpos.",
+    "body": "Vos données n'ont pas été effacées. Ne déplacez, ne supprimez et ne remplacez aucun fichier du dossier des données. Ne copiez jamais une sauvegarde par-dessus le fichier pos.db : vous pourriez perdre vos ventes. Copiez tout le dossier des données sur une clé USB et contactez le propriétaire de l'application.",
     "dataFolder": "Dossier des données",
     "openFolder": "Ouvrir le dossier des données"
   },
   "nativeFatal": {
-    "body": "mizanpos n'a pas pu démarrer. Vos données n'ont pas été touchées. Redémarrez l'ordinateur ; si cela se reproduit, contactez le support mizanpos et envoyez le fichier crash.log du dossier logs de %APPDATA%\\dev.mizanpos.app."
+    "body": "mizanpos n'a pas pu démarrer. Vos données n'ont pas été touchées. Redémarrez l'ordinateur ; si cela se reproduit, contactez le propriétaire de l'application et envoyez le fichier crash.log du dossier logs de %APPDATA%\\dev.mizanpos.app."
   },
   "recovery": {
     "start": "Restaurer une sauvegarde",
@@ -79,13 +79,13 @@
       "explain": "Les fichiers endommagés seront déplacés dans le dossier des sauvegardes (corrupt-…), jamais effacés. mizanpos redémarrera comme un nouveau PC : choisissez « Poste de caisse d'une boutique », puis saisissez le code d'appairage que le poste principal affiche.",
       "confirm": "Déplacer les fichiers et redémarrer",
       "restarting": "Redémarrage comme nouveau PC…",
-      "unsent_one": "1 opération de ce poste n'est pas encore arrivée au poste principal : elle restera dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez l'assistance.",
-      "unsent_other": "{{count}} opérations de ce poste ne sont pas encore arrivées au poste principal : elles resteront dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez l'assistance.",
-      "unsentUnknown": "Les ventes que ce poste n'avait pas encore envoyées au poste principal resteront dans le dossier corrupt-… des sauvegardes, pour l'assistance.",
-      "unsent_zero": "{{count}} opérations de ce poste ne sont pas encore arrivées au poste principal : elles resteront dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez l'assistance.",
-      "unsent_two": "{{count}} opérations de ce poste ne sont pas encore arrivées au poste principal : elles resteront dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez l'assistance.",
-      "unsent_few": "{{count}} opérations de ce poste ne sont pas encore arrivées au poste principal : elles resteront dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez l'assistance.",
-      "unsent_many": "{{count}} opérations de ce poste ne sont pas encore arrivées au poste principal : elles resteront dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez l'assistance.",
+      "unsent_one": "1 opération de ce poste n'est pas encore arrivée au poste principal : elle restera dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez le propriétaire de l'application.",
+      "unsent_other": "{{count}} opérations de ce poste ne sont pas encore arrivées au poste principal : elles resteront dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez le propriétaire de l'application.",
+      "unsentUnknown": "Les ventes que ce poste n'avait pas encore envoyées au poste principal resteront dans le dossier corrupt-… des sauvegardes, pour le propriétaire de l'application.",
+      "unsent_zero": "{{count}} opérations de ce poste ne sont pas encore arrivées au poste principal : elles resteront dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez le propriétaire de l'application.",
+      "unsent_two": "{{count}} opérations de ce poste ne sont pas encore arrivées au poste principal : elles resteront dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez le propriétaire de l'application.",
+      "unsent_few": "{{count}} opérations de ce poste ne sont pas encore arrivées au poste principal : elles resteront dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez le propriétaire de l'application.",
+      "unsent_many": "{{count}} opérations de ce poste ne sont pas encore arrivées au poste principal : elles resteront dans le dossier corrupt-… des sauvegardes. Gardez-le et prévenez le propriétaire de l'application.",
       "unsentNone": "Ce poste avait tout envoyé au poste principal : rien ne se perd."
     },
     "mainPc_one": "Ce PC est le poste principal d'un poste de caisse : une sauvegarde le ferait revenir en arrière derrière lui. Faites plutôt de ce poste de caisse le poste principal (Réglages › Réseau, « Faire de ce poste le poste principal ») : il garde la copie la plus récente.",
@@ -157,7 +157,7 @@
     },
     "damaged": {
       "title": "Les données de la boutique sont endommagées : arrêtez les ventes",
-      "body": "Une copie de sauvegarde a échoué à sa vérification, et le fichier des données de la boutique aussi. N'enregistrez plus de ventes. Le propriétaire doit restaurer la dernière bonne sauvegarde dans Réglages › Sauvegardes, ou appeler le support mizanpos.",
+      "body": "Une copie de sauvegarde a échoué à sa vérification, et le fichier des données de la boutique aussi. N'enregistrez plus de ventes. Le propriétaire doit restaurer la dernière bonne sauvegarde dans Réglages › Sauvegardes, ou appeler le propriétaire de l'application.",
       "acknowledge": "J'ai compris"
     },
     "mirror": {

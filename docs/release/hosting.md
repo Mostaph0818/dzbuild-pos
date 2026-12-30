@@ -8,7 +8,6 @@ Every link a shop user sees goes to the marketing site `https://dzbuild.com`, un
 |---|---|---|
 | Product and download page | `https://dzbuild.com/pos` | the app's "Télécharger" buttons, `homepage` in `tauri.conf.json`, `url` in `src-tauri/license.toml` |
 | Setup files | `https://dzbuild.com/pos/download/<version>/<file>` | the update manifests (`pnpm release:manifest --base`, default `https://dzbuild.com/pos/download`) |
-| Support page | `https://dzbuild.com/pos/support` | the default `support.contact` setting (help centre, Réglages › Diagnostic) |
 | Update manifest | `https://dzbuild.com/pos/updates/<channel>/latest.json` (`stable`, `beta`) | `plugins.updater.endpoints` in `tauri.conf.json` |
 | DZBuild itself (online store, account) | `https://dzbuild.com`, sign-up `https://dzbuild.com/register` | the optional account link (`src-tauri/cloud.toml`) |
 | DZBuild blog | `https://blog.dzbuild.com` | marketing only |
@@ -33,7 +32,6 @@ the beta channel from `/beta/` next to it):
     /pos/updates/stable/latest.json
     /pos/updates/beta/latest.json
     /pos            (the product page linking the latest setups: the app's "Télécharger" buttons open it)
-    /pos/support    (the default support page: "Ouvrir la page d'assistance" in the help centre and Réglages › Diagnostic)
 
 The files come from `dist-release\<version>\` after `pnpm release:build` and
 `pnpm release:manifest`: the setups (x64, and x86 after `pnpm release:build --arch x86`) and the one

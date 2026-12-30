@@ -1,12 +1,12 @@
-import { Store } from "lucide-react";
-import { useEffect } from "react";
+import { KeyRound, Timer } from "lucide-react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { initialSetupLang, rememberSetupLang } from "@/features/setup/setup-lang";
 import { markUrl } from "@/lib/brand";
 import { LANGS, currentLang, setLanguage } from "@/lib/i18n";
-import { useEnterDemo } from "@/lib/ipc/demo";
+import { useStartTrial } from "@/lib/ipc/license";
 import type { LicenseStatus } from "@/lib/ipc/types";
 import { useErrorText } from "@/lib/use-error-text";
 import { useLang } from "@/lib/use-language";
@@ -16,20 +16,19 @@ import { DeviceCode } from "./DeviceCode";
 import { SellerContact } from "./SellerContact";
 import { stateNoticeKey } from "./license-text";
 
-/** A new install without a valid licence: this PC's code to send, the key to paste or the
- * `.dzlic` to load, the seller's contact, and the demo shop. The setup wizard comes after it; the
- * language follows the wizard's rules (this PC's last choice, else Windows'). */
+/** The activation overlay: it blocks entry until the one-day trial runs or the app is
+ * activated for life. Activate now shows the steps; the trial starts its timer at once. */
 export function ActivationScreen({ status }: { status: LicenseStatus }) {
   const { t } = useTranslation();
   const lang = useLang();
   const errorText = useErrorText();
-  const enterDemo = useEnterDemo();
+  const startTrial = useStartTrial();
+  const [showSteps, setShowSteps] = useState(!status.trialAvailable);
   useEffect(() => {
     const wanted = initialSetupLang();
     if (wanted !== currentLang()) void setLanguage(wanted);
   }, []);
   const notice = stateNoticeKey(status);
-  const openingDemo = enterDemo.isPending || enterDemo.isSuccess;
   return (
     <div className="min-h-dvh bg-bg px-4 pt-8 pb-[calc(2rem+var(--osk-inset,0px))] text-ink">
       <main className="mx-auto flex max-w-2xl flex-col gap-6">
@@ -54,47 +53,49 @@ export function ActivationScreen({ status }: { status: LicenseStatus }) {
             ))}
           </div>
         </header>
+        <p className="text-lg font-semibold">{t("license:activation.payOnce")}</p>
         <p className="text-ink-2">{t("license:activation.intro")}</p>
         {notice ? (
           <p role="alert" className="rounded-control border border-warn bg-warn-soft p-3 text-ink">
             {t(notice, { code: status.previousDevice ?? "" })}
           </p>
         ) : null}
-        <Card>
-          <h2 className="text-xl font-bold">{t("license:activation.step1")}</h2>
-          <DeviceCode status={status} />
-          <SellerContact seller={status.seller} />
-        </Card>
-        <Card>
-          <h2 className="text-xl font-bold">{t("license:activation.step2")}</h2>
-          <ActivationForm />
-        </Card>
-        <Card>
-          <Button
-            size="lg"
-            variant="outline"
-            className="justify-start"
-            disabled={openingDemo}
-            onClick={() => {
-              rememberSetupLang(lang);
-              enterDemo.mutate(lang);
-            }}
-          >
-            <Store aria-hidden />
-            {t("license:activation.demo")}
+        <div className="flex flex-wrap gap-3">
+          <Button size="lg" variant="primary" onClick={() => setShowSteps(true)}>
+            <KeyRound aria-hidden />
+            {t("license:activation.activateNow")}
           </Button>
-          <p className="text-sm text-ink-2">{t("license:activation.demoHint")}</p>
-          {openingDemo ? (
-            <p role="status" className="font-semibold text-info">
-              {t("license:activation.openingDemo")}
-            </p>
+          {status.trialAvailable ? (
+            <Button
+              size="lg"
+              variant="outline"
+              disabled={startTrial.isPending}
+              onClick={() => startTrial.mutate()}
+            >
+              <Timer aria-hidden />
+              {t("license:activation.trial")}
+            </Button>
           ) : null}
-          {enterDemo.error ? (
-            <p role="alert" className="text-danger">
-              {errorText(enterDemo.error)}
-            </p>
-          ) : null}
-        </Card>
+        </div>
+        {startTrial.error ? (
+          <p role="alert" className="text-danger">
+            {errorText(startTrial.error)}
+          </p>
+        ) : null}
+        {showSteps ? (
+          <>
+            <Card>
+              <h2 className="text-xl font-bold">{t("license:activation.step1")}</h2>
+              <DeviceCode status={status} />
+              <p className="text-ink-2">{t("license:activation.stepSend")}</p>
+              <SellerContact seller={status.seller} />
+            </Card>
+            <Card>
+              <h2 className="text-xl font-bold">{t("license:activation.step2")}</h2>
+              <ActivationForm />
+            </Card>
+          </>
+        ) : null}
       </main>
     </div>
   );

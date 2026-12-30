@@ -612,14 +612,6 @@ pub const REGISTRY: &[SettingDef] = &[
         default: || json!(true),
         validate: Value::is_boolean,
     },
-    // M6: who the "Contacter l'assistance" button reaches (ONB-012): the shop's reseller or
-    // the project page. Opened by Rust in the system browser, never by the webview.
-    SettingDef {
-        key: "support.contact",
-        permission: Some(Permission::SettingsCompany),
-        default: || json!({ "url": "https://github.com/Mostaph0818/dzbuild-pos/issues" }),
-        validate: is_support_contact,
-    },
 ];
 
 /// `[{ "from": "YYYY-MM-DD", "to": "YYYY-MM-DD" }]`, at most 12 windows, each from ≤ to
@@ -742,22 +734,6 @@ fn is_social(v: &Value) -> bool {
         map.iter().all(|(k, v)| {
             matches!(k.as_str(), "facebook" | "instagram" | "tiktok" | "website")
                 && v.as_str().is_some_and(|s| s.chars().count() <= 120)
-        })
-    })
-}
-
-/// `{ whatsapp?: 9–15 digits, url?: https://… (≤ 200, no spaces), label?: ≤ 60 characters }`.
-fn is_support_contact(v: &Value) -> bool {
-    v.as_object().is_some_and(|map| {
-        map.iter().all(|(k, v)| match (k.as_str(), v.as_str()) {
-            ("whatsapp", Some(s)) => {
-                (9..=15).contains(&s.len()) && s.bytes().all(|b| b.is_ascii_digit())
-            }
-            ("url", Some(s)) => {
-                s.starts_with("https://") && s.len() <= 200 && !s.contains(char::is_whitespace)
-            }
-            ("label", Some(s)) => s.chars().count() <= 60,
-            _ => false,
         })
     })
 }
@@ -1325,42 +1301,6 @@ mod tests {
         assert_eq!(
             def("updates.auto_download").unwrap().permission,
             Some(Permission::SettingsData)
-        );
-    }
-
-    #[test]
-    fn the_support_contact_is_checked() {
-        let db = Db::open_memory().unwrap();
-        assert_eq!(
-            db.read(|c| get_value(c, "support.contact")).unwrap(),
-            json!({ "url": "https://github.com/Mostaph0818/dzbuild-pos/issues" })
-        );
-        for bad in [
-            json!({ "whatsapp": "05501" }),
-            json!({ "whatsapp": "0550 12 34 56" }),
-            json!({ "url": "http://example.dz" }),
-            json!({ "url": "https://a b" }),
-            json!({ "phone": "0550123456" }),
-            json!("0550123456"),
-        ] {
-            let actor = Actor::system(None);
-            let value = bad.clone();
-            let refused = db.write(move |tx| set_value(tx, &actor, "support.contact", value));
-            assert_eq!(refused.unwrap_err().code(), "value_invalid", "{bad}");
-        }
-        let actor = Actor::system(None);
-        db.write(move |tx| {
-            set_value(
-                tx,
-                &actor,
-                "support.contact",
-                json!({ "whatsapp": "213550123456", "label": "Informatique Benali" }),
-            )
-        })
-        .unwrap();
-        assert_eq!(
-            def("support.contact").unwrap().permission,
-            Some(Permission::SettingsCompany)
         );
     }
 }

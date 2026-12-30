@@ -50,7 +50,7 @@ Chaque version fournit un fichier `SHA256SUMS.txt` pour vérifier le télécharg
 ## Pourquoi je l'ai fait ainsi
 
 Un commerce ne doit pas arrêter de vendre parce qu'internet tombe ou qu'un abonnement expire.
-mizanpos est donc gratuit, ne se lie à aucun site, et garde catalogue, stock, ventes et
+mizanpos ne se lie donc à aucun site, se paie une seule fois pour la vie après un essai gratuit d'un jour, et garde catalogue, stock, ventes et
 sauvegardes sur ce PC.
 
 ## Fonctionnalités

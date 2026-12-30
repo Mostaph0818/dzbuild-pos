@@ -15,7 +15,6 @@ describe("demo and first screen", () => {
       settings_get: ({ key }: Record<string, unknown>) => settingsValues[String(key)],
       demo_enter: () => null,
       setup_import_backup: () => false,
-      support_contact: () => ({ whatsapp: null, url: null, label: null }),
     });
     const user = userEvent.setup();
     renderWithProviders(<SetupWizard />);

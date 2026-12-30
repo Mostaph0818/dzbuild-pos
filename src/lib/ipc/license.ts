@@ -43,3 +43,12 @@ export function useRemoveLicense() {
     onSuccess: (status) => client.setQueryData<LicenseStatus>(qk.license, status),
   });
 }
+
+/** Starts the one-day free trial (once per PC). */
+export function useStartTrial() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: () => commands.licenseStartTrial(),
+    onSuccess: (status) => client.setQueryData<LicenseStatus>(qk.license, status),
+  });
+}

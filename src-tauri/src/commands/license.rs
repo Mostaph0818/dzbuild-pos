@@ -49,9 +49,9 @@ pub struct LicenseStatus {
     pub warn: bool,
     /// The other PC's code when only its licence was found here (this PC changed).
     pub previous_device: Option<String>,
+    pub trial_available: bool,
     pub seller: LicenseSeller,
-    /// What the customer scans with a phone: a WhatsApp message to the seller with this PC's code,
-    /// or the code itself (`license::qr_text`).
+    /// What the customer scans with a phone: the owner contact page (`license::qr_text`).
     pub qr: Option<QrMatrix>,
 }
 
@@ -86,17 +86,23 @@ pub(crate) fn status_of(
             _ => None,
         },
         qr: device_code.and_then(|code| qr(&qr_text(&seller, code))),
+        trial_available: false,
         seller,
     }
 }
 
 pub(crate) fn status(st: &AppState) -> LicenseStatus {
     let now = st.now();
-    status_of(
+    let mut status = status_of(
         &st.license.state(now),
         st.license.device_code(),
         st.license.high_water(now),
-    )
+    );
+    let session = st.current_session().ok().flatten();
+    status.trial_available = st
+        .license
+        .trial_available(&st.db, &st.actor(session.as_ref()), now);
+    status
 }
 
 /// Activates a pasted key (whoever is at the screen: before the setup nobody is signed in).
@@ -170,4 +176,18 @@ pub async fn license_remove(
 ) -> Result<LicenseStatus, AppError> {
     let st = state.inner().clone();
     blocking(move || remove(&st, pin)).await
+}
+
+/// Starts the one-day free trial (once per PC, before any session exists).
+#[tauri::command]
+#[specta::specta]
+pub async fn license_start_trial(state: State<'_, SharedState>) -> Result<LicenseStatus, AppError> {
+    let st = state.inner().clone();
+    blocking(move || {
+        let session = st.current_session()?;
+        st.license
+            .start_trial(&st.db, &st.actor(session.as_ref()), st.now())?;
+        Ok(status(&st))
+    })
+    .await
 }

@@ -6,13 +6,14 @@ import { Button } from "@/components/ui/button";
 import type { LicenseStatus } from "@/lib/ipc/types";
 import { useErrorText } from "@/lib/use-error-text";
 
-/** This PC's code, large and left to right in every language, with a copy button and the QR the
- * customer scans to send it (a WhatsApp message to the seller when one is configured). */
+/** This PC's 16-symbol code, grouped by four; clicking it copies it. The QR opens the
+ * owner's Instagram, where the code is sent to get the activation code. */
 export function DeviceCode({ status }: { status: LicenseStatus }) {
   const { t } = useTranslation();
   const errorText = useErrorText();
-  const code = status.deviceCode;
-  if (!code) return null;
+  const raw = status.deviceCode?.replace(/^DZPOS-/, "").replaceAll("-", "") ?? "";
+  if (!raw) return null;
+  const code = raw.replace(/(.{4})(?=.)/g, "$1-");
   const copy = () => {
     navigator.clipboard
       .writeText(code)
@@ -23,13 +24,16 @@ export function DeviceCode({ status }: { status: LicenseStatus }) {
     <div className="flex flex-wrap items-center gap-6">
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <p className="font-semibold">{t("license:device.label")}</p>
-        <bdi
+        <button
+          type="button"
           dir="ltr"
           data-testid="device-code"
-          className="text-[2rem] leading-tight font-bold break-words tabular-nums select-all"
+          title={t("license:device.copy")}
+          onClick={copy}
+          className="text-start text-[2rem] leading-tight font-bold break-words tabular-nums select-all"
         >
           {code}
-        </bdi>
+        </button>
         <div>
           <Button variant="outline" onClick={copy}>
             <Copy aria-hidden />
@@ -40,9 +44,7 @@ export function DeviceCode({ status }: { status: LicenseStatus }) {
       {status.qr ? (
         <div className="flex flex-col items-center gap-2">
           <QrCode matrix={status.qr} size={160} label={t("license:device.qr")} />
-          <p className="max-w-48 text-center text-sm text-ink-2">
-            {t(status.seller.whatsapp ? "license:activation.scan" : "license:activation.scanCode")}
-          </p>
+          <p className="max-w-48 text-center text-sm text-ink-2">{t("license:activation.scan")}</p>
         </div>
       ) : null}
     </div>

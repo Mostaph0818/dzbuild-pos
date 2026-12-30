@@ -391,22 +391,11 @@
       "chart-1": "Charts and curves"
     }
   },
-  "support": {
-    "title": "Support",
-    "whatsapp": "Message {{name}} on WhatsApp",
-    "web": "Open the support page",
-    "defaultName": "support",
-    "label": "Name of your support (reseller, technician)",
-    "number": "WhatsApp number (international format, e.g. 213550123456)",
-    "url": "Support web page (https://…)",
-    "save": "Save the contact",
-    "saved": "Support contact saved."
-  },
   "audit": {
     "intro": "Every important action is written here. Each line is locked to the one before it, so no line can be changed or removed without it showing.",
     "verify": "Check the log",
     "intact": "Lines checked: {{n}}. Nothing was changed.",
-    "broken": "Line no. {{seq}} of the log was changed. Stop selling on this PC and contact mizanpos support.",
+    "broken": "Line no. {{seq}} of the log was changed. Stop selling on this PC and contact the app owner.",
     "empty": "No entry yet.",
     "system": "System",
     "filter": "Show",
@@ -860,7 +849,7 @@
   "integrity": {
     "verify": "Check receipts and closes",
     "chainIntact": "{{type}} {{series}}: {{n}} documents checked, nothing was changed.",
-    "chainBroken": "{{type}} {{series}}: a change was found from {{number}}. Stop selling on this computer and contact mizanpos support.",
+    "chainBroken": "{{type}} {{series}}: a change was found from {{number}}. Stop selling on this computer and contact the app owner.",
     "closuresIntact": "Z closes: {{n}} checked, nothing was changed.",
     "closuresBroken": "Z closes: a change was found at report {{z}}. Contact mizanpos support.",
     "receiptsIntact": "Payment receipts: {{n}} checked, nothing was changed.",
@@ -882,7 +871,6 @@
     "openData": "Open the data folder",
     "openLogs": "Open the technical logs",
     "tagline": "mizanpos, a project by Mostaph0818, works without internet and keeps your data on this PC.",
-    "free": "mizanpos is free: no licence, no key, no subscription. Updates are free too.",
     "basedOn": "Based on DZBuild POS. Not affiliated with DZBuild.",
     "lastCrash": "Last crash: {{at}}",
     "openDiagnostics": "Open the diagnostic"

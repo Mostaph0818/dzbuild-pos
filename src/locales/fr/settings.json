@@ -391,22 +391,11 @@
       "chart-1": "Graphiques et courbes"
     }
   },
-  "support": {
-    "title": "Assistance",
-    "whatsapp": "Écrire sur WhatsApp à {{name}}",
-    "web": "Ouvrir la page d'assistance",
-    "defaultName": "l'assistance",
-    "label": "Nom de votre assistance (revendeur, technicien)",
-    "number": "Numéro WhatsApp (format international, ex. 213550123456)",
-    "url": "Page web d'assistance (https://…)",
-    "save": "Enregistrer le contact",
-    "saved": "Contact d'assistance enregistré."
-  },
   "audit": {
     "intro": "Chaque action importante est inscrite ici. Chaque ligne est scellée à la précédente : aucune ligne ne peut être modifiée ou supprimée sans que cela se voie.",
     "verify": "Vérifier le journal",
     "intact": "Lignes vérifiées : {{n}}. Rien n'a été modifié.",
-    "broken": "La ligne n° {{seq}} du journal a été modifiée. Ne vendez plus sur ce poste et contactez le support mizanpos.",
+    "broken": "La ligne n° {{seq}} du journal a été modifiée. Ne vendez plus sur ce poste et contactez le propriétaire de l'application.",
     "empty": "Aucune entrée pour le moment.",
     "system": "Système",
     "filter": "Afficher",
@@ -860,14 +849,14 @@
   "integrity": {
     "verify": "Vérifier les tickets et les clôtures",
     "chainIntact": "{{type}} {{series}} : {{n}} documents vérifiés, rien n'a été modifié.",
-    "chainBroken": "{{type}} {{series}} : modification détectée à partir de {{number}}. Ne vendez plus sur ce poste et contactez le support mizanpos.",
+    "chainBroken": "{{type}} {{series}} : modification détectée à partir de {{number}}. Ne vendez plus sur ce poste et contactez le propriétaire de l'application.",
     "closuresIntact": "Clôtures Z : {{n}} vérifiées, rien n'a été modifié.",
-    "closuresBroken": "Clôtures Z : modification détectée au rapport {{z}}. Contactez le support mizanpos.",
+    "closuresBroken": "Clôtures Z : modification détectée au rapport {{z}}. Contactez le propriétaire de l'application.",
     "receiptsIntact": "Reçus de versement : {{n}} vérifiés, rien n'a été modifié.",
-    "receiptsBroken": "Reçus de versement : modification détectée au reçu {{number}}. Contactez le support mizanpos.",
+    "receiptsBroken": "Reçus de versement : modification détectée au reçu {{number}}. Contactez le propriétaire de l'application.",
     "tillJournalIntact": "Journal du poste {{code}} : {{n}} lignes vérifiées, rien n'a été modifié.",
-    "tillJournalBroken": "Journal du poste {{code}} : modification trouvée à partir de la ligne {{seq}}. Contactez le support mizanpos.",
-    "tillMergeBroken": "Journaux des postes réunis sur ce poste principal : une modification a été trouvée. Contactez le support mizanpos."
+    "tillJournalBroken": "Journal du poste {{code}} : modification trouvée à partir de la ligne {{seq}}. Contactez le propriétaire de l'application.",
+    "tillMergeBroken": "Journaux des postes réunis sur ce poste principal : une modification a été trouvée. Contactez le propriétaire de l'application."
   },
   "history": {
     "title": "Historique de {{name}}",
@@ -882,7 +871,6 @@
     "openData": "Ouvrir le dossier des données",
     "openLogs": "Ouvrir les journaux techniques",
     "tagline": "mizanpos, un projet de Mostaph0818, fonctionne sans internet et garde vos données sur ce PC.",
-    "free": "mizanpos est gratuit : pas de licence, pas de clé, pas d'abonnement. Les mises à jour sont gratuites aussi.",
     "basedOn": "Basé sur DZBuild POS. Sans affiliation avec DZBuild.",
     "lastCrash": "Dernier plantage : {{at}}",
     "openDiagnostics": "Ouvrir le diagnostic"

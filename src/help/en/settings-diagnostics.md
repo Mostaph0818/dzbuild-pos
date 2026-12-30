@@ -1,4 +1,4 @@
-# Diagnostic and support
+# Diagnostic
 
 ## This PC
 
@@ -10,11 +10,7 @@
 - It holds neither your customers, nor your sales, nor your codes.
 - Nothing is sent automatically: you send the file yourself.
 
-## Contacting support
-
-The "Support" card opens WhatsApp or the support web page the owner saved.
-
 ## Technical logs
 
 - "Technical log detail" sets what mizanpos records: Reduced, Normal or Detailed.
-- Choose "Detailed" only when support asks for it.
+- Choose "Detailed" only when needed.

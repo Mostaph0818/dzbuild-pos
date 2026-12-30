@@ -1,27 +1,21 @@
 import { useTranslation } from "react-i18next";
+import { Button } from "@/components/ui/button";
+import { useOpenLink } from "@/lib/ipc/app";
 import type { LicenseSeller } from "@/lib/ipc/types";
 
-/** Who sells the licences (the bundled `license.toml`): numbers and address as text, left to right. */
+/** The app owner on Instagram: send the 16-symbol code there to get the activation code. */
 export function SellerContact({ seller }: { seller: LicenseSeller }) {
   const { t } = useTranslation();
+  const open = useOpenLink();
   return (
-    <div className="flex flex-col gap-1">
-      <p className="font-semibold">{t("license:seller.title", { seller: seller.seller })}</p>
-      <ul className="flex flex-col gap-0.5 text-ink-2">
-        {seller.whatsapp ? (
-          <li>
-            {t("license:seller.whatsapp")} <bdi dir="ltr">+{seller.whatsapp}</bdi>
-          </li>
-        ) : null}
-        {seller.phone ? (
-          <li>
-            {t("license:seller.phone")} <bdi dir="ltr">{seller.phone}</bdi>
-          </li>
-        ) : null}
-        <li>
-          {t("license:seller.web")} <bdi dir="ltr">{seller.url}</bdi>
-        </li>
-      </ul>
+    <div className="flex flex-col items-start gap-2">
+      <p className="font-semibold">{t("license:seller.title")}</p>
+      <Button variant="outline" onClick={() => open.mutate("owner_instagram")}>
+        <bdi dir="ltr">Instagram · @mizan__pos</bdi>
+      </Button>
+      <bdi dir="ltr" className="text-sm break-all text-ink-2">
+        {seller.url}
+      </bdi>
     </div>
   );
 }

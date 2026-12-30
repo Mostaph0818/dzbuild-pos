@@ -371,8 +371,6 @@ pub const KNOWN_CODES: &[&str] = &[
     "update_busy",
     "update_blocked",
     "update_too_old",
-    // M6 diagnostic: the support button without a contact in the setting
-    "support_contact_missing",
     // The demo shop's fiscal lock and its walls around the real shop
     "demo_not_allowed",
     "backup_is_demo",

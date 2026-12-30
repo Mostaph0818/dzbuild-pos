@@ -79,7 +79,6 @@ import type {
   ShopActivity,
   StartupFailure,
   StartupNotice,
-  SupportContact,
   TableStatus,
   TemplateInfo,
   UserTile,
@@ -928,18 +927,16 @@ export function createFakeBackend(mode: FakeMode, { lang = "fr", activity }: Fak
         return { active: false, exists: false, ownerPin: null, cashierPin: null } satisfies DemoStatus;
       case "license_status":
         return state.license;
+      case "license_start_trial": {
+        state.license = { ...activeStatus, trialAvailable: false };
+        return state.license;
+      }
       case "license_activate": {
         const key = String(args.key ?? "").trim();
         if (!key.startsWith("DZL1.")) refuse("license_invalid");
         state.license = activeStatus;
         return state.license;
       }
-      case "support_contact":
-        return {
-          whatsapp: null,
-          url: "https://github.com/Mostaph0818/dzbuild-pos/issues",
-          label: null,
-        } satisfies SupportContact;
       case "setup_status":
         return {
           completed: state.setupDone,

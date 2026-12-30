@@ -20,4 +20,4 @@ When the shop's data file is damaged (disk fault, power cut), mizanpos shows a r
 
 - "Too many wrong PINs": wait 15 minutes.
 - "Newer version": install the latest mizanpos first.
-- Otherwise, export the [diagnostic](help:settings-diagnostics) and contact support.
+- Otherwise, export the [diagnostic](help:settings-diagnostics).

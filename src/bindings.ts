@@ -847,12 +847,6 @@ export const commands = {
 	at: string,
 	message: string,
 } | null>("app_last_crash"),
-	supportContact: () => __TAURI_INVOKE<SupportContact>("support_contact"),
-	/**
-	 *  Opens the support page or WhatsApp in the system browser. Offline, the browser says so;
-	 *  nothing here waits for the network.
-	 */
-	supportOpen: (channel: SupportChannel) => __TAURI_INVOKE<null>("support_open", { channel }),
 	demoStatus: () => __TAURI_INVOKE<DemoStatus>("demo_status"),
 	/**  Seeds the demo when it does not exist yet, then restarts on it (600 ms later). */
 	demoEnter: (lang: Lang) => __TAURI_INVOKE<null>("demo_enter", { lang }),
@@ -890,14 +884,14 @@ export const commands = {
 	warn: boolean,
 	/**  The other PC's code when only its licence was found here (this PC changed). */
 	previousDevice: string | null,
+	trialAvailable: boolean,
 	seller: LicenseSeller,
-	/**
-	 *  What the customer scans with a phone: a WhatsApp message to the seller with this PC's code,
-	 *  or the code itself (`license::qr_text`).
-	 */
+	/**  What the customer scans with a phone: the owner contact page (`license::qr_text`). */
 	qr: QrMatrix | null,
 } | null>("license_import_file"),
 	licenseRemove: (pin: string) => __TAURI_INVOKE<LicenseStatus>("license_remove", { pin }),
+	/**  Starts the one-day free trial (once per PC, before any session exists). */
+	licenseStartTrial: () => __TAURI_INVOKE<LicenseStatus>("license_start_trial"),
 	/**  The shop's activity, the modules on and the till mode: every screen reads it. */
 	packsState: () => __TAURI_INVOKE<PackState>("packs_state"),
 	/**
@@ -3262,7 +3256,7 @@ export type ExportedCustomer = {
  *  The only pages the app opens in the browser: the webview names one of these, never a URL.
  *  (`LinkKind` already names the links between documents.)
  */
-export type ExternalLink = "webview2_download" | "download_page";
+export type ExternalLink = "webview2_download" | "download_page" | "owner_instagram";
 
 /**  A field of the entity with its label in the user's language. */
 export type FieldInfo = {
@@ -4403,11 +4397,9 @@ export type LicenseStatus = {
 	warn: boolean,
 	/**  The other PC's code when only its licence was found here (this PC changed). */
 	previousDevice: string | null,
+	trialAvailable: boolean,
 	seller: LicenseSeller,
-	/**
-	 *  What the customer scans with a phone: a WhatsApp message to the seller with this PC's code,
-	 *  or the code itself (`license::qr_text`).
-	 */
+	/**  What the customer scans with a phone: the owner contact page (`license::qr_text`). */
 	qr: QrMatrix | null,
 };
 
@@ -8177,17 +8169,6 @@ export type SupplierReturnLine = {
 	lotNumber: string | null,
 	serials?: string[],
 	note: string | null,
-};
-
-export type SupportChannel = "whatsapp" | "web";
-
-/**  The `support.contact` setting: the shop's reseller or technician (ONB-012). */
-export type SupportContact = {
-	/**  International digits only (`213550123456`). */
-	whatsapp: string | null,
-	/**  An `https://` page. */
-	url: string | null,
-	label: string | null,
 };
 
 /**  `Auto` picks EAN-13/EAN-8/UPC-A for a valid GTIN, else Code 128 (LBL-009: 1D by default). */

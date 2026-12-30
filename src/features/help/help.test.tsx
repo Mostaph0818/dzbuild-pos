@@ -61,13 +61,7 @@ describe("help centre", () => {
   });
 
   it("F1 opens the page of the current screen in the UI language", async () => {
-    mockCommands({
-      support_contact: () => ({
-        whatsapp: null,
-        url: "https://github.com/Mostaph0818/dzbuild-pos/issues",
-        label: null,
-      }),
-    });
+    mockCommands({});
     await setLanguage("ar");
     let path = "";
     function Where() {
@@ -94,7 +88,7 @@ describe("help centre", () => {
   });
 
   it("the first-day checklist remembers what was ticked", async () => {
-    mockCommands({ support_contact: () => ({ whatsapp: null, url: null, label: null }) });
+    mockCommands({});
     const { unmount } = renderWithProviders(<HelpPage topic="first-day" onTopic={() => undefined} />);
     const first = (await screen.findAllByRole("checkbox"))[0]!;
     fireEvent.click(first);
@@ -105,7 +99,7 @@ describe("help centre", () => {
   });
 
   it("the quick card prints the page", async () => {
-    mockCommands({ support_contact: () => ({ whatsapp: null, url: null, label: null }) });
+    mockCommands({});
     let printed = 0;
     window.print = () => {
       printed += 1;

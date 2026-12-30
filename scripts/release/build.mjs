@@ -141,8 +141,8 @@ export function isFreeEdition(toml) {
 export function sellerContactProblem(toml) {
   // The free edition never shows the activation screen, so no contact is needed.
   if (isFreeEdition(toml)) return null;
-  if (tomlString(toml, "whatsapp") || tomlString(toml, "phone")) return null;
-  return "src-tauri/license.toml has neither whatsapp nor phone: put the sales number there before building a release, or every customer's activation screen offers only a web address";
+  if (tomlString(toml, "whatsapp") || tomlString(toml, "phone") || tomlString(toml, "url")) return null;
+  return "src-tauri/license.toml has no owner contact: put the owner url there before building a release";
 }
 
 /** The Authenticode status of `file` (`Valid`, `NotSigned`, `HashMismatch`…), from PowerShell. */

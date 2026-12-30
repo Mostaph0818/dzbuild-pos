@@ -14,12 +14,10 @@ import type { CrashRecord, DiagnosticInfo, JsonValue, LogLevel, Session } from "
 import { useErrorText } from "@/lib/use-error-text";
 import { useLang } from "@/lib/use-language";
 import { DemoCard } from "./DemoCard";
-import { SupportCard } from "./SupportCard";
 
 const LOG_LEVELS: readonly LogLevel[] = ["warn", "info", "debug"];
 
-/** PLT-019 Réglages › Diagnostic: this PC as support needs to know it, the zip for support (saved
- * where the owner chooses, sent by hand), the technical log detail, the support contact, then the
+/** PLT-019 Réglages › Diagnostic: this PC, the diagnostic zip (saved where the owner chooses), the technical log detail, then the
  * demo shop for owners. */
 export function DiagnosticsSettings({ session }: { session: Session }) {
   const info = useDiagnostics();
@@ -36,7 +34,6 @@ export function DiagnosticsSettings({ session }: { session: Session }) {
     <div className="flex flex-col gap-6">
       <ThisPcCard info={info.data} />
       <SendCard logLevel={info.data.logLevel} />
-      <SupportCard session={session} />
       {session.isOwner ? <DemoCard /> : null}
     </div>
   );

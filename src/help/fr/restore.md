@@ -20,4 +20,4 @@ Quand le fichier des données de la boutique est endommagé (disque en panne, co
 
 - « Trop de codes PIN erronés » : attendez 15 minutes.
 - « Version plus récente » : installez d'abord la dernière version de mizanpos.
-- Sinon, exportez le [diagnostic](help:settings-diagnostics) et contactez l'assistance.
+- Sinon, exportez le [diagnostic](help:settings-diagnostics).

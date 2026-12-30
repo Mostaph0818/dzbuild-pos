@@ -677,3 +677,24 @@ fn no_log_line_names_licence_material() {
     }
     assert!(calls >= 2, "the scan sees the crate's log lines ({calls})");
 }
+
+#[test]
+fn the_local_trial_runs_one_day_once() {
+    let shop = Shop::new();
+    let now = now_ms();
+    assert!(engine::trial_available(&shop.ctx(now)));
+    let outcome = engine::start_trial(&shop.ctx(now)).unwrap();
+    assert!(outcome.state.allows_writes(), "{:?}", outcome.state);
+    assert!(!engine::trial_available(&shop.ctx(now)));
+    assert_eq!(code(engine::start_trial(&shop.ctx(now))), codes::TRIAL_USED);
+    let ended = engine::refresh(&shop.ctx(now + DAY_MS), true).unwrap();
+    assert!(
+        matches!(ended.state, LicenseState::Expired(_)),
+        "{:?}",
+        ended.state
+    );
+    assert_eq!(
+        code(engine::start_trial(&shop.ctx(now + DAY_MS))),
+        codes::TRIAL_USED
+    );
+}

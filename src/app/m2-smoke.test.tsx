@@ -111,7 +111,6 @@ function mockShop(session: Session): () => string[] {
     }),
     updates_status: () => updateStatusFixture,
     app_last_crash: () => null,
-    support_contact: () => settingsValues["support.contact"],
     demo_status: () => ({ active: false, exists: false, ownerPin: null, cashierPin: null }),
     hardware_get: () => ({
       version: 2,

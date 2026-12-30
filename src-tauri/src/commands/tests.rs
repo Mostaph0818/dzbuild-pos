@@ -2644,16 +2644,6 @@ fn guards() -> Vec<(&'static str, Guard, Option<Probe>)> {
             Session,
             Some(|st| diagnostics::crash(st).map(drop)),
         ),
-        (
-            "support_contact",
-            Session,
-            Some(|st| diagnostics::contact(st).map(drop)),
-        ),
-        (
-            "support_open",
-            Session,
-            Some(|st| diagnostics::contact(st).map(drop)),
-        ),
         // Their own rules (a new install, an owner, the demo profile) are pinned by
         // `demo_tests.rs`.
         ("demo_status", Public, None),

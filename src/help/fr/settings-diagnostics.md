@@ -1,4 +1,4 @@
-# Diagnostic et assistance
+# Diagnostic
 
 ## Ce PC
 
@@ -10,11 +10,7 @@
 - Il ne contient ni vos clients, ni vos ventes, ni vos codes.
 - Rien n'est envoyé automatiquement : c'est vous qui envoyez le fichier.
 
-## Contacter l'assistance
-
-La carte « Assistance » ouvre WhatsApp ou la page web d'assistance que le propriétaire a enregistrées.
-
 ## Journaux techniques
 
 - « Détail des journaux techniques » règle ce que mizanpos note : Réduit, Normal ou Détaillé.
-- Choisissez « Détaillé » seulement si l'assistance le demande.
+- Choisissez « Détaillé » seulement si nécessaire.

@@ -50,10 +50,9 @@ Each release includes a `SHA256SUMS.txt` file to check the download.
 ## Why I made it this way
 
 A shop should not stop selling because the internet dropped or a subscription expired. So mizanpos
-is free, links to no website, and keeps the catalogue, stock, sales and backups on this PC.
-
-The source still contains a licence module (`crates/pos-license`). It is turned off by `free = true`
-in `src-tauri/license.toml`.
+links to no website and keeps the catalogue, stock, sales and backups on this PC. Pay once and
+the app is yours for life, after a one-day free trial: send the 16-symbol device code to the
+owner on Instagram (@mizan__pos) and enter the activation code you receive.
 
 ## Features
 
@@ -122,7 +121,7 @@ commands.
 | [`crates/pos-docs`](crates/pos-docs) | Receipts and invoices, amounts in words, xlsx and csv import and export, document wording in three languages. |
 | [`crates/pos-hw`](crates/pos-hw) | ESC/POS, Arabic raster printing, labels, scales, cash drawer, pole display. |
 | [`crates/pos-server`](crates/pos-server) | Main PC role for several tills (HTTP, WebSocket, mDNS discovery). |
-| [`crates/pos-license`](crates/pos-license) | Offline licence check, turned off in the free edition. |
+| [`crates/pos-license`](crates/pos-license) | Offline activation check (Ed25519), one-day trial, lifetime activation. |
 | [`src-tauri`](src-tauri) | Desktop shell: commands, windows, updater, installer. |
 | [`src`](src) | React interface. Strings are in `src/locales/{ar,fr,en}`. |
 

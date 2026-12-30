@@ -29,4 +29,3 @@ Print this card and keep it next to the till.
 - The receipt does not print: the sale is saved; "Reprint" from the notice or from [Receipts](route:/sales).
 - Power cut: restart mizanpos. The sale in progress was either saved in full or not at all, never half.
 - A red message at start-up: follow [Restore a backup](help:restore).
-- Support: Settings › Diagnostic › "Support".

@@ -11,21 +11,21 @@ pub struct PublicKey {
 }
 
 /// The owner's licence keys, newest last (an old key stays until its licences were re-issued).
-/// Pasted from `dzpos-license keygen` (the owner makes the first one, `k1`: docs/release/licensing.md
+/// Pasted from `dzpos-license keygen` (the owner key is `k2`; its private half lives only in the owner generator app: docs/release/licensing.md
 /// § Once). While it is empty a release build accepts no licence.
 pub const PUBLIC_KEYS: &[PublicKey] = &[PublicKey {
-    id: "k1",
+    id: "k2",
     bytes: [
-        0x1d, 0x2f, 0x8a, 0x1b, 0x46, 0xf9, 0xec, 0x8f, 0x1a, 0x63, 0xb1, 0xfc, 0x8c, 0xec, 0x35,
-        0xdb, 0x4d, 0x91, 0x1b, 0x8b, 0x30, 0xcc, 0x81, 0xd4, 0xb3, 0xdd, 0x20, 0x50, 0x3c, 0x32,
-        0x0d, 0xad,
+        0xe7, 0xb1, 0xc1, 0xbe, 0xce, 0x4c, 0x4b, 0x45, 0xe3, 0x64, 0x2a, 0xa4, 0x07, 0xd4, 0xc3,
+        0x6c, 0x38, 0x33, 0x9a, 0xa3, 0xc6, 0xb3, 0xba, 0x20, 0xbc, 0xcf, 0xd8, 0xfe, 0xb2, 0x62,
+        0xfc, 0x64,
     ],
 }];
 
 /// SHA-256 of [`PUBLIC_KEYS`] ([`keyring_digest`]): a key changed in the binary without this
 /// constant makes the state `Tampered` at start; `the_public_keys_match_their_digest` prints the
 /// value to set after a rotation.
-pub const KEYRING_SHA256: &str = "a9b991ff5fc89662b5806fe88046c20b64bc6496fab103458bf6eae2537b957e";
+pub const KEYRING_SHA256: &str = "1a00a873060bbf29570217b188ff8696642364580825497e16f96f0dc3ddbcdf";
 
 /// Licence ids the owner revoked (a replaced PC, a refund): refused from the release that lists
 /// them (`license_revoked`). `dzpos-license revoke` prints the line to add.

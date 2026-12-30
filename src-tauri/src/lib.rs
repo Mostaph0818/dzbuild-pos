@@ -385,8 +385,6 @@ macro_rules! app_commands {
             commands::display::display_get,
             commands::display::display_set,
             commands::diagnostics::app_last_crash,
-            commands::diagnostics::support_contact,
-            commands::diagnostics::support_open,
             commands::demo::demo_status,
             commands::demo::demo_enter,
             commands::demo::demo_leave,
@@ -517,6 +515,7 @@ macro_rules! app_commands {
             commands::license::license_activate,
             commands::license::license_import_file,
             commands::license::license_remove,
+            commands::license::license_start_trial,
             // M8 packs
             commands::packs::packs_templates,
             commands::packs::packs_state,

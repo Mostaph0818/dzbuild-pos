@@ -28,7 +28,7 @@ export function TillRejoin({ onCancel, unsent = null }: { onCancel: () => void; 
       ) : (
         <>
           <p>{t("common:recovery.till.explain")}</p>
-          {/* M6 review: what the damaged copy had not sent stays with it, for support. */}
+          {/* M6 review: what the damaged copy had not sent stays with it, for the app owner. */}
           <p className={unsent ? "font-semibold text-warn" : "text-ink-2"}>
             {unsent === null
               ? t("common:recovery.till.unsentUnknown")

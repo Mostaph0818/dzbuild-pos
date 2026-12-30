@@ -440,8 +440,6 @@ export type {
   SupplierReturnDone,
   SupplierReturnInput,
   SupplierReturnLine,
-  SupportChannel,
-  SupportContact,
   SymbologyChoice,
   TableColumnPrint,
   TablePrint,

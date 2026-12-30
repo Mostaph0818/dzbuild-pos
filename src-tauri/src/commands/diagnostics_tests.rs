@@ -83,35 +83,6 @@ fn the_last_crash_is_read_from_crash_log_and_masked() {
 }
 
 #[test]
-fn support_links_come_from_the_setting_only() {
-    use commands::{SupportChannel, SupportContact, support_url};
-    let contact = SupportContact {
-        whatsapp: Some("213550123456".into()),
-        url: Some("https://dzbuild.com/pos/support".into()),
-        label: None,
-    };
-    assert_eq!(
-        support_url(&contact, SupportChannel::Whatsapp).unwrap(),
-        "https://wa.me/213550123456"
-    );
-    assert_eq!(
-        support_url(&contact, SupportChannel::Web).unwrap(),
-        "https://dzbuild.com/pos/support"
-    );
-    let empty = SupportContact {
-        whatsapp: None,
-        url: None,
-        label: None,
-    };
-    assert_eq!(
-        support_url(&empty, SupportChannel::Whatsapp)
-            .unwrap_err()
-            .code(),
-        "support_contact_missing"
-    );
-}
-
-#[test]
 fn the_log_level_is_saved_and_journaled() {
     let dir = tempfile::tempdir().unwrap();
     let paths = AppPaths::new(dir.path());

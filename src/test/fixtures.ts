@@ -204,7 +204,7 @@ export const settingsValues: Record<string, unknown> = {
   // the zakat nisab: never supplied by the software, unset until the shop enters it
   "zakat.nisab": null,
   "zakat.nisab_source": "",
-  // M6 backups, updates and support at their backend defaults.
+  // M6 backups and updates at their backend defaults.
   "backup.keep_daily": 14,
   "backup.keep_weekly": 8,
   "backup.keep_monthly": 12,
@@ -212,7 +212,6 @@ export const settingsValues: Record<string, unknown> = {
   "updates.channel": "stable",
   "updates.auto_check": true,
   "updates.auto_download": true,
-  "support.contact": { url: "https://github.com/Mostaph0818/dzbuild-pos/issues" },
 };
 
 export const packFixture = {

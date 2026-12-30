@@ -14,4 +14,4 @@ L'écran donne la version de mizanpos, le code de caisse de ce PC (poste) et le 
 ## Dernier plantage
 
 - « Dernier plantage » s'affiche quand l'application s'est arrêtée d'un coup.
-- « Ouvrir le diagnostic » donne les détails ([Diagnostic et assistance](help:settings-diagnostics)).
+- « Ouvrir le diagnostic » donne les détails ([Diagnostic](help:settings-diagnostics)).

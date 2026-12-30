@@ -277,6 +277,31 @@ impl LicenseRuntime {
         Ok(outcome.state)
     }
 
+    pub fn trial_available(&self, db: &Db, actor: &Actor, now: i64) -> bool {
+        if self.demo || self.env.free {
+            return false;
+        }
+        match &self.env.device {
+            Ok(device) => engine::trial_available(&self.context(db, device, actor, now)),
+            Err(_) => false,
+        }
+    }
+
+    pub fn start_trial(&self, db: &Db, actor: &Actor, now: i64) -> Result<LicenseState, AppError> {
+        if self.demo {
+            return Err(pos_core::demo::not_allowed());
+        }
+        if self.env.free {
+            return Ok(self.state(now));
+        }
+        let device = self.env.device.as_ref().map_err(Clone::clone)?;
+        let outcome = engine::start_trial(&self.context(db, device, actor, now))?;
+        self.high_water
+            .fetch_max(outcome.high_water, Ordering::SeqCst);
+        self.set(outcome.state.clone());
+        Ok(outcome.state)
+    }
+
     pub fn remove(&self, db: &Db, actor: &Actor, now: i64) -> Result<LicenseState, AppError> {
         if self.demo {
             return Err(pos_core::demo::not_allowed());
@@ -562,8 +587,6 @@ pub const OPEN: &[&str] = &[
     "diagnostics_export",
     "diagnostics_set_log_level",
     "app_last_crash",
-    "support_contact",
-    "support_open",
     "display_get",
     "display_set",
     // the demo shop (it needs no licence)
@@ -576,6 +599,7 @@ pub const OPEN: &[&str] = &[
     "license_activate",
     "license_import_file",
     "license_remove",
+    "license_start_trial",
     // M8 packs: reads, lists, quotes and previews, the prints of what is
     // already written (contracts, route sheets, zakat statements, a voucher's slip, a receipt as a
     // page), a customer's data exported, and the restart that applies an installed data pack
@@ -997,22 +1021,15 @@ pub fn seller() -> LicenseSeller {
     toml::from_str(SELLER).unwrap_or_else(|error: toml::de::Error| {
         tracing::error!(target: "license", span = ?error.span(), "license.toml does not parse");
         LicenseSeller {
-            seller: "DZBuild".into(),
+            seller: "mizanpos".into(),
             whatsapp: String::new(),
             phone: String::new(),
-            url: "https://dzbuild.com/pos".into(),
+            url: "https://www.instagram.com/mizan__pos?dmpr=MTV2NHE2ZnpwY2o0cw==".into(),
         }
     })
 }
 
-/// What the activation QR holds: a WhatsApp message to the seller with this PC's code, or the code.
-pub fn qr_text(seller: &LicenseSeller, device_code: &str) -> String {
-    if seller.whatsapp.is_empty() {
-        device_code.to_owned()
-    } else {
-        format!(
-            "https://wa.me/{}?text=DZBuild%20POS%20{device_code}",
-            seller.whatsapp
-        )
-    }
+/// What the activation QR holds: the owner contact page.
+pub fn qr_text(seller: &LicenseSeller, _device_code: &str) -> String {
+    seller.url.clone()
 }

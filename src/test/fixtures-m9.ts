@@ -14,8 +14,14 @@ const base: LicenseStatus = {
   licence: null,
   daysLeft: null,
   warn: false,
+  trialAvailable: true,
   previousDevice: null,
-  seller: { seller: "DZBuild", whatsapp: "213550123456", phone: "", url: "https://dzbuild.com/pos" },
+  seller: {
+    seller: "mizanpos",
+    whatsapp: "",
+    phone: "",
+    url: "https://www.instagram.com/mizan__pos?dmpr=MTV2NHE2ZnpwY2o0cw==",
+  },
   qr: { size: 21, modules: "10".repeat(220) + "1" },
 };
 
@@ -52,6 +58,7 @@ export function trialStatus(daysLeft: number): LicenseStatus {
 
 export const expiredStatus: LicenseStatus = {
   ...base,
+  trialAvailable: false,
   state: "expired",
   refusal: "license_expired",
   licence: trialLicence,

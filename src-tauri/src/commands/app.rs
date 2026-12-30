@@ -198,12 +198,16 @@ pub async fn app_ready() -> u64 {
 pub enum ExternalLink {
     Webview2Download,
     DownloadPage,
+    OwnerInstagram,
 }
 
 pub(crate) fn link_url(link: ExternalLink) -> &'static str {
     match link {
         ExternalLink::Webview2Download => "https://go.microsoft.com/fwlink/p/?LinkId=2124703",
         ExternalLink::DownloadPage => "https://github.com/Mostaph0818/dzbuild-pos/releases",
+        ExternalLink::OwnerInstagram => {
+            "https://www.instagram.com/mizan__pos?dmpr=MTV2NHE2ZnpwY2o0cw=="
+        }
     }
 }
 

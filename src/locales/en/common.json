@@ -43,12 +43,12 @@
   "terminal": { "code": "Terminal {{code}}" },
   "fatal": {
     "title": "mizanpos cannot open its data",
-    "body": "Your data has not been deleted. Do not move, delete or replace any file in the data folder. Never copy a backup over the file pos.db: you could lose your sales. Copy the whole data folder to a USB stick and contact mizanpos support.",
+    "body": "Your data has not been deleted. Do not move, delete or replace any file in the data folder. Never copy a backup over the file pos.db: you could lose your sales. Copy the whole data folder to a USB stick and contact the app owner.",
     "dataFolder": "Data folder",
     "openFolder": "Open the data folder"
   },
   "nativeFatal": {
-    "body": "mizanpos could not start. Your data has not been touched. Restart the computer; if it happens again, contact mizanpos support and send the file crash.log from the logs folder of %APPDATA%\\dev.mizanpos.app."
+    "body": "mizanpos could not start. Your data has not been touched. Restart the computer; if it happens again, contact the app owner and send the file crash.log from the logs folder of %APPDATA%\\dev.mizanpos.app."
   },
   "recovery": {
     "start": "Restore a backup",
@@ -79,13 +79,13 @@
       "explain": "The damaged files will be moved to the backups folder (corrupt-…), never deleted. mizanpos will restart as a new PC: choose \"Till of a shop\", then type the pairing code the main PC shows.",
       "confirm": "Move the files and restart",
       "restarting": "Restarting as a new PC…",
-      "unsent_one": "1 operation of this till has not reached the main PC yet: it stays in the backups' corrupt-… folder. Keep that folder and tell support.",
-      "unsent_other": "{{count}} operations of this till have not reached the main PC yet: they stay in the backups' corrupt-… folder. Keep that folder and tell support.",
-      "unsentUnknown": "Sales this till had not sent to the main PC yet stay in the backups' corrupt-… folder, for support.",
-      "unsent_zero": "{{count}} operations of this till have not reached the main PC yet: they stay in the backups' corrupt-… folder. Keep that folder and tell support.",
-      "unsent_two": "{{count}} operations of this till have not reached the main PC yet: they stay in the backups' corrupt-… folder. Keep that folder and tell support.",
-      "unsent_few": "{{count}} operations of this till have not reached the main PC yet: they stay in the backups' corrupt-… folder. Keep that folder and tell support.",
-      "unsent_many": "{{count}} operations of this till have not reached the main PC yet: they stay in the backups' corrupt-… folder. Keep that folder and tell support.",
+      "unsent_one": "1 operation of this till has not reached the main PC yet: it stays in the backups' corrupt-… folder. Keep that folder and tell the app owner.",
+      "unsent_other": "{{count}} operations of this till have not reached the main PC yet: they stay in the backups' corrupt-… folder. Keep that folder and tell the app owner.",
+      "unsentUnknown": "Sales this till had not sent to the main PC yet stay in the backups' corrupt-… folder, for the app owner.",
+      "unsent_zero": "{{count}} operations of this till have not reached the main PC yet: they stay in the backups' corrupt-… folder. Keep that folder and tell the app owner.",
+      "unsent_two": "{{count}} operations of this till have not reached the main PC yet: they stay in the backups' corrupt-… folder. Keep that folder and tell the app owner.",
+      "unsent_few": "{{count}} operations of this till have not reached the main PC yet: they stay in the backups' corrupt-… folder. Keep that folder and tell the app owner.",
+      "unsent_many": "{{count}} operations of this till have not reached the main PC yet: they stay in the backups' corrupt-… folder. Keep that folder and tell the app owner.",
       "unsentNone": "This till had sent everything to the main PC: nothing is lost."
     },
     "mainPc_one": "This PC is the main PC of a till: a backup would take it back behind that till. Make the till the main PC instead (Settings › Network, \"Make this the main PC\"): it holds the newest copy.",
@@ -157,7 +157,7 @@
     },
     "damaged": {
       "title": "The shop's data is damaged: stop selling",
-      "body": "A backup copy failed its check, and so did the shop's data file itself. Do not record any more sales. The owner must restore the latest good backup in Settings › Backups, or call mizanpos support.",
+      "body": "A backup copy failed its check, and so did the shop's data file itself. Do not record any more sales. The owner must restore the latest good backup in Settings › Backups, or call the app owner.",
       "acknowledge": "I understand"
     },
     "mirror": {

@@ -1,6 +1,4 @@
-//! Diagnostic and support commands (PLT-019, ONB-012). Nothing is sent anywhere: the zip is
-//! saved where the owner chooses with a Rust dialog; the support links come from the
-//! `support.contact` setting and open in the system browser, named by an enum, never a URL.
+//! Diagnostic commands. Nothing is sent anywhere: the zip is saved where the owner chooses.
 
 use super::{blocking, save_dialog};
 use crate::diagnostics::{CrashRecord, export_to, last_crash, system_info};
@@ -9,13 +7,11 @@ use pos_core::auth::Permission;
 use pos_core::error::AppError;
 use pos_core::json::JsonValue;
 use pos_core::local::LogLevel;
-use pos_core::settings;
 use pos_docs::diagnostics::BundleSummary;
-use serde::{Deserialize, Serialize};
+use serde::Serialize;
 use specta::Type;
 use std::path::Path;
 use tauri::{AppHandle, Manager, State, Window};
-use tauri_plugin_opener::OpenerExt;
 
 #[derive(Debug, Clone, Serialize, Type)]
 #[serde(rename_all = "camelCase")]
@@ -25,24 +21,6 @@ pub struct DiagnosticInfo {
     pub system: serde_json::Value,
     pub last_crash: Option<CrashRecord>,
     pub log_level: LogLevel,
-}
-
-/// The `support.contact` setting: the shop's reseller or technician (ONB-012).
-#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize, Type)]
-#[serde(rename_all = "camelCase")]
-pub struct SupportContact {
-    /// International digits only (`213550123456`).
-    pub whatsapp: Option<String>,
-    /// An `https://` page.
-    pub url: Option<String>,
-    pub label: Option<String>,
-}
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize, Type)]
-#[serde(rename_all = "snake_case")]
-pub enum SupportChannel {
-    Whatsapp,
-    Web,
 }
 
 fn webview(app: &AppHandle) -> Option<String> {
@@ -135,59 +113,4 @@ pub async fn app_last_crash(
 ) -> Result<Option<CrashRecord>, AppError> {
     let st = state.inner().clone();
     blocking(move || crash(&st)).await
-}
-
-/// The saved contact; an unreadable value counts as none.
-pub(crate) fn contact(st: &AppState) -> Result<SupportContact, AppError> {
-    st.session()?;
-    let value = st.db.read(|c| settings::get_value(c, "support.contact"))?;
-    Ok(serde_json::from_value(value).unwrap_or_default())
-}
-
-/// `https://wa.me/<digits>` or the saved `https://` page; `support_contact_missing` when the
-/// setting has none for `channel`.
-pub(crate) fn support_url(
-    contact: &SupportContact,
-    channel: SupportChannel,
-) -> Result<String, AppError> {
-    let missing = || AppError::conflict("support_contact_missing");
-    match channel {
-        SupportChannel::Whatsapp => contact
-            .whatsapp
-            .as_deref()
-            .filter(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
-            .map(|n| format!("https://wa.me/{n}"))
-            .ok_or_else(missing),
-        SupportChannel::Web => contact
-            .url
-            .clone()
-            .filter(|u| u.starts_with("https://") && !u.contains(char::is_whitespace))
-            .ok_or_else(missing),
-    }
-}
-
-#[tauri::command]
-#[specta::specta]
-pub async fn support_contact(state: State<'_, SharedState>) -> Result<SupportContact, AppError> {
-    let st = state.inner().clone();
-    blocking(move || contact(&st)).await
-}
-
-/// Opens the support page or WhatsApp in the system browser. Offline, the browser says so;
-/// nothing here waits for the network.
-#[tauri::command]
-#[specta::specta]
-pub async fn support_open(
-    app: AppHandle,
-    state: State<'_, SharedState>,
-    channel: SupportChannel,
-) -> Result<(), AppError> {
-    let st = state.inner().clone();
-    blocking(move || {
-        let url = support_url(&contact(&st)?, channel)?;
-        app.opener()
-            .open_url(url, None::<&str>)
-            .map_err(|e| AppError::Io(e.to_string()))
-    })
-    .await
 }

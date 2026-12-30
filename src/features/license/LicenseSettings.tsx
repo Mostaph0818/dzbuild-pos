@@ -32,6 +32,7 @@ export function LicenseSettings({ session }: { session: Session }) {
     <div className="flex flex-col gap-6">
       <Card>
         <h2 className="text-2xl font-bold">{t("license:settings.title")}</h2>
+        {licence?.kind === "lifetime" ? <p className="font-medium">{t("license:smallProjects")}</p> : null}
         {reason ? (
           <p role="alert" className="rounded-control border border-warn bg-warn-soft p-3 text-ink">
             {t(reason, { code: data.previousDevice ?? "" })}

@@ -9,7 +9,6 @@ function mockAbout() {
   mockCommands({
     app_info: () => appInfoFixture,
     app_last_crash: () => null,
-    support_contact: () => ({ whatsapp: null, url: null, label: null }),
     app_open_link: ({ kind }: Record<string, unknown>) => {
       opened.push(kind);
       return null;
@@ -18,16 +17,11 @@ function mockAbout() {
   return opened;
 }
 
-describe("Settings › About (free edition)", () => {
-  it("says the POS is free, with no word of a licence to activate", async () => {
+describe("Settings › About", () => {
+  it("shows the app info without a support card", async () => {
     mockAbout();
     renderWithProviders(<AboutSettings session={ownerSession} />);
-    expect(
-      await screen.findByText(
-        "mizanpos est gratuit : pas de licence, pas de clé, pas d'abonnement. Les mises à jour sont gratuites aussi.",
-      ),
-    ).toBeInTheDocument();
-    expect(screen.queryByText(/Réglages › Licence/)).toBeNull();
-    expect(screen.queryByText(/essai|activer/i)).toBeNull();
+    expect(await screen.findByRole("heading", { name: "mizanpos" })).toBeInTheDocument();
+    expect(screen.queryByText(/assistance|support/i)).toBeNull();
   });
 });

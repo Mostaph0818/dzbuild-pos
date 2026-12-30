@@ -1,15 +1,15 @@
 {
   "activation": {
     "title": "Activate mizanpos",
-    "intro": "This PC needs a mizanpos licence: a 7-day trial or a lifetime licence. Send this PC's code to DZBuild, then paste the key you receive.",
+    "intro": "Activate the app for life, or try it free for one day. After the trial this page returns and the app only works once activated.",
     "language": "Language",
-    "step1": "1. Send this code to DZBuild",
-    "step2": "2. Paste the key you received",
-    "scan": "Scan it with your phone to send it by WhatsApp.",
-    "scanCode": "Scan it with your phone to copy the code.",
-    "demo": "Try the demo shop first",
-    "demoHint": "No licence and no fiscal value: to discover the software.",
-    "openingDemo": "Opening the demo shop…"
+    "step1": "1. This is your device code (16 symbols) — click it to copy",
+    "step2": "3. Enter the activation code you received",
+    "scan": "Scan it with your phone to contact the app owner on Instagram.",
+    "payOnce": "Pay once and get the app for life.",
+    "activateNow": "Activate now",
+    "trial": "Free trial for one day",
+    "stepSend": "2. Send this code to the app owner to get your activation code."
   },
   "device": {
     "label": "This PC's code",
@@ -23,20 +23,17 @@
     "activate": "Activate the licence",
     "activating": "Activating…",
     "file": "Load a .dzlic file",
-    "done": "Licence activated"
+    "done": "Activated for life. We support small projects by lowering the price to reduce their costs."
   },
   "seller": {
-    "title": "To get a licence: {{seller}}",
-    "whatsapp": "WhatsApp:",
-    "phone": "Phone:",
-    "web": "Website:"
+    "title": "Contact the owner if you want to reach him:"
   },
   "state": {
     "expired": "This PC's trial has ended. Activate a lifetime licence to sell again.",
     "otherDevice": "The licence found belongs to another PC ({{code}}): this PC changed (disk, Windows or processor). Send the new code below.",
     "tampered": "This PC's licence data was changed. Paste your key again to activate it again.",
-    "refused": "This PC's licence is no longer accepted. Contact DZBuild for a new key.",
-    "deviceUnreadable": "Windows does not give this PC's identity. Restart it; if it continues, contact mizanpos support."
+    "refused": "This PC's licence is no longer accepted. Contact mizanpos for a new key.",
+    "deviceUnreadable": "Windows does not give this PC's identity. Restart it; if it continues, contact the app owner."
   },
   "banner": {
     "readOnly": "Read-only mode: sales and changes are blocked. Reports, exports and backups stay available.",
@@ -69,7 +66,10 @@
       "deviceUnreadable": "PC identity unreadable"
     },
     "kind": "Kind",
-    "kinds": { "trial": "Trial", "lifetime": "Lifetime" },
+    "kinds": {
+      "trial": "Trial",
+      "lifetime": "Lifetime"
+    },
     "customer": "Customer",
     "issued": "Issued on",
     "expires": "Ends",
@@ -87,5 +87,6 @@
     "pin": "Your PIN",
     "confirmRemove": "Remove the licence",
     "removed": "Licence removed: this PC is read-only."
-  }
+  },
+  "smallProjects": "We support small projects by lowering the price to reduce their costs."
 }

@@ -29,4 +29,3 @@ Imprimez cette fiche et gardez-la près de la caisse.
 - Le ticket ne sort pas : la vente est enregistrée ; « Réimprimer » depuis la notification ou [Tickets](route:/sales).
 - Coupure de courant : relancez mizanpos. La vente en cours a été enregistrée en entier ou pas du tout, jamais à moitié.
 - Message rouge au démarrage : suivez [Restaurer une sauvegarde](help:restore).
-- Assistance : Réglages › Diagnostic › « Assistance ».

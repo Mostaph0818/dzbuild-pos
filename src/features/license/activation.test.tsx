@@ -24,8 +24,11 @@ describe.each(["ar", "fr", "en"] as const)("the activation screen in %s", (lang)
     await setLanguage(lang);
     missingKeys.clear();
     renderWithProviders(<ActivationScreen status={unlicensedStatus} />);
+    await userEvent.click(
+      await screen.findByRole("button", { name: i18n.t("license:activation.activateNow") }),
+    );
     const code = await screen.findByTestId("device-code");
-    expect(code).toHaveTextContent(DEVICE_CODE);
+    expect(code).toHaveTextContent(DEVICE_CODE.replace("DZPOS-", ""));
     expect(code).toHaveAttribute("dir", "ltr");
     expect(screen.getByRole("img", { name: i18n.t("license:device.qr") })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(i18n.t("license:activation.title"));
@@ -56,6 +59,7 @@ describe("the activation screen", () => {
     renderWithProviders(<App />);
     expect(await screen.findByRole("heading", { name: "Activer mizanpos" })).toBeInTheDocument();
     expect(screen.queryByText("Installation de mizanpos")).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Activer maintenant" }));
     await userEvent.type(screen.getByLabelText("Clé de licence"), "  DZL1.abc.def  ");
     await userEvent.click(screen.getByRole("button", { name: "Activer la licence" }));
     expect(await screen.findByRole("heading", { name: "Installation de mizanpos" })).toBeInTheDocument();
@@ -66,26 +70,29 @@ describe("the activation screen", () => {
     await inFrench();
     mockCommands({ license_activate: () => Promise.reject({ code: "license_wrong_device" }) });
     renderWithProviders(<ActivationScreen status={unlicensedStatus} />);
+    await userEvent.click(await screen.findByRole("button", { name: "Activer maintenant" }));
     await userEvent.type(await screen.findByLabelText("Clé de licence"), "DZL1.abc.def");
     await userEvent.click(screen.getByRole("button", { name: "Activer la licence" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("délivrée pour un autre PC");
   });
 
-  it("copies the code, loads a .dzlic through Rust's dialog and offers the demo shop", async () => {
+  it("copies the code, loads a .dzlic and starts the one-day trial", async () => {
     await inFrench();
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { clipboard: { writeText } });
-    const calls = mockCommands({ license_import_file: () => null, demo_enter: () => null });
+    const calls = mockCommands({
+      license_import_file: () => null,
+      license_start_trial: () => unlicensedStatus,
+    });
     renderWithProviders(<ActivationScreen status={unlicensedStatus} />);
+    await userEvent.click(await screen.findByRole("button", { name: "Activer maintenant" }));
     await userEvent.click(await screen.findByRole("button", { name: "Copier le code" }));
-    expect(writeText).toHaveBeenCalledWith(DEVICE_CODE);
+    expect(writeText).toHaveBeenCalledWith(DEVICE_CODE.replace("DZPOS-", ""));
     await userEvent.click(screen.getByRole("button", { name: "Charger un fichier .dzlic" }));
     await waitFor(() => expect(calls).toContain("license_import_file"));
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
-    await userEvent.click(
-      screen.getByRole("button", { name: "Essayer d'abord la boutique de démonstration" }),
-    );
-    await waitFor(() => expect(calls).toContain("demo_enter"));
+    await userEvent.click(screen.getByRole("button", { name: "Essai gratuit d'un jour" }));
+    await waitFor(() => expect(calls).toContain("license_start_trial"));
   });
 
   it("explains a PC that changed and names the previous one", async () => {

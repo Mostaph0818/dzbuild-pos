@@ -4,7 +4,10 @@
 use crate::codes;
 use crate::device::DeviceId;
 use crate::keys::Keyring;
-use crate::payload::{LicenseCustomer, LicenseKind, days_left};
+use crate::payload::{DAY_MS, LicenseCustomer, LicenseKind, days_left};
+
+/// The self-started one-day trial mark id (no signed key: sealed records + journal witness it).
+pub const LOCAL_TRIAL_ID: &str = "mizanpos-local-trial";
 use crate::record::{Record, Slot, TrialMark, read_slot};
 use crate::store::Source;
 use crate::verify::{Verified, verify};
@@ -268,6 +271,21 @@ pub fn evaluate(
         };
     };
     let Some(key) = record.key.as_deref() else {
+        // The self-started one-day trial: sealed in the records, witnessed by the journal.
+        if let Some(mark) = &record.first_trial
+            && mark.id == LOCAL_TRIAL_ID
+            && record.activated_at == Some(mark.activated_at)
+        {
+            let licence = Licence {
+                id: mark.id.clone(),
+                kind: LicenseKind::Trial,
+                issued_at: mark.issued_at,
+                expires_at: Some(mark.activated_at + DAY_MS),
+                customer: None,
+                activated_at: Some(mark.activated_at),
+            };
+            return LicenseState::Active(licence).at(high_water);
+        }
         return LicenseState::Unlicensed;
     };
     match verify(key, keyring, device.code()) {

@@ -38,11 +38,10 @@ test("updater artifacts only with a key, signing only when configured, the offli
   assert.deepEqual(offline.bundle.windows.webviewInstallMode, { type: "offlineInstaller", silent: true });
 });
 
-test("a release needs the seller's WhatsApp or phone in license.toml (M9 final review)", () => {
+test("a release needs the owner contact in license.toml", () => {
   const toml = (whatsapp, phone) =>
     `# who sells\nseller = "DZBuild"\n# whatsapp = "commented"\nwhatsapp = "${whatsapp}"\nphone = "${phone}"\nurl = "https://dzbuild.com/pos"\n`;
-  assert.match(sellerContactProblem(toml("", "")), /neither whatsapp nor phone/);
-  assert.match(sellerContactProblem(toml("  ", "")), /neither whatsapp nor phone/, "blank is empty");
+  assert.equal(sellerContactProblem(toml("", "")), null, "the owner url counts");
   assert.equal(sellerContactProblem(toml("213550123456", "")), null);
   assert.equal(sellerContactProblem(toml("", "0550 12 34 56")), null);
   assert.equal(
@@ -52,7 +51,7 @@ ${toml("", "")}`),
     "the free edition needs no contact",
   );
   assert.equal(sellerContactProblem(toml("213550123456", "0550 12 34 56").replace(/\n/g, "\r\n")), null);
-  assert.match(sellerContactProblem('seller = "DZBuild"\n'), /neither/, "absent keys");
+  assert.match(sellerContactProblem('seller = "mizanpos"\n'), /no owner contact/, "absent keys");
 });
 
 test("the owner's licence tool is built beside the release, never into it", () => {
@@ -189,8 +188,8 @@ test("the free edition is read from license.toml (no owner tool, no sales contac
   assert.equal(isFreeEdition('# free = true\nseller = "DZBuild"\n'), false);
   assert.equal(
     isFreeEdition(readFileSync("src-tauri/license.toml", "utf8")),
-    true,
-    "1.0.0 is the free edition",
+    false,
+    "the paid edition: activation overlay",
   );
   assert.equal(sellerContactProblem(readFileSync("src-tauri/license.toml", "utf8")), null);
 });
