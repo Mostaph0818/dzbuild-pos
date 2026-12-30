@@ -53,6 +53,28 @@ test("the per-arch artifacts merge into one release folder with one SHA256SUMS.t
   );
 });
 
+test("a single-arch run hands over the version folder itself", () => {
+  const root = mkdtempSync(path.join(tmpdir(), "dzpos-collect-"));
+  const x64 = archArtifact(
+    root,
+    "installers",
+    ["mizanpos-1.0.0-setup.exe", "mizanpos-1.0.0-offline-setup.exe"],
+    `${h("a")}  mizanpos-1.0.0-setup.exe\n${h("b")}  mizanpos-1.0.0-offline-setup.exe\n`,
+  );
+  const out = path.join(root, "dist-release");
+  const files = collectArtifacts({
+    version: "1.0.0",
+    sources: [path.join(x64, "1.0.0")],
+    out,
+  });
+  assert.equal(files.length, 3);
+  assert.deepEqual(readdirSync(path.join(out, "1.0.0")).sort(), [
+    "SHA256SUMS.txt",
+    "mizanpos-1.0.0-offline-setup.exe",
+    "mizanpos-1.0.0-setup.exe",
+  ]);
+});
+
 test("an artifact of another version, or none at all, stops the release", () => {
   const root = mkdtempSync(path.join(tmpdir(), "dzpos-collect-"));
   const x64 = archArtifact(root, "installers-x64", ["mizanpos-1.0.0-setup.exe"], "");

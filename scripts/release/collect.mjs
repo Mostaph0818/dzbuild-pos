@@ -1,5 +1,7 @@
 // release.yml: the installers each arch's job built (one artifact per arch, each holding
-// <version>/ with its setups, their .sig and its own SHA256SUMS.txt) gathered into
+// <version>/ with its setups, their .sig and its own SHA256SUMS.txt; download-artifact
+// extracts a lone matching artifact straight into the target folder, so a single-arch run
+// hands over the <version>/ folder itself) gathered into
 // dist-release/<version>/ with one SHA256SUMS.txt, as `pnpm release:build` leaves it on one PC
 // that built both arches. pnpm release:manifest then reads that folder.
 // Usage: node scripts/release/collect.mjs <version> <artifact dir>... [--out dist-release]
@@ -38,7 +40,11 @@ export function collectArtifacts({ version, sources, out }) {
   mkdirSync(target, { recursive: true });
   let sums = "";
   for (const source of sources) {
-    const dir = path.join(source, version);
+    // <artifact>/<version>/ normally; the <version>/ folder itself when one arch was built.
+    const dir =
+      path.basename(source) === version && existsSync(path.join(source, SUMS))
+        ? source
+        : path.join(source, version);
     if (!existsSync(dir)) throw new Error(`${path.basename(source)} has no ${version} folder`);
     for (const name of readdirSync(dir)) {
       const file = path.join(dir, name);
