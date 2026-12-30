@@ -346,7 +346,7 @@ mod tests {
 
     #[test]
     fn an_unknown_printer_has_no_spooler_status() {
-        let code = spooler_status("DZBuild POS test: no such printer")
+        let code = spooler_status("mizanpos test: no such printer")
             .unwrap_err()
             .code();
         if cfg!(windows) {
@@ -495,7 +495,7 @@ mod tests {
     #[test]
     fn an_unknown_windows_printer_is_reported() {
         let mut driver = open(&Transport::Windows {
-            printer_name: "DZBuild POS test: no such printer".into(),
+            printer_name: "mizanpos test: no such printer".into(),
         })
         .unwrap();
         assert_eq!(driver.send(b"x").unwrap_err().code(), "printer_not_found");

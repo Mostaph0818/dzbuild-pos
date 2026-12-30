@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { batchLine, masked, signCommand } from "./sign.mjs";
 
-const file = "C:\\build\\DZBuild POS_0.6.0_x64-setup.exe";
+const file = "C:\\build\\mizanpos_0.6.0_x64-setup.exe";
 
 test("each provider signs with SHA-256 and an RFC 3161 timestamp", () => {
   const st = signCommand("signtool", { DZPOS_SIGN_THUMBPRINT: "A1B2C3" }, file);
@@ -18,7 +18,7 @@ test("each provider signs with SHA-256 and an RFC 3161 timestamp", () => {
     "/td",
     "sha256",
     "/d",
-    "DZBuild POS",
+    "mizanpos",
     file,
   ]);
   const kl = signCommand("keylocker", { SM_KEYPAIR_ALIAS: "dzbuild-ov" }, file);

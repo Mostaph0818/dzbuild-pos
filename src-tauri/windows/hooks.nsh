@@ -1,5 +1,5 @@
 ; NSIS hooks for the mizanpos installer (tauri.conf.json > bundle.windows.nsis.installerHooks).
-; ${MAINBINARYNAME} is dzbuild-pos, ${BUNDLEID} dev.mizanpos.app; $UpdateMode is 1 when the
+; ${MAINBINARYNAME} is mizanpos, ${BUNDLEID} dev.mizanpos.app; $UpdateMode is 1 when the
 ; updater runs the setup with /UPDATE.
 
 ; NFR-002 (online setup <= 15 MB): Tauri includes this file right after its `SetCompressor /SOLID

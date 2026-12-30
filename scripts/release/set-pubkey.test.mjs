@@ -12,7 +12,7 @@ test("the public key lands in plugins.updater and nothing else changes", () => {
     conf,
     JSON.stringify(
       {
-        productName: "DZBuild POS",
+        productName: "mizanpos",
         plugins: {
           updater: { pubkey: "", endpoints: ["https://dzbuild.com/pos/updates/stable/latest.json"] },
         },
@@ -26,7 +26,7 @@ test("the public key lands in plugins.updater and nothing else changes", () => {
   setPubkey(conf, pub);
   const written = JSON.parse(readFileSync(conf, "utf8"));
   assert.equal(written.plugins.updater.pubkey, "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk=");
-  assert.equal(written.productName, "DZBuild POS");
+  assert.equal(written.productName, "mizanpos");
   assert.ok(readFileSync(conf, "utf8").endsWith("}\n"));
 });
 

@@ -1,6 +1,6 @@
 [package]
 name = "pos-license-cli"
-description = "dzpos-license: the owner's tool to make the licence signing key and issue DZBuild POS licences (never shipped in an installer)."
+description = "dzpos-license: the owner's tool to make the licence signing key and issue mizanpos licences (never shipped in an installer)."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

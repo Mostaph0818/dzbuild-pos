@@ -117,7 +117,7 @@ mod tests {
                 .key,
             text
         );
-        let dzlic = format!("# DZBuild POS licence lifetime\n{a}\n{b}{c}\n");
+        let dzlic = format!("# mizanpos licence lifetime\n{a}\n{b}{c}\n");
         assert_eq!(
             verify(&dzlic, &testkit::keyring(), device.code())
                 .unwrap()

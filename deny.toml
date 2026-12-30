@@ -2,7 +2,7 @@
 #   CI (every pull request): cargo deny check advisories bans licenses sources
 #   Nightly: cargo deny check advisories, so a new RustSec advisory shows up within a day.
 
-# DZBuild POS ships for Windows only: the Linux GTK and macOS stacks Tauri pulls in for other
+# mizanpos ships for Windows only: the Linux GTK and macOS stacks Tauri pulls in for other
 # platforms are not part of any installer, so they are left out of every check.
 [graph]
 targets = ["x86_64-pc-windows-msvc", "i686-pc-windows-msvc"]

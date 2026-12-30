@@ -1038,7 +1038,7 @@ mod tests {
                 Http::new(
                     &gone,
                     Arc::new(SystemClock),
-                    "DZBuildPOS/test (Windows)".into(),
+                    "mizanpos/test (Windows)".into(),
                 )
                 .unwrap(),
             ),

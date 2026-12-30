@@ -1,6 +1,6 @@
 [package]
 name = "pos-core"
-description = "DZBuild POS domain: money, database, audit journal, auth, settings, regulatory data pack."
+description = "mizanpos domain: money, database, audit journal, auth, settings, regulatory data pack."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

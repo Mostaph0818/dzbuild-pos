@@ -2,8 +2,7 @@
 
 ## Maintainers
 
-DZBuild POS is maintained by the DZBuild team, listed on GitHub as
-[@DZBuild-com/maintainers](https://github.com/orgs/DZBuild-com/teams/maintainers). Maintainers review
+mizanpos is maintained by Mostaph0818. The maintainer reviews
 and merge pull requests, triage issues, publish releases and hold the release signing keys.
 
 ## How decisions are made

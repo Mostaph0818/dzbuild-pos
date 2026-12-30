@@ -401,8 +401,8 @@ mod windows_tests {
     #[test]
     fn rules_that_are_not_there_read_as_missing() {
         let status = ask(&check_script(
-            "DZBuild POS test rule that no installer adds",
-            "DZBuild POS other test rule that no installer adds",
+            "mizanpos test rule that no installer adds",
+            "mizanpos other test rule that no installer adds",
         ));
         assert_eq!(
             (status.tcp_rule, status.mdns_rule),

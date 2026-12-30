@@ -32,19 +32,19 @@ Windows 11 PC with an earlier internal build installed and a month of data.
 - [ ] `pnpm release:version --check` prints `version 1.0.0` (`package.json`, `src-tauri/tauri.conf.json`, `Cargo.toml`; `Cargo.lock` refreshed); `CHANGELOG.md` starts with `## 1.0.0`; `src/release-notes/1.0.0.json` has its notes in ar, fr and en.
 - [ ] `pnpm check` exits 0; `pnpm perf:bundle` ≤ 300 kB; `pnpm test:tooling` green.
 - [ ] `pnpm e2e` (local, Edge) green, ar/fr/en screenshots looked at (1024×768 and 1366×768).
-- [ ] `pnpm release:build` (x64): `DZBuildPOS-1.0.0-setup.exe` ≤ 15 MiB with its `.sig`, `DZBuildPOS-1.0.0-offline-setup.exe` about 215 MiB, `SHA256SUMS.txt`; the log ends with `owner tool: not built (free edition, no licence to issue)` then `done:`. With the certificate, both show `Get-AuthenticodeSignature` → `Valid` and a timestamp.
-- [ ] `pnpm release:build --arch x86` (`rustup target add i686-pc-windows-msvc` once): `DZBuildPOS-1.0.0-x86-setup.exe` ≤ 15 MiB with its `.sig`, `DZBuildPOS-1.0.0-x86-offline-setup.exe` ≥ 100 MiB (the x86 WebView2 runtime inside); `SHA256SUMS.txt` lists the **four** setups and matches `Get-FileHash` for each. The first i686 attempt stopped at "can't open main binary … Access is denied (os error 5)" right after linking: the script now runs `pnpm tauri build` again by itself on that error or `LNK1104` (5 tries, 3 s apart; the log says `the exe was locked (try n of 5)`). If all five fail, exclude `target\i686-pc-windows-msvc` from the antivirus scan for the build and run it again.
+- [ ] `pnpm release:build` (x64): `mizanpos-1.0.0-setup.exe` ≤ 15 MiB with its `.sig`, `mizanpos-1.0.0-offline-setup.exe` about 215 MiB, `SHA256SUMS.txt`; the log ends with `owner tool: not built (free edition, no licence to issue)` then `done:`. With the certificate, both show `Get-AuthenticodeSignature` → `Valid` and a timestamp.
+- [ ] `pnpm release:build --arch x86` (`rustup target add i686-pc-windows-msvc` once): `mizanpos-1.0.0-x86-setup.exe` ≤ 15 MiB with its `.sig`, `mizanpos-1.0.0-x86-offline-setup.exe` ≥ 100 MiB (the x86 WebView2 runtime inside); `SHA256SUMS.txt` lists the **four** setups and matches `Get-FileHash` for each. The first i686 attempt stopped at "can't open main binary … Access is denied (os error 5)" right after linking: the script now runs `pnpm tauri build` again by itself on that error or `LNK1104` (5 tries, 3 s apart; the log says `the exe was locked (try n of 5)`). If all five fail, exclude `target\i686-pc-windows-msvc` from the antivirus scan for the build and run it again.
 - [ ] Each `pnpm release:build` makes two release builds (about 40 minutes for x64, more for a first i686 build). Start it from a terminal of its own, or detached with its output in a log file read until `done:`.
-- [ ] The release binaries (`target\release\dzbuild-pos.exe`, `target\i686-pc-windows-msvc\release\dzbuild-pos.exe`) scanned for `dzas_`, `dzpk_live_`, `dzpk_test_`, `client_secret`, `BEGIN PRIVATE`, `AGE-SECRET-KEY`, `dzbuild.dev`: only the known refusal and redaction patterns, no key material, no developer URL shown to users.
-- [ ] `pnpm release:manifest` writes `dist-release\1.0.0\updates\stable\latest.json` and `…\beta\latest.json`; notes in the three languages; `platforms` holds `windows-x86_64`, `windows-x86_64-nsis` (URL `…/1.0.0/DZBuildPOS-1.0.0-setup.exe`) and `windows-i686`, `windows-i686-nsis` (URL `…/1.0.0/DZBuildPOS-1.0.0-x86-setup.exe`), each with its own signature, `sha256` and `size`. Without the x86 `.sig` only the x64 pair is written (and the reverse). Needs the owner's certificate for the stable channel.
+- [ ] The release binaries (`target\release\mizanpos.exe`, `target\i686-pc-windows-msvc\release\mizanpos.exe`) scanned for `dzas_`, `dzpk_live_`, `dzpk_test_`, `client_secret`, `BEGIN PRIVATE`, `AGE-SECRET-KEY`, `dzbuild.dev`: only the known refusal and redaction patterns, no key material, no developer URL shown to users.
+- [ ] `pnpm release:manifest` writes `dist-release\1.0.0\updates\stable\latest.json` and `…\beta\latest.json`; notes in the three languages; `platforms` holds `windows-x86_64`, `windows-x86_64-nsis` (URL `…/1.0.0/mizanpos-1.0.0-setup.exe`) and `windows-i686`, `windows-i686-nsis` (URL `…/1.0.0/mizanpos-1.0.0-x86-setup.exe`), each with its own signature, `sha256` and `size`. Without the x86 `.sig` only the x64 pair is written (and the reverse). Needs the owner's certificate for the stable channel.
 
 ## 2. Install (machines A and A32, then B)
 
 - [ ] The online setup on A with Internet: the language page offers English, Français, العربية; per-machine install asks for admin; WebView2 is installed by the bootstrapper if missing; Start menu and desktop shortcuts carry the icon.
-- [ ] The x86 online setup on A32 with Internet: the same, the x86 WebView2 runtime installed; Task Manager shows `dzbuild-pos.exe` as a 32-bit process on A (x64 Windows runs the x86 setup too).
+- [ ] The x86 online setup on A32 with Internet: the same, the x86 WebView2 runtime installed; Task Manager shows `mizanpos.exe` as a 32-bit process on A (x64 Windows runs the x86 setup too).
 - [ ] The offline setups (x64 on A, x86 on A32) with the network cable out: install and start with zero network.
 - [ ] SmartScreen: on a machine that never ran it, note what Windows shows (signed: publisher "DZBuild"; `docs/release/smartscreen.md`).
-- [ ] `Get-NetFirewallRule -DisplayName "DZBuild POS LAN"` → inbound, Private profile, TCP 7345 (and `"DZBuild POS mDNS"` UDP 5353); the WER `LocalDumps\dzbuild-pos.exe` key with `DumpCount` 5 — on A and on A32.
+- [ ] `Get-NetFirewallRule -DisplayName "mizanpos LAN"` → inbound, Private profile, TCP 7345 (and `"mizanpos mDNS"` UDP 5353); the WER `LocalDumps\mizanpos.exe` key with `DumpCount` 5 — on A and on A32.
 - [ ] First start in each language: **no activation screen**; the wizard offers the demo shop, the import from another PC and the tour; its last step has the one free/website line; the demo opens and leaves; the real setup completes.
 
 ## 3. Update (machine C)
@@ -60,7 +60,7 @@ Windows 11 PC with an earlier internal build installed and a month of data.
 ## 4. Data safety (machine B)
 
 - [ ] Réglages › Sauvegardes with the USB stick as second copy: pull it, back up, plug it back.
-- [ ] "Sauvegarder sur une clé USB maintenant" lists the stick within 3 s and copies to `DZBuild POS\sauvegardes`.
+- [ ] "Sauvegarder sur une clé USB maintenant" lists the stick within 3 s and copies to `mizanpos\sauvegardes`.
 - [ ] "Aperçu et restauration" shows the last ticket of a backup; a restore with the owner PIN restarts on it.
 - [ ] Guided restore from the red screen; `backups\corrupt-…` holds the damaged file.
 - [ ] Power-cut drill (kill the process right after "Valider"): the sale is whole or absent; the next start journals `db.unclean_shutdown`.
@@ -98,9 +98,9 @@ Windows 11 PC with an earlier internal build installed and a month of data.
 
 ## 9. Uninstall (machines A and A32)
 
-- [ ] Uninstall with the box "Supprimer aussi le cache d'affichage" ticked: `%APPDATA%\dev.dzbuild.pos` stays; `%LOCALAPPDATA%\dev.dzbuild.pos` is gone; both firewall rules and the WER key are gone.
+- [ ] Uninstall with the box "Supprimer aussi le cache d'affichage" ticked: `%APPDATA%\dev.mizanpos.app` stays; `%LOCALAPPDATA%\dev.mizanpos.app` is gone; both firewall rules and the WER key are gone.
 - [ ] Reinstall: the app opens on the same shop at the login screen.
-- [ ] Installing x64 over x86 (or the reverse) on A keeps the shop's data (`%APPDATA%\dev.dzbuild.pos` is shared).
+- [ ] Installing x64 over x86 (or the reverse) on A keeps the shop's data (`%APPDATA%\dev.mizanpos.app` is shared).
 
 ## 10. Publish (owner)
 

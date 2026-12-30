@@ -1046,7 +1046,7 @@ mod tests {
         assert!(
             header(request, "user-agent")
                 .unwrap()
-                .starts_with("DZBuildPOS/")
+                .starts_with("mizanpos/")
         );
         assert_eq!(
             header(request, "idempotency-key"),

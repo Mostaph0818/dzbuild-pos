@@ -21,9 +21,9 @@ use serde_json::json;
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 
-/// Where a one-off copy lands on a stick: `<mount>\DZBuild POS\sauvegardes`.
+/// Where a one-off copy lands on a stick: `<mount>\mizanpos\sauvegardes`.
 pub fn drive_folder(mount: &Path) -> PathBuf {
-    mount.join("DZBuild POS").join("sauvegardes")
+    mount.join("mizanpos").join("sauvegardes")
 }
 
 /// The drive folder of `mount`, created when the stick is there; `mirror_unavailable` when it
@@ -296,7 +296,7 @@ mod tests {
         let mount = dir.path().join("usb");
         std::fs::create_dir_all(&mount).unwrap();
         let folder = prepare_drive_folder(&mount).unwrap();
-        assert!(folder.ends_with(Path::new("DZBuild POS").join("sauvegardes")) && folder.is_dir());
+        assert!(folder.ends_with(Path::new("mizanpos").join("sauvegardes")) && folder.is_dir());
     }
 
     #[test]

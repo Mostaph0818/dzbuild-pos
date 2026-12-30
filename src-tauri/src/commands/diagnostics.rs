@@ -75,7 +75,7 @@ pub(crate) fn may_export(st: &AppState) -> Result<(), AppError> {
     st.require(Permission::SettingsData).map(drop)
 }
 
-/// Saves the zip where the owner says (`dzbuild-pos-diagnostic-<YYYYMMDD-HHMM>.zip`); `None`
+/// Saves the zip where the owner says (`mizanpos-diagnostic-<YYYYMMDD-HHMM>.zip`); `None`
 /// when the dialog is cancelled.
 #[tauri::command]
 #[specta::specta]
@@ -89,7 +89,7 @@ pub async fn diagnostics_export(
     let webview = webview(&app);
     blocking(move || {
         let name = format!(
-            "dzbuild-pos-diagnostic-{}.zip",
+            "mizanpos-diagnostic-{}.zip",
             pos_core::time::algiers_datetime(st.now()).format("%Y%m%d-%H%M")
         );
         let Some(out) = save_dialog(&app, &window, &name, &["zip"])? else {

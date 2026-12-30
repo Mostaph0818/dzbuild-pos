@@ -59,7 +59,7 @@ fn activation_from_text_and_from_a_file_journals_and_opens_the_gate() {
     let file = dir.path().join("Supérette El Amel.dzlic");
     std::fs::write(
         &file,
-        format!("# DZBuild POS licence (lifetime)\r\n{a}\r\n{b}\r\n"),
+        format!("# mizanpos licence (lifetime)\r\n{a}\r\n{b}\r\n"),
     )
     .unwrap();
     let status = license::import_from(&st, &file).unwrap();

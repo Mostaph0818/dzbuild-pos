@@ -1,6 +1,6 @@
 [package]
 name = "pos-server"
-description = "DZBuild POS LAN host: axum HTTP + WebSocket, mDNS, client sync protocol."
+description = "mizanpos LAN host: axum HTTP + WebSocket, mDNS, client sync protocol."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

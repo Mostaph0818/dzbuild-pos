@@ -117,7 +117,7 @@ mod tests {
 
     #[test]
     fn normalise_keeps_only_the_key() {
-        let pasted = "# DZBuild POS licence\n\u{200f}« DZL1.ab\ncd .ef\u{2069} »\r\n\"\n";
+        let pasted = "# mizanpos licence\n\u{200f}« DZL1.ab\ncd .ef\u{2069} »\r\n\"\n";
         assert_eq!(normalise(pasted), "DZL1.abcd.ef");
     }
 }

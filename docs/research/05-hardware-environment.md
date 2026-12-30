@@ -141,7 +141,7 @@ Sources: [escpos-printer-db default profile](https://raw.githubusercontent.com/r
 3. **Pre-shaping into PC864 presentation forms** (arabic_reshaper + python-bidi, or ICU converting to IBM864). This is fragile: the printer needs the right code page, lam-alef ligatures are limited, and the fonts are fixed-width ([search summary of Raspberry Pi / DaniWeb threads](https://www.raspberrypi.org/forums/viewtopic.php?t=190531)).
 4. **HTML → WebView → image → ESC/POS**, the approach recommended in the B4X thread.
 
-**Recommended pipeline for DZBuild POS (design):**
+**Recommended pipeline for mizanpos (design):**
 - Build the receipt as a layout model (lines, columns, alignment, sizes) and render it with the app's own text engine (Chromium/WebView2 canvas, or Skia/HarfBuzz in Rust) to a **576- or 384-pixel-wide 1-bit image**. Include a logo, RTL/LTR mixed lines, and French plus Arabic side by side.
 - Send it as `GS v 0` bands of 24–255 rows, then `GS V` to cut and optionally `ESC p` to open the drawer.
 - Offer a **"text mode" fallback** for speed on Latin-only receipts (CP858/WPC1252 for French accents, Euro and the "DA" suffix).

@@ -289,7 +289,7 @@ pub async fn backup_drives(
 }
 
 /// DAT-008 "Sauvegarder sur clé USB": a fresh manual backup copied to a stick from the current
-/// list of removable drives (`<drive>\DZBuild POS\sauvegardes`), verified and journaled.
+/// list of removable drives (`<drive>\mizanpos\sauvegardes`), verified and journaled.
 pub(crate) fn to_drive(st: &AppState, mount: &str) -> Result<BackupInfo, AppError> {
     st.demo_guard()?;
     let session = st.require(Permission::SettingsData)?;

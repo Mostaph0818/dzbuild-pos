@@ -66,7 +66,7 @@ hardware: every driver has a memory or file double (`driver::MemoryDriver`, the 
     do.
 
 Line 1: `bitmap_black_is_zero` is the `bitmapBlackIsZero` field of the label printer's profile in
-`%APPDATA%\dev.dzbuild.pos\hardware.json`; write down the value that printed right for this model so
+`%APPDATA%\dev.mizanpos.app\hardware.json`; write down the value that printed right for this model so
 the preset can carry it.
 
 Line 3: the till decodes weight and price barcodes in Rust with the shop's formats (Réglages ›
@@ -74,7 +74,7 @@ Matériel › Balance › "Codes-barres poids et prix"; the pack's defaults othe
 étiquette de balance" box there first: it shows the product, the weight and, for a price label, the
 label's price beside the till's amount.
 
-Line 12: read the RAM in the Task Manager's Details tab: add `dzbuild-pos.exe` and all its
+Line 12: read the RAM in the Task Manager's Details tab: add `mizanpos.exe` and all its
 `msedgewebview2.exe` children, after 10 minutes idle on the sale screen with the scale connected and
 the customer screen showing the welcome.
 

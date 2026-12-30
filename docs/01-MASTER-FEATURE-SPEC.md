@@ -1,6 +1,6 @@
-# 01 — DZBuild POS: Master Feature Specification
+# 01 — mizanpos: Master Feature Specification
 
-> **Product:** DZBuild POS (working names "DZBuild Caisse", "كاشير DZBuild"). A free, offline-first, installable Windows desktop POS plus gestion commerciale / gestion de stock for Algerian shops. Linking a DZBuild account (dzbuild.com) through OAuth is optional.
+> **Product:** mizanpos (working names "DZBuild Caisse", "كاشير DZBuild"). A free, offline-first, installable Windows desktop POS plus gestion commerciale / gestion de stock for Algerian shops. Linking a DZBuild account (dzbuild.com) through OAuth is optional.
 > **Date:** 2026-09-28 (updated the same day with report 01 and the trilingual decision). **Status:** research synthesis, ready for architecture and backlog grooming.
 > **Built from:** `research/01` to `research/09`, read in full. Report 01 (FR/AR/EN web and Ouedkniss vendor sweep) was recovered on 2026-09-28, after the first version of this spec. Its feature catalogue (01 §4.2, §9) and vendor feature lists are now merged in: rows first sourced "01 via 09" cite 01 directly, and the features that were missing were added as new rows.
 > **Language policy (owner decision, 2026-09-28):** natively trilingual. Arabic (RTL), French and English are equal first-class languages everywhere (§0.6).
@@ -113,7 +113,7 @@ Release tags follow the research recommendation (03's M/V1/V2, 09's M/V1/V2). Wh
 
 ### 0.6 Language policy: natively trilingual (owner decision, 2026-09-28)
 
-DZBuild POS is **natively trilingual**: Arabic (RTL), French and English are equal, first-class languages. It is not an Arabic-first product and not an "Arabic + French" product. The rows below are **[MVP]**, except the video tutorials (ONB-010) and the quick card (UX-035), which are V1 features that must ship in all three languages when they ship.
+mizanpos is **natively trilingual**: Arabic (RTL), French and English are equal, first-class languages. It is not an Arabic-first product and not an "Arabic + French" product. The rows below are **[MVP]**, except the video tutorials (ONB-010) and the quick card (UX-035), which are V1 features that must ship in all three languages when they ship.
 
 | Area | Requirement | Rows |
 |---|---|---|
@@ -157,7 +157,7 @@ Tamazight (UX-002, V2+) and Darija wording (UX-037, V1) come on top of the three
 | PLT-019 | "Exporter un diagnostic" ZIP (logs, app/OS/WebView2 versions, schema version, integrity result, printers, settings; no DB content unless ticked), shareable by WhatsApp or email. | [MVP] | ALL | 07§14 |
 | PLT-020 | Single instance, system tray, autostart on the host PC; closing the window minimises to tray on the host. | [MVP] | ALL | 07§10, 07§17 |
 | PLT-021 | Host-role watchdog: the embedded server restarts with backoff after a panic. | [MVP] | ALL | 07§14 |
-| PLT-022 | Optional Windows service "DZBuild POS Server" for back-office PCs where nobody logs in. | [V2+] | ALL | 07§17 |
+| PLT-022 | Optional Windows service "mizanpos Server" for back-office PCs where nobody logs in. | [V2+] | ALL | 07§17 |
 | PLT-023 | WebView2 presence/health check at startup with a repair link; enforced minimum WebView2 version. | [MVP] | ALL | 07§18 (R2) |
 | PLT-024 | Regulatory data packs, signed and updatable without reinstalling: tax rates and validity dates, timbre brackets, regulated-price ceilings, zakat nisab, 58/69 wilayas and communes, holidays, fiscal deadlines ("LF update pack"). | [MVP] | ALL | DZ-CMP-02, 04§3.1, 04§15, 09§11 |
 | PLT-025 | Plugin/module system for vertical packs and third-party extensions. | [V2+] | ALL | 03:API-007 |
@@ -1057,13 +1057,13 @@ The POS works fully without DZBuild (PLT-002, DAT-001). Linking adds catalogue p
 | DZB-016 | Buyer WhatsApp notifications (`shipped`, `desk_ready`) sent from the POS (one wallet credit each). | [V1] | ALL | 06§3.1.8 |
 | DZB-017 | Combined "Boutique + En ligne" dashboard from DZBuild analytics. | [V1] | ALL | 06§5.5 |
 | DZB-018 | Shipping reference data (wilayas, communes, rates) cached for offline use. | [V1] | ALL | 06§5.5 |
-| DZB-019 | Growth loop: "Créez votre boutique en ligne" call to action for unlinked users (UTM `dzbuild-pos`). | [V1] | ALL | 06§5.7 |
+| DZB-019 | Growth loop: "Créez votre boutique en ligne" call to action for unlinked users (UTM `mizanpos`). | [V1] | ALL | 06§5.7 |
 | DZB-020 | 2FA enforced on the DZBuild account used for linking. | [V1] | ALL | 03:SEC-011 |
 | DZB-021 | In-store sales and Z reports uploaded to DZBuild (needs the proposed `/v1/pos/sales` and `/v1/pos/closures`). | [V2+] | ALL | 06§6.2 |
 | DZB-022 | Owner's live sales and multi-store dashboard on the DZBuild web and mobile app. | [V2+] | ALL | 03:RPT-023, 01§9.9 |
 | DZB-023 | Device registry: linked tills with name, version, last seen; revocable from a "Caisse / POS" page in the DZBuild dashboard. | [V2+] | ALL | 06§6.2, 06§6.4 |
 | DZB-024 | "Se connecter avec DZBuild" identity (existing OIDC provider). | [V2+] | ALL | 06§3.3 |
-| DZB-025 | Launch from the DZBuild app directory: `dz_launch` link opens the POS (`dzbuild-pos://`) or offers the installer. | [V2+] | ALL | 06§3.1.7, 06§6.4 |
+| DZB-025 | Launch from the DZBuild app directory: `dz_launch` link opens the POS (`mizanpos://`) or offers the installer. | [V2+] | ALL | 06§3.1.7, 06§6.4 |
 | DZB-026 | Copilot / MCP read-only POS tools ("combien j'ai vendu en boutique aujourd'hui ?"). | [V2+] | ALL | 06§6.4 |
 | DZB-027 | Opt-in, identity-less usage events. | [V2+] | ALL | 06§5.7 |
 | DZB-028 | Google Sheets export when linked. | [V2+] | ALL | 09§8 |

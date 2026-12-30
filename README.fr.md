@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml"><img src="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/Mostaph0818/dzbuild-pos/releases"><img src="https://img.shields.io/github/v/release/DZBuild-com/dzbuild-pos?label=version&color=2EA043" alt="Version"></a>
+  <a href="https://github.com/Mostaph0818/dzbuild-pos/releases"><img src="https://img.shields.io/github/v/release/Mostaph0818/dzbuild-pos?label=version&color=2EA043" alt="Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-GPL--3.0--or--later-blue" alt="Licence : GPL-3.0-or-later"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/langues-ar%20%C2%B7%20fr%20%C2%B7%20en-FFC300" alt="Arabe, français, anglais">
@@ -32,8 +32,7 @@ abonnement.
 
 ## Télécharger
 
-Les installateurs sont sur [dzbuild.com/pos](https://dzbuild.com/pos) et dans les
-[Releases GitHub](https://github.com/Mostaph0818/dzbuild-pos/releases).
+Les installateurs sont dans les [Releases GitHub](https://github.com/Mostaph0818/dzbuild-pos/releases).
 
 | Installateur | Pour |
 | --- | --- |
@@ -46,12 +45,11 @@ Chaque version fournit un fichier `SHA256SUMS.txt` pour vérifier le télécharg
 > [!NOTE]
 > Les installateurs ne sont pas encore signés. Windows SmartScreen peut afficher « Windows a protégé
 > votre ordinateur ». Cliquez sur **Informations complémentaires**, puis **Exécuter quand même**,
-> seulement si le fichier vient de dzbuild.com/pos ou de ce dépôt et que son SHA-256 correspond.
+> seulement si le fichier vient de ce dépôt et que son SHA-256 correspond.
 
 ## Pourquoi c'est gratuit
 
-mizanpos est édité par DZBuild, qui exploite aussi la plateforme de boutiques en ligne
-[DZBuild](https://dzbuild.com). Le logiciel est gratuit : pas de clé de licence, pas d'abonnement,
+Le logiciel est gratuit : pas de clé de licence, pas d'abonnement,
 pas de compte. Tout fonctionne hors ligne.
 
 Un commerce qui vend aussi en ligne peut relier sa caisse à une boutique DZBuild (catalogue, stock,
@@ -86,15 +84,14 @@ Voir la section « Build from source » du [README anglais](README.md#build-from
 
 ## Contribuer
 
-Le projet est maintenu par l'équipe DZBuild. Code, traductions et retours sur le matériel sont les
+Le projet est maintenu par Mostaph0818. Code, traductions et retours sur le matériel sont les
 bienvenus : lisez [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais). Questions dans les
 [Discussions](https://github.com/Mostaph0818/dzbuild-pos/discussions). Pour une faille de sécurité,
 suivez [SECURITY.md](SECURITY.md), jamais de ticket public.
 
 ## Licence
 
-Logiciel libre sous [GNU GPL version 3 ou ultérieure](LICENSE). « DZBuild », « mizanpos » et le
-logo sont des marques de DZBuild, non couvertes par la licence : voir [TRADEMARKS.md](TRADEMARKS.md).
+Logiciel libre sous [GNU GPL version 3 ou ultérieure](LICENSE). « DZBuild » et son logo sont des marques de DZBuild, non couvertes par la licence : voir [TRADEMARKS.md](TRADEMARKS.md).
 
-Liens : [dzbuild.com/pos](https://dzbuild.com/pos) · [aide](https://dzbuild.com/pos/support) ·
-[blog](https://blog.dzbuild.com) · [créer une boutique DZBuild](https://dzbuild.com/register)
+Liens : [Releases GitHub](https://github.com/Mostaph0818/dzbuild-pos/releases) ·
+[créer une boutique DZBuild](https://dzbuild.com/register)

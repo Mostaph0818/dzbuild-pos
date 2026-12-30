@@ -53,7 +53,7 @@ pub struct LicenseEnv {
 }
 
 impl LicenseEnv {
-    /// This PC: its identity from Windows, its Credential Manager, `%LOCALAPPDATA%\dev.dzbuild.pos`,
+    /// This PC: its identity from Windows, its Credential Manager, `%LOCALAPPDATA%\dev.mizanpos.app`,
     /// the keys of this build.
     pub fn system() -> LicenseEnv {
         let device = DeviceId::this_pc();

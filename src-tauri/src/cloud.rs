@@ -25,12 +25,12 @@ use std::time::{Duration, Instant};
 use tauri::AppHandle;
 
 /// The public client values (no secret: `CloudConfig` refuses unknown keys).
-const BUNDLED: &str = include_str!("../dzbuild.toml");
+const BUNDLED: &str = include_str!("../cloud.toml");
 
 pub fn bundled_config() -> Result<CloudConfig, AppError> {
     let config: CloudConfig = toml::from_str(BUNDLED).map_err(|e| {
         // the position only: a parser's text can quote a value
-        tracing::error!(target: "cloud", span = ?e.span(), "dzbuild.toml does not parse");
+        tracing::error!(target: "cloud", span = ?e.span(), "cloud.toml does not parse");
         AppError::sync("cloud_config_invalid")
     })?;
     config.validate()?;
@@ -159,7 +159,7 @@ impl CloudRuntime {
         let http = Http::new(
             &config,
             Arc::new(SystemClock),
-            format!("DZBuildPOS/{version} (Windows)"),
+            format!("mizanpos/{version} (Windows)"),
         )?;
         let notifier: NotifierSlot = Arc::new(Mutex::new(None));
         let slot = notifier.clone();

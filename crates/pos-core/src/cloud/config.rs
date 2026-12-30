@@ -1,5 +1,5 @@
 //! Where DZBuild lives and who the POS is to it (spec §4.7). Public values only: the installer
-//! ships them in `src-tauri/dzbuild.toml`. There is no field for a secret, and unknown keys refuse
+//! ships them in `src-tauri/cloud.toml`. There is no field for a secret, and unknown keys refuse
 //! the whole file, so a `client_secret` line can never be configured.
 
 use crate::error::AppError;
@@ -30,7 +30,7 @@ pub const DEFAULT_SCOPES: &[&str] = &[
     "devices:self",
     "events:read",
 ];
-pub const UTM: &str = "utm_source=dzbuild-pos&utm_medium=app&utm_campaign=link";
+pub const UTM: &str = "utm_source=mizanpos&utm_medium=app&utm_campaign=link";
 
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -184,7 +184,7 @@ mod tests {
         );
         assert_eq!(
             config.signup_link(),
-            "https://dzbuild.com/register?utm_source=dzbuild-pos&utm_medium=app&utm_campaign=link"
+            "https://dzbuild.com/register?utm_source=mizanpos&utm_medium=app&utm_campaign=link"
         );
     }
 

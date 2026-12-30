@@ -1,4 +1,4 @@
-//! DZBuild POS domain core: money, database, audit journal, auth, settings, regulatory data.
+//! mizanpos domain core: money, database, audit journal, auth, settings, regulatory data.
 //! No Tauri dependency; everything here is unit-tested.
 #![forbid(unsafe_code)]
 

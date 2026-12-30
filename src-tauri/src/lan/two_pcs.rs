@@ -1,4 +1,4 @@
-//! Two DZBuild POS on one machine, as two shop PCs on a switch: a main PC and a till, each with
+//! Two mizanpos on one machine, as two shop PCs on a switch: a main PC and a till, each with
 //! its own data folder, database, LAN runtime, port and token, talking HTTP and WebSocket over
 //! loopback. The main PC keeps a fixed port so it can go down and come back where the till
 //! looks for it.

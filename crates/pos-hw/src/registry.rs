@@ -1338,7 +1338,7 @@ mod tests {
     }
 
     /// No printer by that name exists on any PC.
-    const GHOST: &str = "DZBuild POS test: no such printer";
+    const GHOST: &str = "mizanpos test: no such printer";
 
     fn windows_printer(id: &str) -> PrinterConfig {
         PrinterConfig {

@@ -1,5 +1,5 @@
 name: Hardware report
-description: Tell us how a printer, scanner, scale, cash drawer or display works with DZBuild POS.
+description: Tell us how a printer, scanner, scale, cash drawer or display works with mizanpos.
 title: "[Hardware]: "
 labels: ["area/printing-hardware", "status/needs-triage"]
 body:
@@ -57,7 +57,7 @@ body:
   - type: input
     id: version
     attributes:
-      label: DZBuild POS version
+      label: mizanpos version
       description: Settings › About.
       placeholder: "1.0.0"
     validations:

@@ -2,19 +2,19 @@
 # Usage, from a checkout of the release's tag with that release installed:
 #   powershell -ExecutionPolicy Bypass -File scripts\perf\bench.ps1 [-Exe <path>] [-Runs 5]
 param(
-  [string]$Exe = (Join-Path $env:ProgramFiles "DZBuild POS\dzbuild-pos.exe"),
+  [string]$Exe = (Join-Path $env:ProgramFiles "mizanpos\mizanpos.exe"),
   [int]$Runs = 5
 )
 $ErrorActionPreference = "Stop"
 $repo = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
-$logs = Join-Path $env:APPDATA "dev.dzbuild.pos\logs"
-if (-not (Test-Path -LiteralPath $Exe)) { throw "DZBuild POS is not installed at $Exe (pass -Exe)" }
+$logs = Join-Path $env:APPDATA "dev.mizanpos.app\logs"
+if (-not (Test-Path -LiteralPath $Exe)) { throw "mizanpos is not installed at $Exe (pass -Exe)" }
 if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { throw "cargo is missing (docs/release/reference-pc.md)" }
 
 # Every cold_start_ms the app logged ("first screen ready", written by app_ready), oldest first.
 function Get-ColdStarts {
   if (-not (Test-Path -LiteralPath $logs)) { return @() }
-  @(Get-ChildItem -LiteralPath $logs -Filter "dzbuild-pos*.log" | Sort-Object LastWriteTime |
+  @(Get-ChildItem -LiteralPath $logs -Filter "mizanpos*.log" | Sort-Object LastWriteTime |
       Select-Object -Last 2 | Get-Content | Select-String -Pattern "cold_start_ms=(\d+)" |
       ForEach-Object { [int]$_.Matches[0].Groups[1].Value })
 }
@@ -22,14 +22,14 @@ function Get-ColdStarts {
 # Closes the app as a person would (the backup on close may run). A killed app makes the next
 # start an unclean one, which runs the integrity check and slows the very start being measured.
 function Stop-Pos {
-  foreach ($p in @(Get-Process dzbuild-pos -ErrorAction SilentlyContinue)) {
+  foreach ($p in @(Get-Process mizanpos -ErrorAction SilentlyContinue)) {
     for ($try = 0; $try -lt 3 -and -not $p.HasExited; $try++) {
       $p.Refresh()
       [void]$p.CloseMainWindow()
       [void]$p.WaitForExit(60000)
     }
     if (-not $p.HasExited) {
-      Write-Warning "DZBuild POS did not close: killed (the next start runs the integrity check)"
+      Write-Warning "mizanpos did not close: killed (the next start runs the integrity check)"
       $p.Kill()
       $p.WaitForExit()
     }
@@ -43,7 +43,7 @@ $os = (Get-CimInstance Win32_OperatingSystem).Caption
 $disk = try { (Get-PhysicalDisk | Select-Object -First 1).MediaType } catch { "unknown" }
 $lines.Add("# Reference PC benchmark $(Get-Date -Format 'yyyy-MM-dd HH:mm')")
 $lines.Add("")
-$lines.Add("PC: $cpu, $ram GB, disk $disk, $os. DZBuild POS $((Get-Item -LiteralPath $Exe).VersionInfo.ProductVersion).")
+$lines.Add("PC: $cpu, $ram GB, disk $disk, $os. mizanpos $((Get-Item -LiteralPath $Exe).VersionInfo.ProductVersion).")
 $lines.Add("")
 
 # The release-mode budget tests. cargo writes its progress on stderr, which Windows PowerShell

@@ -1,7 +1,7 @@
 //! This PC's own choices, kept out of the shop database so that a restore, an import or a LAN
 //! sync never changes them: the second backup folder, the log level, light mode, the text size,
 //! the on-screen keyboard, and whether this PC is a till of the shop's network.
-//! `%APPDATA%\dev.dzbuild.pos\local.json`, written atomically; a missing or damaged file gives
+//! `%APPDATA%\dev.mizanpos.app\local.json`, written atomically; a missing or damaged file gives
 //! the defaults (a till never stops over it).
 
 use crate::audit::{self, Actor};

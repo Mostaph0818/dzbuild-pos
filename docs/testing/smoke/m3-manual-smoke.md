@@ -6,7 +6,7 @@ The person who runs it fills in this file. `m3` is tagged only when every line r
 
 - **Machine:** the reference PC: Celeron J1900, 4 GB RAM, HDD, 1024×768 touch screen, Windows 10 or 11
   x64, with an A4 laser printer, an 80 mm ESC/POS printer and a USB barcode scanner.
-- **Build:** `DZBuild POS_0.3.0_x64-setup.exe`, installed over the M2 build (`0.2.0`) that already holds
+- **Build:** `mizanpos_0.3.0_x64-setup.exe`, installed over the M2 build (`0.2.0`) that already holds
   a shop's data with tickets. Check its SHA-256 against the build record below before installing.
 - **Order:** run the 15 lines in Arabic, then run them again in French. Switch the language with the
   AR/FR/EN toggles in the top bar. The upgrade in line 1 happens only once: check it in Arabic, then
@@ -19,7 +19,7 @@ The person who runs it fills in this file. `m3` is tagged only when every line r
     The app ships no generator for them.
 - **Timing:** time each budget with a stopwatch from the click to the result on screen, or to the sheet
   leaving the printer for the prints. Write the measured value, not only OK. Read the RAM (lines 12 and
-  14) in the Task Manager's Details tab. Add the `dzbuild-pos.exe` process and its `msedgewebview2.exe`
+  14) in the Task Manager's Details tab. Add the `mizanpos.exe` process and its `msedgewebview2.exe`
   children.
 - **KO:** a KO line opens a fix task first, with an automated regression test wherever one is possible.
   `m3` is tagged only after that task is done and the line is run again.
@@ -115,11 +115,11 @@ Write the measured value and OK or KO in each language cell, for example `3.8 s 
   pnpm 10.32.1. The gates and the build ran on the tree of the commits that add this file. Only this
   file was edited after the build.
 - Gates, all exit 0 except where noted: `cargo fmt --all -- --check`;
-  `cargo clippy --workspace --all-targets -- -D warnings`; `cargo test --workspace` (dzbuild-pos 142
+  `cargo clippy --workspace --all-targets -- -D warnings`; `cargo test --workspace` (mizanpos 142
   passed and 1 ignored, pos-core 716 passed and 6 ignored, pos-docs 77 passed and 1 ignored, pos-hw 210,
   pos-server 1; see the load notes); `write_bindings` then `git diff --exit-code src/bindings.ts` (no
   change); `write_print_fixtures` then `git diff --exit-code src/documents/__fixtures__` (no change);
-  `cargo test -p dzbuild-pos --test print_to_pdf -- --ignored` (1 passed: a real WebView2 `PrintToPdf`
+  `cargo test -p mizanpos --test print_to_pdf -- --ignored` (1 passed: a real WebView2 `PrintToPdf`
   of a right-to-left page); `pnpm exec tsc --noEmit`; `pnpm lint`; `pnpm exec prettier --check .`;
   `pnpm exec vitest run` (63 files, 416 tests; see the load notes); `node scripts/i18n/check-i18n.mjs`.
 - Load notes. Two other checkouts ran their own `cargo test --workspace` and builds on this PC at the same
@@ -138,10 +138,10 @@ Write the measured value and OK or KO in each language cell, for example `3.8 s 
     failed the run on every try. The fix commit before this file's commit makes the print host page
     unsubscribe during the effect cleanup, the same fix as the staging merge `1adc12a`.
 - `pnpm tauri build`: exit 0 (release build 49 min 09 s, 53 min 45 s in all, under the load above). It
-  wrote `target\release\bundle\nsis\DZBuild POS_0.3.0_x64-setup.exe`: unsigned, 8 267 247 bytes
+  wrote `target\release\bundle\nsis\mizanpos_0.3.0_x64-setup.exe`: unsigned, 8 267 247 bytes
   (7.88 MiB), SHA-256 `4e533c8028d8a8a2324040a3343393ba4d534cdf2a0550903f2fc66ab26b726c`.
-  `dzbuild-pos.exe` reports product version 0.3.0. The print host page `print-host.html` is in `dist\`
-  and embedded in `dzbuild-pos.exe` with the other frontend assets (Tauri bundles no separate resource
+  `mizanpos.exe` reports product version 0.3.0. The print host page `print-host.html` is in `dist\`
+  and embedded in `mizanpos.exe` with the other frontend assets (Tauri bundles no separate resource
   file for it). Vite warns that the main JavaScript chunk is larger than 500 kB (1 425 kB, 399 kB gzip).
 
 Automated cover of each line (in `cargo test --workspace` and `pnpm exec vitest run`). No test measures

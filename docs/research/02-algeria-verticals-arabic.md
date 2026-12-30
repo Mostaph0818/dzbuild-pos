@@ -1,7 +1,7 @@
 # 02 — Algerian POS Market by Vertical + Arabic-language & Social-Media Sources
 
 > Research date: 2026-09-28 · Scope: complements the French-web vendor sweep (01-*). Focus: what Arabic-speaking / social-media-sold Algerian POS products offer, what each **vertical** specifically needs, and local commercial habits (الكريدي, versements, prix multiples, fermeture de caisse, BaridiMob, etc.).
-> Product: DZBuild POS — free, offline-first, installable Windows desktop POS + gestion commerciale, optionally linked to a dzbuild.dev account (OAuth).
+> Product: mizanpos — free, offline-first, installable Windows desktop POS + gestion commerciale, optionally linked to a dzbuild.dev account (OAuth).
 
 ---
 
@@ -84,7 +84,7 @@ These appear first for Arabic queries (Egypt/KSA vendors), are **not Algeria-spe
 | **Masroufi (مصروفي)** | Algerian (Djelfa) BNPL grocery app — "تسوق الآن وادفع بالكريدي", deferred to payday, deducted from bank/Edahabia ("golden") card | Launched 2024; shows the **kridi habit** moving to apps | [V] | https://www.echaab.dz/2024/09/19/... |
 | **Flexy apps** (Flexy ici, Mobile ALG, **Flexy Pro** for reseller networks: wallet in DA, Mobilis/Djezzy/Ooredoo top-up, **Idoom** & digital cards) | Mobile top-up for shops | Flexy is a common add-on service in Algerian shops | [S] | https://flexy-pro.com/?lang=ar · https://play.google.com/store/apps/details?id=ougmos.elokaz.flexy |
 
-**Implication for DZBuild POS**: Android is where credit-book and simple POS apps live; Windows is where "real" shop management happens. A Windows-first app with an optional companion (read-only dashboard / waiter / inventory counting over LAN) mirrors what AlgoStock and Smart Resto do.
+**Implication for mizanpos**: Android is where credit-book and simple POS apps live; Windows is where "real" shop management happens. A Windows-first app with an optional companion (read-only dashboard / waiter / inventory counting over LAN) mirrors what AlgoStock and Smart Resto do.
 
 ---
 
@@ -166,7 +166,7 @@ Legend for "Needs": ★ = explicitly stated by an Algerian vendor/source; ☆ = 
 | Silwane Signature (IntelliX) — "100 % barcode" | n/a | https://www.intellixgroup.com/ar/logiciel-pharmacie-silwane-signature [V] |
 | CTI Pharm (CTIB) — user manual PDF | n/a | https://ctib.dz/adm/gfichiers/upload/files/MesDoc/Manuel_cti_pharm.pdf [S] |
 | Almawarid pharmacie (expiry across thousands of refs, multi-seller caisse, recurring prescriptions) | 10–18k DA/yr | https://almawarid.app/logiciel-pharmacie-algerie/ [V] |
-**Recommendation**: DZBuild POS should support **parapharmacie** fully (lots/expiry/FEFO) but treat **officine + Chifa** as a later, optional "pack" — Chifa/CNAS integration is regulated, and the market is already crowded with specialists at 45k–150k DA.
+**Recommendation**: mizanpos should support **parapharmacie** fully (lots/expiry/FEFO) but treat **officine + Chifa** as a later, optional "pack" — Chifa/CNAS integration is regulated, and the market is already crowded with specialists at 45k–150k DA.
 
 ### 3.6 Quincaillerie / matériaux de construction (كنكاري / مواد البناء)
 **Needs (★ Algerian sources)**
@@ -347,7 +347,7 @@ Household utensils (أواني منزلية), computer shops, paint shops (ده�
 
 ---
 
-## 7. Consolidated feature checklist for DZBuild POS (derived from this research)
+## 7. Consolidated feature checklist for mizanpos (derived from this research)
 
 **Core POS**
 - Keyboard-first + touch checkout; barcode, name, reference, DCI search; quick keys with images; hold/park tickets (multiple open); mixed payments (cash, chèque, CCP, BaridiMob QR, Edahabia/CIB TPE reference, credit); change calculation; line/ticket discounts with permission; returns/exchanges/avoirs; price levels (≥4: détail, demi-gros, gros, professionnel/revendeur) + per-customer tariffs; weighed items (scale EAN-13, decimal qty); units & conversions (carton↔pièce, mètre, m², kg, sac, palette); serial/IMEI capture at sale; lots/expiry FEFO; ticket 80/58 mm AR/FR, A4/A5 invoice, BL; customer display with static BaridPay QR; drawer kick.
@@ -375,7 +375,7 @@ Household utensils (أواني منزلية), computer shops, paint shops (ده�
 
 ---
 
-## 8. Gaps & opportunities for a free DZBuild POS
+## 8. Gaps & opportunities for a free mizanpos
 
 1. **No single product covers all verticals well**: pharmacy tools are pharmacy-only; restaurant tools are restaurant-only; general tools (BNsoft, KERS, AlgoStock) are shallow on restaurant, scale, instalments, pressing. A free modular app with vertical packs is unmatched.
 2. **Free vs 7,000–150,000 DA lifetime licences** — strongest lever is price; second is trust (open data export, local data, no lock-in).

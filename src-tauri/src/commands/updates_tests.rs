@@ -87,7 +87,7 @@ pub(super) fn manifest_for(bytes: &[u8], extra: serde_json::Value) -> serde_json
         "notes": "Corrections",
         "notes_i18n": { "ar": "تصحيحات", "fr": "Corrections", "en": "Fixes" },
         "platforms": { "windows-x86_64-nsis": {
-            "url": "https://dzbuild.com/pos/download/9.9.9/DZBuildPOS-9.9.9-setup.exe",
+            "url": "https://dzbuild.com/pos/download/9.9.9/mizanpos-9.9.9-setup.exe",
             "signature": "sig",
             "sha256": hex::encode(Sha256::digest(bytes)),
             "size": bytes.len()

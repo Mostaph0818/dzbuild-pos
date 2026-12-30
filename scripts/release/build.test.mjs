@@ -128,9 +128,9 @@ test("a locked exe is tried again up to five times, 3 s apart; any other failure
   assert.equal(BUILD_TRIES, 5);
   assert.equal(RETRY_DELAY_MS, 3000);
   const locked =
-    "failed to bundle project: can't open main binary C:\\repo\\target\\i686-pc-windows-msvc\\release\\dzbuild-pos.exe: Access is denied. (os error 5)";
+    "failed to bundle project: can't open main binary C:\\repo\\target\\i686-pc-windows-msvc\\release\\mizanpos.exe: Access is denied. (os error 5)";
   assert.ok(isTransientLockError(locked));
-  assert.ok(isTransientLockError("LINK : fatal error LNK1104: cannot open file 'dzbuild_pos.exe'"));
+  assert.ok(isTransientLockError("LINK : fatal error LNK1104: cannot open file 'mizanpos.exe'"));
   assert.ok(!isTransientLockError("error[E0308]: mismatched types"));
 
   const fake = (results) => {

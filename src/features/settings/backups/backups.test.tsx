@@ -245,7 +245,7 @@ describe("Settings › Backups (M6)", () => {
         lastCopyAt: null,
         lastError: null,
       }),
-      backup_export_file: () => "E:\\dzbuild-pos-2026-10-01.dzpos",
+      backup_export_file: () => "E:\\mizanpos-2026-10-01.dzpos",
     });
     const user = userEvent.setup();
     renderWithProviders(
@@ -261,6 +261,6 @@ describe("Settings › Backups (M6)", () => {
     );
     await user.click(within(card).getByRole("button", { name: "Exporter une sauvegarde (.dzpos)" }));
     expect(await screen.findByText("Sauvegarde exportée.")).toBeInTheDocument();
-    expect(screen.getByText("E:\\dzbuild-pos-2026-10-01.dzpos")).toBeInTheDocument();
+    expect(screen.getByText("E:\\mizanpos-2026-10-01.dzpos")).toBeInTheDocument();
   });
 });

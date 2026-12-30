@@ -49,7 +49,7 @@ pub struct AppPaths {
 }
 
 impl AppPaths {
-    /// `%APPDATA%\dev.dzbuild.pos\{pos.db, backups, logs, hardware.json, media, local.json}`
+    /// `%APPDATA%\dev.mizanpos.app\{pos.db, backups, logs, hardware.json, media, local.json}`
     /// (spec §13), the real shop.
     pub fn new(data_dir: &Path) -> AppPaths {
         AppPaths::for_profile(data_dir, false)
@@ -1106,7 +1106,7 @@ pub fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     let paths = match data_paths(app.path().app_data_dir()) {
         Ok(paths) => paths,
         Err(error) => {
-            eprintln!("DZBuild POS: {error}");
+            eprintln!("mizanpos: {error}");
             reporter.finish(Some(startup_failure(&error, "")));
             return Ok(());
         }
@@ -1127,7 +1127,7 @@ pub fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     if let Some(host) = app.try_state::<Arc<crate::print_host::PrintHost>>() {
         host.set_demo(paths.demo);
     }
-    tracing::info!(version = %app.package_info().version, data_dir = %paths.data_dir, demo = paths.demo, "DZBuild POS starting");
+    tracing::info!(version = %app.package_info().version, data_dir = %paths.data_dir, demo = paths.demo, "mizanpos starting");
     let webview_version = tauri::webview_version().ok();
     if let Some(version) = &webview_version
         && crate::webview::is_outdated(version, crate::webview::MIN_WEBVIEW2)

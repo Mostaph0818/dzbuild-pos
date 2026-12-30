@@ -1,5 +1,5 @@
 name: Bug report
-description: Something in DZBuild POS does not work as it should.
+description: Something in mizanpos does not work as it should.
 title: "[Bug]: "
 labels: ["bug", "status/needs-triage"]
 body:
@@ -7,7 +7,7 @@ body:
     attributes:
       value: |
         Thanks for taking the time to report a problem. Arabic, French and English are all welcome.
-        **Security problem?** Do not file it here: follow [SECURITY.md](https://github.com/DZBuild-com/dzbuild-pos/blob/main/SECURITY.md).
+        **Security problem?** Do not file it here: follow [SECURITY.md](https://github.com/Mostaph0818/dzbuild-pos/blob/main/SECURITY.md).
         **Never paste real customer data, PINs, your database or backups.**
   - type: input
     id: version

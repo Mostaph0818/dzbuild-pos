@@ -46,7 +46,7 @@ impl MockDz {
     }
 
     pub fn http_at(&self, clock: Arc<dyn Clock>) -> Http {
-        Http::new(&self.config(), clock, "DZBuildPOS/test (Windows)".into()).unwrap()
+        Http::new(&self.config(), clock, "mizanpos/test (Windows)".into()).unwrap()
     }
 
     pub fn mount(&self, mock: Mock) {
@@ -274,7 +274,7 @@ pub(crate) fn trickle(steps: Vec<(std::time::Duration, Vec<u8>)>, declared: usiz
 /// [`remote_for_test`] against any base URL.
 pub(crate) fn remote_at(uri: &str, link: &CloudLink, clock: Arc<dyn Clock>) -> Remote {
     let config = CloudConfig::loopback(uri);
-    let http = Http::new(&config, clock.clone(), "DZBuildPOS/test (Windows)".into()).unwrap();
+    let http = Http::new(&config, clock.clone(), "mizanpos/test (Windows)".into()).unwrap();
     let tokens = Arc::new(TokenManager::new(
         &link.id,
         Arc::new(MemorySecrets::default()),

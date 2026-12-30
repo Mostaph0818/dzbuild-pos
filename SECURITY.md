@@ -1,7 +1,7 @@
 # Security policy
 
-DZBuild POS stores a shop's sales, stock, customers and fiscal records. This page explains how to
-report a security problem to the DZBuild team and what happens after you do.
+mizanpos stores a shop's sales, stock, customers and fiscal records. This page explains how to
+report a security problem to the maintainer and what happens after you do.
 
 ## Supported versions
 
@@ -16,7 +16,7 @@ report a security problem to the DZBuild team and what happens after you do.
 
 1. Use GitHub's private vulnerability reporting: the repository's **Security** tab › **Report a
    vulnerability**, or go straight to
-   [the report form](https://github.com/DZBuild-com/dzbuild-pos/security/advisories/new).
+   [the report form](https://github.com/Mostaph0818/dzbuild-pos/security/advisories/new).
 2. If you cannot use GitHub, write to us through [dzbuild.com/pos/support](https://dzbuild.com/pos/support)
    and start your message with "Security". We will move the conversation to a private channel.
 
@@ -42,13 +42,13 @@ fixed version, and credit you if you want to be credited.
 
 In scope:
 
-- the DZBuild POS desktop app (`src-tauri`, `src`, `crates/*`) and its installers;
+- the mizanpos desktop app (`src-tauri`, `src`, `crates/*`) and its installers;
 - the LAN host role and the till pairing (`crates/pos-server`);
 - the updater (manifest, signatures, download and install);
 - the DZBuild link client inside the app (OAuth, token storage, sync).
 
 Out of scope: the dzbuild.com website and DZBuild's online services, which have their own security
-policy; third-party dependencies (report them upstream, and tell us if DZBuild POS is affected);
+policy; third-party dependencies (report them upstream, and tell us if mizanpos is affected);
 attacks that need an administrator account on the shop's PC or physical tampering with the hardware;
 social engineering and denial of service by flooding.
 

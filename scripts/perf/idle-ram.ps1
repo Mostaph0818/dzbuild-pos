@@ -1,4 +1,4 @@
-# NFR-004: the memory of dzbuild-pos.exe and of every process it started (the WebView2 browser,
+# NFR-004: the memory of mizanpos.exe and of every process it started (the WebView2 browser,
 # GPU, utility and renderer processes), in MB, per process and in total, both as the working set
 # (which counts the pages WebView2's processes share once per process) and as the private working
 # set (Win32_PerfFormattedData_PerfProc_Process.WorkingSetPrivate, the pages only that process
@@ -9,8 +9,8 @@ if ($env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS) {
   Write-Warning "WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS is set ($env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS): the figure is not the shop's"
 }
 Start-Sleep -Seconds $WaitSeconds
-$root = Get-CimInstance Win32_Process -Filter "Name = 'dzbuild-pos.exe'" | Select-Object -First 1
-if (-not $root) { Write-Error "DZBuild POS is not running"; exit 1 }
+$root = Get-CimInstance Win32_Process -Filter "Name = 'mizanpos.exe'" | Select-Object -First 1
+if (-not $root) { Write-Error "mizanpos is not running"; exit 1 }
 $all = Get-CimInstance Win32_Process
 $ids = [System.Collections.Generic.HashSet[uint32]]::new()
 [void]$ids.Add($root.ProcessId)

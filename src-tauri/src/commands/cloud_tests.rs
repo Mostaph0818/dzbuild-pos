@@ -321,7 +321,7 @@ fn pages_open_in_the_system_browser_with_the_signup_campaign() {
     cloud::open_page(&shop.st, CloudPage::Signup).unwrap();
     assert!(
         opened.lock().unwrap()[0]
-            .ends_with("?utm_source=dzbuild-pos&utm_medium=app&utm_campaign=link")
+            .ends_with("?utm_source=mizanpos&utm_medium=app&utm_campaign=link")
     );
     assert_eq!(
         cloud::open_page(&shop.st, CloudPage::Store)

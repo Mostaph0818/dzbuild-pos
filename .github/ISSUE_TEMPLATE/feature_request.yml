@@ -6,8 +6,8 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for the idea. For an open-ended idea, [Discussions](https://github.com/DZBuild-com/dzbuild-pos/discussions) is a good place to start.
-        DZBuild POS never builds fictive invoices, hidden stock, sales deletion or any other feature that is illegal in Algeria.
+        Thanks for the idea. For an open-ended idea, [Discussions](https://github.com/Mostaph0818/dzbuild-pos/discussions) is a good place to start.
+        mizanpos never builds fictive invoices, hidden stock, sales deletion or any other feature that is illegal in Algeria.
   - type: textarea
     id: problem
     attributes:

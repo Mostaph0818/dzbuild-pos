@@ -1182,7 +1182,7 @@ mod tests {
 
     #[test]
     fn the_firewall_lines_open_the_port_the_main_pc_listens_on() {
-        let exe = std::path::Path::new("C:\\Program Files\\DZBuild POS\\DZBuild POS.exe");
+        let exe = std::path::Path::new("C:\\Program Files\\mizanpos\\mizanpos.exe");
         let [tcp, mdns] = pos_server::firewall::install_commands(exe);
         assert!(tcp.contains(&format!("localport={}", pos_server::wire::PORT)));
         assert!(tcp.contains("profile=private") && mdns.contains("profile=private"));

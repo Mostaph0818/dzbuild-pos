@@ -15,7 +15,7 @@
 
 <p align="center">
   <a href="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml"><img src="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/Mostaph0818/dzbuild-pos/releases"><img src="https://img.shields.io/github/v/release/DZBuild-com/dzbuild-pos?label=release&color=2EA043" alt="Release"></a>
+  <a href="https://github.com/Mostaph0818/dzbuild-pos/releases"><img src="https://img.shields.io/github/v/release/Mostaph0818/dzbuild-pos?label=release&color=2EA043" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="Licence: GPL-3.0-or-later"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/languages-ar%20%C2%B7%20fr%20%C2%B7%20en-FFC300" alt="Arabic, French, English">
@@ -32,8 +32,7 @@ connection and without a subscription.
 
 ## Download
 
-Download the setup from [dzbuild.com/pos](https://dzbuild.com/pos). Each tagged version is also on
-[GitHub Releases](https://github.com/Mostaph0818/dzbuild-pos/releases).
+Download the setup from [GitHub Releases](https://github.com/Mostaph0818/dzbuild-pos/releases).
 
 | Setup | Use it for |
 | --- | --- |
@@ -45,13 +44,12 @@ Each release includes a `SHA256SUMS.txt` file to check the download.
 
 > [!NOTE]
 > The setups are not code-signed yet, so Windows SmartScreen may show "Windows protected your PC".
-> Click **More info**, then **Run anyway**, only if the file came from dzbuild.com/pos or from this
+> Click **More info**, then **Run anyway**, only if the file came from this
 > repository and its SHA-256 matches `SHA256SUMS.txt`.
 
 ## Why it is free
 
-mizanpos is made by DZBuild, which also runs the [DZBuild](https://dzbuild.com) online store
-platform. The POS is free: no licence key, no subscription, no account. All features work offline.
+mizanpos is free: no licence key, no subscription, no account. All features work offline.
 
 A shop that also sells online can link the POS to a DZBuild store to share its catalogue and stock
 and receive online orders at the till. The link is optional and nothing in the POS depends on it.
@@ -111,7 +109,7 @@ pnpm release:build                # build the 64-bit setups into dist-release/<v
 pnpm release:build --arch x86     # build the 32-bit setups (run "rustup target add i686-pc-windows-msvc" once)
 ```
 
-Development data is stored in `%APPDATA%\dev.dzbuild.pos\`. See [CONTRIBUTING.md](CONTRIBUTING.md)
+Development data is stored in `%APPDATA%\dev.mizanpos.app\`. See [CONTRIBUTING.md](CONTRIBUTING.md)
 for tests and code rules, and [`docs/release/RELEASING.md`](docs/release/RELEASING.md) for releases.
 
 ## Project layout
@@ -136,7 +134,7 @@ including the list of features that must never be built.
 
 ## Contributing
 
-The project is maintained by the DZBuild team. Code, translations, documentation and hardware test reports are all welcome. Read
+The project is maintained by Mostaph0818. Code, translations, documentation and hardware test reports are all welcome. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) first. Issues labelled
 [good first issue](https://github.com/Mostaph0818/dzbuild-pos/labels/good%20first%20issue) are a
 good place to start. Questions go to
@@ -161,13 +159,11 @@ or a pull request.
 mizanpos is free software, released under the
 [GNU General Public License, version 3 or later](LICENSE).
 
-The names "DZBuild" and "mizanpos" and the logo are trademarks of DZBuild and are not covered by
+The name "DZBuild" and its logo are trademarks of DZBuild and are not covered by
 the licence. See [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Links
 
-- Download: [dzbuild.com/pos](https://dzbuild.com/pos)
-- Help for shops: [dzbuild.com/pos/support](https://dzbuild.com/pos/support)
-- Blog: [blog.dzbuild.com](https://blog.dzbuild.com)
+- Download: [GitHub Releases](https://github.com/Mostaph0818/dzbuild-pos/releases)
 - Open a DZBuild online store: [dzbuild.com/register](https://dzbuild.com/register)
 - Changes in each version: [CHANGELOG.md](CHANGELOG.md)

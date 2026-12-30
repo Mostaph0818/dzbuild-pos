@@ -36,7 +36,7 @@ export function signCommand(provider, env, file) {
           "/td",
           "sha256",
           "/d",
-          "DZBuild POS",
+          "mizanpos",
           file,
         ],
         secrets: [],

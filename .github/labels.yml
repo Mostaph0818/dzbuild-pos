@@ -1,4 +1,4 @@
-# Issue and pull request labels of DZBuild-com/dzbuild-pos: name, colour (hex, no #) and a
+# Issue and pull request labels of Mostaph0818/dzbuild-pos: name, colour (hex, no #) and a
 # one-line description. Groups: type (no prefix), area/*, lang/*, priority/*, status/*, then the
 # labels GitHub and contributors already know. Issue templates, Dependabot and the path labeler
 # (.github/labeler.yml) only use names from this list.
@@ -18,7 +18,7 @@
   description: An improvement to an existing feature
 - name: question
   color: d876e3
-  description: A question about using or building DZBuild POS
+  description: A question about using or building mizanpos
 - name: documentation
   color: 0075ca
   description: README, user guides, docs/ or code comments

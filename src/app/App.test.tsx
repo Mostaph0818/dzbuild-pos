@@ -300,13 +300,13 @@ describe("App", () => {
   it("tells when the technical logs could not go to the data folder", async () => {
     mockApp({
       app_startup_notices: () => [
-        { kind: "loggingUnavailable", reason: "io_error", fallbackDir: "C:\\Temp\\dzbuild-pos\\logs" },
+        { kind: "loggingUnavailable", reason: "io_error", fallbackDir: "C:\\Temp\\mizanpos\\logs" },
       ],
     });
     render(<App />);
     const notice = await screen.findByRole("alert");
     expect(notice).toHaveTextContent("Les journaux techniques ne peuvent pas être écrits");
-    expect(within(notice).getByText("C:\\Temp\\dzbuild-pos\\logs")).toHaveAttribute("dir", "ltr");
+    expect(within(notice).getByText("C:\\Temp\\mizanpos\\logs")).toHaveAttribute("dir", "ltr");
     expect(notice).toHaveTextContent("Vérifiez l'espace libre sur le disque");
   });
 

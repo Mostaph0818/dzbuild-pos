@@ -12,7 +12,7 @@ a pulled power plug: the tests run a main PC and a till as two data folders on o
   Windows 10 or 11 x64, with an 80 mm receipt printer and a USB scanner. The till is any Windows 10 1809+
   or 11 x64 PC with a receipt printer. Both are cabled to one switch (no Wi-Fi between them for the timed
   lines), on the same subnet. Line 14 needs a second till on the J1900: any third Windows PC.
-- **Build:** `DZBuild POS_0.5.0_x64-setup.exe` (unsigned: SmartScreen asks for "Exécuter quand même"),
+- **Build:** `mizanpos_0.5.0_x64-setup.exe` (unsigned: SmartScreen asks for "Exécuter quand même"),
   installed from the same file on both PCs. Check its SHA-256 against the build record below before
   installing. The installer does not add the firewall rules yet (PLT-008 is M6's NSIS hook): line 1 adds
   them by hand.
@@ -34,7 +34,7 @@ a pulled power plug: the tests run a main PC and a till as two data folders on o
   Network is Réglages › Réseau in French and الإعدادات › الشبكة in Arabic.
 - **Timing:** time each budget with a stopwatch, from the action to the result on the other PC's screen.
   Write the measured value, not only OK. Read the RAM and the CPU (line 14) in the Task Manager's
-  Details tab: add `dzbuild-pos.exe` and all its `msedgewebview2.exe` children.
+  Details tab: add `mizanpos.exe` and all its `msedgewebview2.exe` children.
 - **Secrets:** the capture of line 3 and the searches of lines 3 and 15 handle a pairing code and the
   first characters of a till's token. Never write them into this file, a photo or a ticket; delete the
   capture and `pair.json` once line 3 is done.
@@ -52,7 +52,7 @@ a pulled power plug: the tests run a main PC and a till as two data folders on o
    cashier's PIN made on the main PC.
 3. A wrong code 5 times burns it (the main PC shows a new one only when asked); the same pairing request
    replayed from a capture (`curl` with the saved body) is refused; the till's token is in Windows
-   Credential Manager (`DZBuild POS/lan-till-token`) and nowhere in `%APPDATA%\dev.dzbuild.pos` (search
+   Credential Manager (`mizanpos/lan-till-token`) and nowhere in `%APPDATA%\dev.mizanpos.app` (search
    the folder for the token's first 8 characters).
 4. Online sale on the till: it appears in the main PC's sales history within 2 s; the pill says
    "Connecté"; the main PC's pill counts the till.
@@ -81,11 +81,11 @@ a pulled power plug: the tests run a main PC and a till as two data folders on o
     goes through; it keeps selling offline.
 14. Idle RAM with the main PC serving two tills ≤ 280 MB on the J1900 (spec §2: 250 MB for the app, 30 MB
     for the server); CPU at rest ≤ 2 %.
-15. Logs of both PCs (`%APPDATA%\dev.dzbuild.pos\logs`) contain no token, code, PIN, hash or row image
+15. Logs of both PCs (`%APPDATA%\dev.mizanpos.app\logs`) contain no token, code, PIN, hash or row image
     (search for the token and the code).
 
-Line 1: the card's two lines are `pos_server::firewall::install_commands`: the rules `DZBuild POS LAN`
-(TCP 7345) and `DZBuild POS mDNS` (UDP 5353), Private profile only, for the installed `DZBuild POS.exe`.
+Line 1: the card's two lines are `pos_server::firewall::install_commands`: the rules `mizanpos LAN`
+(TCP 7345) and `mizanpos mDNS` (UDP 5353), Private profile only, for the installed `mizanpos.exe`.
 Run them in a Command Prompt opened as administrator ("Copier" on the card copies each one). If the
 network shows as public, switch it to private in Windows Settings › Network › Properties first. Windows
 may also show its own "Alerte de sécurité Windows" the first time the main PC listens: write down what
@@ -109,8 +109,8 @@ More than 10 tries a minute from one address answer `429`. Use `curl.exe`, not `
 PowerShell 5.1 (`curl` is an alias of `Invoke-WebRequest` there).
 
 Line 3, the token: Credential Manager (Panneau de configuration › Gestionnaire d'identification ›
-Informations d'identification Windows) lists the generic credential `DZBuild POS/lan-till-token` but
-never shows its value. Read only its first 8 characters on the till, with DZBuild POS closed, then
+Informations d'identification Windows) lists the generic credential `mizanpos/lan-till-token` but
+never shows its value. Read only its first 8 characters on the till, with mizanpos closed, then
 search the data folder in both encodings:
 
 ```powershell
@@ -121,12 +121,12 @@ public static extern bool CredRead(string target, int type, int flags, out IntPt
 public static extern void CredFree(IntPtr cred);
 '@
 $p = [IntPtr]::Zero
-if ([Cred.Api]::CredRead('DZBuild POS/lan-till-token', 1, 0, [ref]$p)) {
+if ([Cred.Api]::CredRead('mizanpos/lan-till-token', 1, 0, [ref]$p)) {
   $size = [Runtime.InteropServices.Marshal]::ReadInt32($p, 32)
   $blob = [Runtime.InteropServices.Marshal]::ReadIntPtr($p, 40)
   $first8 = [Runtime.InteropServices.Marshal]::PtrToStringUni($blob, $size / 2).Substring(0, 8)
   [Cred.Api]::CredFree($p)
-  $files = Get-ChildItem "$env:APPDATA\dev.dzbuild.pos" -Recurse -File
+  $files = Get-ChildItem "$env:APPDATA\dev.mizanpos.app" -Recurse -File
   $files | Select-String -SimpleMatch $first8 -List | Select-Object Path
   $files | Select-String -SimpleMatch $first8 -List -Encoding Unicode | Select-Object Path
 } else { "No till token on this PC" }
@@ -161,7 +161,7 @@ sale screen of the main PC, with both tills online and signed in, and the CPU ov
 
 Line 15: on each PC, search the `logs` folder for the 8 characters of line 3, the pairing codes used in
 lines 2, 3 and 11, the owner's PIN and `$argon2id$` (the start of every PIN hash), for example
-`Get-ChildItem "$env:APPDATA\dev.dzbuild.pos\logs" -Recurse -File | Select-String -SimpleMatch
+`Get-ChildItem "$env:APPDATA\dev.mizanpos.app\logs" -Recurse -File | Select-String -SimpleMatch
 '$argon2id$'`. Every search must print nothing.
 
 ## Record
@@ -199,10 +199,10 @@ Write the measured value and OK or KO in each language cell, for example `1.4 s 
 - Build PC: Windows 11 Pro 10.0.26200 x64, WebView2 runtime 154.0.4258.48; rustc 1.98.1, Node 24.15.0,
   pnpm 10.32.1. The gates and the build ran on the tree of the commit that adds this file, branch
   `lane/m5-app` (the M5 app lane). Only this file was edited after the build.
-- Gates, all exit 0 except where noted: `cargo test -p dzbuild-pos lan::tests::the_firewall_lines` (1
+- Gates, all exit 0 except where noted: `cargo test -p mizanpos lan::tests::the_firewall_lines` (1
   passed at once: it pins the firewall lines and the main PC's port together);
   `cargo fmt --all -- --check`; `cargo clippy --workspace --all-targets -- -D warnings`;
-  `cargo test --workspace` (dzbuild-pos 199 passed and 2 ignored, pos-core 1048 passed, 2 failed and 13
+  `cargo test --workspace` (mizanpos 199 passed and 2 ignored, pos-core 1048 passed, 2 failed and 13
   ignored, pos-docs 78 passed and 1 ignored, pos-hw 216 passed and 1 ignored, pos-server 41 passed and 1
   ignored; see the load notes); `write_bindings` then `git diff --exit-code src/bindings.ts` (no
   change); `pnpm exec tsc --noEmit`; `pnpm lint`; `pnpm exec prettier --check .`;
@@ -221,9 +221,9 @@ Write the measured value and OK or KO in each language cell, for example `1.4 s 
     (4) passed, and `scanner.test.tsx` (9) passed in two runs of three: its HW-022 test reads the time
     between the keys of a burst.
 - `pnpm tauri build`: exit 0 (release build 96 min 44 s, 99 min 38 s in all, under the load above). It
-  wrote `target\release\bundle\nsis\DZBuild POS_0.5.0_x64-setup.exe`: unsigned, 9 737 642 bytes
+  wrote `target\release\bundle\nsis\mizanpos_0.5.0_x64-setup.exe`: unsigned, 9 737 642 bytes
   (9.29 MiB), SHA-256 `53119aa5213f48078fc30d164ffbf808a1c60e70cde6c5aa77fdbbcf959ac790`.
-  `dzbuild-pos.exe` reports product version 0.5.0. Vite warns that the main JavaScript chunk is larger
+  `mizanpos.exe` reports product version 0.5.0. Vite warns that the main JavaScript chunk is larger
   than 500 kB (1 086 kB, 290 kB gzip).
 
 ## Automated cover on one PC

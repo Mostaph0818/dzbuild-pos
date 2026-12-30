@@ -357,7 +357,7 @@ Source: LF 2026 full text (JO n° 88 du 31/12/2025) https://www.mfdgi.gov.dz/fil
 - **Art. 82 → CPF art. 64**: IT-held books/documents must be kept **in that electronic form**; data/processing/documentation retained **until the end of the 6th year** after the year concerned.
 - **Art. 109**: articles 58, 74, 81 take effect **1 January 2027**. Extra 30 days of on-site audit for computerised accounting.
 
-**What this means for DZBuild POS (design requirements, by analogy with comparable regimes; the Algerian arrêté will be authoritative):**
+**What this means for mizanpos (design requirements, by analogy with comparable regimes; the Algerian arrêté will be authoritative):**
 - Append-only fiscal journal: every ticket/invoice/credit note/void/Z-close/price change/drawer open stored with sequence number, timestamp, user, and a **hash chain** (each record includes hash of previous) + periodic signed checkpoints; no UPDATE/DELETE of fiscal records (corrections only via credit notes/voids).
 - **Z-close** per day and per register with cumulative grand totals (perpetual totals) that cannot be reset.
 - Secured access (roles, PINs), clock-change detection, audit trail of configuration changes (tax rates, prices).
@@ -566,7 +566,7 @@ Secondary integration reference (MIT, PHP): https://github.com/tkawen/shipping-d
 
 ---
 
-## 15. Derived requirement checklist for the DZBuild POS
+## 15. Derived requirement checklist for the mizanpos
 
 **MUST (legal)**
 1. Company profile: raison sociale / nom-prénom, forme juridique, nature d'activité, capital social, adresse, tél/fax/email, RC (or N° carte AE), NIF, NIS, AI, NIN (natural persons), régime fiscal (IFU / Réel / AE / Simplifié), BL authorisation decision (n°, date), bank/CCP (optional).

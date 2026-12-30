@@ -1,6 +1,6 @@
 # Licences — the owner's guide
 
-DZBuild POS is sold per PC. A licence is a **Trial** (works 7 days from the day you issue it) or
+mizanpos is sold per PC. A licence is a **Trial** (works 7 days from the day you issue it) or
 **Lifetime**. Each licence names one PC by its **device code** (`DZPOS-XXXX-XXXX-XXXX-XXXX`, shown on
 the customer's activation screen) and is signed with **your private key**. The app checks the
 signature offline with the public key built into it: nobody can make a licence without your key,
@@ -12,7 +12,7 @@ the key.
 
 ## Once: the licence key — done
 
-The licence key **`k1` was made on 2026-10-04** in `%USERPROFILE%\DZBuild POS licence key\`, and its
+The licence key **`k1` was made on 2026-10-04** in `%USERPROFILE%\mizanpos licence key\`, and its
 public half is in `crates/pos-license/src/keys.rs` (`PUBLIC_KEYS`, `KEYRING_SHA256`): every release
 accepts the licences it signs. **Never run `keygen` again**, except for a rotation with a
 new id (`--id k2`, § Rotation). The tool refuses an id the release already has (a second, different
@@ -42,12 +42,12 @@ is gone, `dzpos-license issue` prints a warning at each licence (it never reads 
 
 ## Issue a licence from a WhatsApp message
 
-1. The customer installs DZBuild POS. The activation screen shows the PC's code and a QR code; the
+1. The customer installs mizanpos. The activation screen shows the PC's code and a QR code; the
    QR opens a WhatsApp chat with you holding the code (when your number is in `src-tauri/license.toml`).
 2. Copy the code from the message. Then:
 
 ```powershell
-$env:DZPOS_LICENSE_KEYS = "E:\DZBuild POS licence key"
+$env:DZPOS_LICENSE_KEYS = "E:\mizanpos licence key"
 dzpos-license issue --device DZPOS-XXXX-XXXX-XXXX-XXXX --kind trial --customer "Supérette El Amel" --phone "0550 12 34 56"
 dzpos-license issue --device DZPOS-XXXX-XXXX-XXXX-XXXX --kind lifetime --customer "Supérette El Amel"
 ```
@@ -116,7 +116,7 @@ release. Licences signed by a removed key are refused (`license_invalid`).
 ## Limits
 
 A licence check inside a program the customer runs on their own PC can be delayed, not made
-impossible. What DZBuild POS does: the signature makes a keygen impossible without your private key;
+impossible. What mizanpos does: the signature makes a keygen impossible without your private key;
 the check runs in Rust, not in the screens; the public keys are checked against a digest at every
 start; the licence is kept in three places (the shop database, the Windows Credential Manager, a file
 under `%LOCALAPPDATA%`) sealed with the PC's identity, and an edited copy is reported (journaled

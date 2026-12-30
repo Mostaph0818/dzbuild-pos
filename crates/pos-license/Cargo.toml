@@ -1,6 +1,6 @@
 [package]
 name = "pos-license"
-description = "DZBuild POS licences: this PC's device code, Ed25519-signed keys verified offline, the three licence stores."
+description = "mizanpos licences: this PC's device code, Ed25519-signed keys verified offline, the three licence stores."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

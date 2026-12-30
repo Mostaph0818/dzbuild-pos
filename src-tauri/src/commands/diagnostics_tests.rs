@@ -24,7 +24,7 @@ fn the_exported_zip_names_its_sections_and_holds_no_customer() {
         .unwrap();
     std::fs::create_dir_all(&paths.logs_dir).unwrap();
     std::fs::write(
-        std::path::Path::new(&paths.logs_dir).join("dzbuild-pos.2026-09-28.log"),
+        std::path::Path::new(&paths.logs_dir).join("mizanpos.2026-09-28.log"),
         "INFO sale for Karim Benali 0550123456\n",
     )
     .unwrap();
@@ -75,7 +75,7 @@ fn the_last_crash_is_read_from_crash_log_and_masked() {
     assert_eq!(crash_dump_count(&dir.path().join("none")), 0);
     std::fs::create_dir_all(dir.path().join("dumps")).unwrap();
     std::fs::write(
-        dir.path().join("dumps").join("dzbuild-pos.exe.4120.dmp"),
+        dir.path().join("dumps").join("mizanpos.exe.4120.dmp"),
         b"MDMP",
     )
     .unwrap();
@@ -154,7 +154,7 @@ fn the_zip_carries_no_secret_and_no_database() {
     let logs = std::path::Path::new(&paths.logs_dir);
     std::fs::create_dir_all(logs).unwrap();
     std::fs::write(
-        logs.join("dzbuild-pos.2026-09-29.log"),
+        logs.join("mizanpos.2026-09-29.log"),
         format!(
             "INFO sign-in pin=2580 hash {pin_hash}\nINFO joining code=482913\n\
              WARN Authorization: Bearer at_SECRET_ACCESS\nINFO refresh_token=rt_SECRET\n"

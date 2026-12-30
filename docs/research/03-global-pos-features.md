@@ -1,8 +1,8 @@
 # 03 — Global POS Feature Taxonomy (benchmark of the best POS systems worldwide)
 
-> **Project:** DZBuild POS — a free, offline-first, installable Windows desktop POS + "gestion commerciale / gestion de stock" for the Algerian market, optionally linked to a DZBuild (dzbuild.dev) account via OAuth.
-> **Document purpose:** a complete, hierarchical catalog of every feature that leading POS products ship, so the DZBuild POS scope misses nothing. Each feature is tagged with the products that have it, whether it is **table-stakes** or a **differentiator**, and a suggested release slot for DZBuild POS.
-> **Research date:** 2026-09-28. **Author:** DZBuild POS team (global benchmark track).
+> **Project:** mizanpos — a free, offline-first, installable Windows desktop POS + "gestion commerciale / gestion de stock" for the Algerian market, optionally linked to a DZBuild (dzbuild.dev) account via OAuth.
+> **Document purpose:** a complete, hierarchical catalog of every feature that leading POS products ship, so the mizanpos scope misses nothing. Each feature is tagged with the products that have it, whether it is **table-stakes** or a **differentiator**, and a suggested release slot for mizanpos.
+> **Research date:** 2026-09-28. **Author:** mizanpos team (global benchmark track).
 > **Companion docs:** 01/02 (Algerian market and local competitors), 04+ (stack and architecture). Algeria-specific legal points in this file are marked "confirm in DZ docs". This file does not verify them.
 
 ---
@@ -25,7 +25,7 @@
 | **CL** | Clover (Fiserv) | Cloud + proprietary hardware | Hardware + subscription | App-market model, gift cards, employee scheduling |
 | **EN** | ERPNext / Frappe POS | Browser, self-hostable, offline apps exist | GPL-3 (open source) | Open ERP POS: POS Profile, opening/closing entries, FIFO/Moving-average |
 | **DT** | Dolibarr TakePOS | Browser (PHP), self-hosted | GPL-3 | French-speaking open ERP. Widely used in the Maghreb. Good "gestion commerciale" reference. |
-| **UC** | uniCenta oPOS | **Desktop Java app** (Win/Linux/Mac), local DB | GPL-3 | Offline desktop POS, the closest architecture to DZBuild POS |
+| **UC** | uniCenta oPOS | **Desktop Java app** (Win/Linux/Mac), local DB | GPL-3 | Offline desktop POS, the closest architecture to mizanpos |
 | **CH** | Chromis POS | **Desktop Java** (Openbravo POS fork) | GPL | Offline desktop POS with GS1 weight/price barcodes and a kitchen screen |
 | **FL** | Floreant POS | **Desktop Java**, embedded DB | Open source | Offline restaurant POS (30,000 restaurants claimed) |
 | **SB** | SambaPOS v5 | **Windows desktop (.NET)** + SQL Server Express | Freemium/commercial | Windows restaurant POS with a rules and automation engine |
@@ -50,7 +50,7 @@
 | **TS** | *Table-stakes.* Users expect it. Its absence blocks adoption. |
 | **DF** | *Differentiator.* Present only in the better or premium products. Wins users. |
 | **AD** | *Advanced / niche.* Useful for specific verticals or bigger merchants. |
-| **M** | Recommended for DZBuild POS **MVP** (first public release) |
+| **M** | Recommended for mizanpos **MVP** (first public release) |
 | **V1** | Recommended for the first major update after MVP |
 | **V2** | Later roadmap |
 | **opt** | Optional / plugin / only if demand appears |
@@ -175,7 +175,7 @@
    - Square supports XLSX/CSV, 30,000 items per file, modify vs replace, and **undo import** (S15).
    - Loyverse exports items, customers, and receipts (S35).
    - uniCenta and Chromis import categories and products from CSV (S46, S47).
-   - DZBuild POS should support import and export for every master-data and transaction entity, in XLSX and CSV, with templates, a validation preview, dry-run, and undo.
+   - mizanpos should support import and export for every master-data and transaction entity, in XLSX and CSV, with templates, a validation preview, dry-run, and undo.
 6. **2025–2026 trend features:**
    - AI assistants and voice commands (Square AI tools, S18; Lightspeed AI, S29; Epos Now AI pricing, S55)
    - demand forecasting (SH, LS-R, OD 19 forecast-based purchasing)
@@ -184,12 +184,12 @@
    - delivery-aggregator integrations (OD UrbanPiper/GrabFood, EP)
    - WhatsApp notifications (OD 19, ZO)
 
-   For DZBuild POS, the realistic trend features are offline AI-lite (reorder suggestions, anomaly flags), WhatsApp share of receipts and debt statements, and QR ordering on the LAN.
+   For mizanpos, the realistic trend features are offline AI-lite (reorder suggestions, anomaly flags), WhatsApp share of receipts and debt statements, and QR ordering on the LAN.
 
 ---
 ## 3. The feature catalog
 
-Column legend: **ID** | **Feature** | **Seen in** (product codes; † means unverified, — means best practice) | **Tier** (TS/DF/AD) | **DZ** (recommended DZBuild POS release: M / V1 / V2 / opt / n/a) | **Notes**
+Column legend: **ID** | **Feature** | **Seen in** (product codes; † means unverified, — means best practice) | **Tier** (TS/DF/AD) | **DZ** (recommended mizanpos release: M / V1 / V2 / opt / n/a) | **Notes**
 
 ---
 
@@ -1016,7 +1016,7 @@ Column legend: **ID** | **Feature** | **Seen in** (product codes; † means unve
 
 ## 4. Market gaps and pain points found (what to beat)
 
-| # | Gap observed | Evidence | DZBuild POS answer |
+| # | Gap observed | Evidence | mizanpos answer |
 |---|---|---|---|
 | G1 | Free tiers paywall inventory depth (POs, transfers, counts, production, labels), employee management and sales history | LV: Advanced Inventory $25/store/mo, Employee $5/employee/mo, unlimited history $5/store/mo (S32). SQ: POs, vendors, COGS in Plus; transfers and cross-location returns in Premium (S11). SH: exchanges, staff roles, counts in POS Pro (S21) | Everything free, with no tiers |
 | G2 | Offline is partial in cloud POS | LV: no stock or negative-stock alerts offline (S33). SQ: no gift cards, loyalty or close-of-day offline, plus expiry windows (S14). TO: limited offline (S36) | A local DB as the single source of truth; the cloud is optional |

@@ -1,4 +1,4 @@
-//! DZBuild POS hardware layer: ESC/POS receipts in text mode or as an Arabic raster, drivers,
+//! mizanpos hardware layer: ESC/POS receipts in text mode or as an Arabic raster, drivers,
 //! discovery and the cash drawer (spec §9.1). Labels (TSPL/ZPL), scales, pole displays and serial
 //! scanners since M4 (spec §9.3).
 

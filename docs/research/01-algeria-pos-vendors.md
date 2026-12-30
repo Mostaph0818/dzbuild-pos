@@ -1055,7 +1055,7 @@ Vendors that offer each feature are in brackets.
 
 ---
 
-## 12. Gaps and opportunities for the free DZBuild POS
+## 12. Gaps and opportunities for the free mizanpos
 
 1. **No product is free, complete, offline, in Arabic right-to-left and multi-PC at once.** Crescendo Free is single-PC, French-only and needs an activation key. Almawarid's free plan is cloud-only and capped at 3 invoices a month. Klick's free edition is undocumented.
    - DZBuild can own "free forever, all features, no activation key".

@@ -1,6 +1,6 @@
 [[permission]]
 identifier = "pos-commands"
-description = "Every DZBuild POS command. Business authorisation is checked in Rust against the logged-in session."
+description = "Every mizanpos command. Business authorisation is checked in Rust against the logged-in session."
 commands.allow = [
   "app_ping",
   "app_info",

@@ -1,6 +1,6 @@
 [package]
-name = "dzbuild-pos"
-description = "DZBuild POS: free, offline-first point of sale for Algerian shops"
+name = "mizanpos"
+description = "mizanpos: free, offline-first point of sale for Algerian shops"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -11,7 +11,7 @@ homepage.workspace = true
 publish.workspace = true
 
 [lib]
-name = "dzbuild_pos_lib"
+name = "mizanpos_lib"
 
 [build-dependencies]
 tauri-build = { version = "2.7.0", features = [] }
@@ -60,7 +60,7 @@ tracing-appender = "0.2.5"
 tracing-subscriber = { version = "0.3.23", features = ["fmt"] }
 # The fiscal archive's `summary.pdf` is written by WebView2 into a temporary folder first.
 tempfile.workspace = true
-# The DZBuild link's public client values, bundled as `dzbuild.toml` (`cloud::bundled_config`).
+# The DZBuild link's public client values, bundled as `cloud.toml` (`cloud::bundled_config`).
 toml.workspace = true
 # Removable drives and free space (`disks.rs`): the second copy, USB sticks, the fatal screen.
 sysinfo = { version = "0.39.6", default-features = false, features = ["system", "disk"] }

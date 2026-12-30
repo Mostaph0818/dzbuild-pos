@@ -1,12 +1,12 @@
 # M7 DZBuild link — staging checklist
 
-Run on a clean Windows 11 PC with the current DZBuild POS build, against DZBuild staging (`dzbuild.toml` pointed at staging for this run only; never commit it). Tick each line; note the request id DZBuild returns for any failure.
+Run on a clean Windows 11 PC with the current mizanpos build, against DZBuild staging (`cloud.toml` pointed at staging for this run only; never commit it). Tick each line; note the request id DZBuild returns for any failure.
 
 ## Link
 - [ ] Settings › DZBuild › Lier la boutique opens Edge on dzbuild.com (not a window of the app); sign in with 2FA; the consent lists the scopes in plain words; the page after the redirect says "Connexion réussie" in the till's language.
 - [ ] An account with two stores shows the store choice; the chosen store's name appears in Settings.
 - [ ] Lier avec un téléphone: the code and the QR appear; approving on a phone links within 10 s; a wrong code on the phone is refused by DZBuild.
-- [ ] Windows Credential Manager › Informations d'identification Windows lists `DZBuild POS/dzbuild-refresh/<id>`; `pos.db`, the logs folder and a fresh backup contain no `rt_`/`at_` token (search the files).
+- [ ] Windows Credential Manager › Informations d'identification Windows lists `mizanpos/dzbuild-refresh/<id>`; `pos.db`, the logs folder and a fresh backup contain no `rt_`/`at_` token (search the files).
 - [ ] DZBuild's connected devices page lists this till with its name and version.
 
 ## Sync

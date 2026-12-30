@@ -14,7 +14,7 @@ test("stable versions go to both channels, prereleases to beta only", () => {
 });
 
 test("the manifest refuses a signature without the version", () => {
-  checkSignature(sig("timestamp:1790593200\tfile:DZBuild POS_0.6.0_x64-setup.exe\tversion:0.6.0"), "0.6.0");
+  checkSignature(sig("timestamp:1790593200\tfile:mizanpos_0.6.0_x64-setup.exe\tversion:0.6.0"), "0.6.0");
   assert.throws(
     () => checkSignature(sig("timestamp:1790593200\tfile:x.exe"), "0.6.0"),
     /does not carry version:0\.6\.0/,
@@ -66,14 +66,14 @@ test("each arch gets its own entries, url and signature (1.0.0, 32-bit)", () => 
     version: "1.0.0",
     setups: {
       x64: {
-        sig: sig("timestamp:1\tfile:DZBuild POS_1.0.0_x64-setup.exe\tversion:1.0.0"),
-        url: "https://dzbuild.com/pos/download/1.0.0/DZBuildPOS-1.0.0-setup.exe",
+        sig: sig("timestamp:1\tfile:mizanpos_1.0.0_x64-setup.exe\tversion:1.0.0"),
+        url: "https://dzbuild.com/pos/download/1.0.0/mizanpos-1.0.0-setup.exe",
         sha256: "ab".repeat(32),
         size: 11,
       },
       x86: {
-        sig: sig("timestamp:1\tfile:DZBuild POS_1.0.0_x86-setup.exe\tversion:1.0.0"),
-        url: "https://dzbuild.com/pos/download/1.0.0/DZBuildPOS-1.0.0-x86-setup.exe",
+        sig: sig("timestamp:1\tfile:mizanpos_1.0.0_x86-setup.exe\tversion:1.0.0"),
+        url: "https://dzbuild.com/pos/download/1.0.0/mizanpos-1.0.0-x86-setup.exe",
         sha256: "cd".repeat(32),
         size: 10,
       },
@@ -86,11 +86,11 @@ test("each arch gets its own entries, url and signature (1.0.0, 32-bit)", () => 
     "windows-x86_64-nsis",
   ]);
   for (const key of ["windows-x86_64", "windows-x86_64-nsis"]) {
-    assert.match(manifest.platforms[key].url, /DZBuildPOS-1\.0\.0-setup\.exe$/);
+    assert.match(manifest.platforms[key].url, /mizanpos-1\.0\.0-setup\.exe$/);
     assert.equal(manifest.platforms[key].sha256, "ab".repeat(32));
   }
   for (const key of ["windows-i686", "windows-i686-nsis"]) {
-    assert.match(manifest.platforms[key].url, /DZBuildPOS-1\.0\.0-x86-setup\.exe$/);
+    assert.match(manifest.platforms[key].url, /mizanpos-1\.0\.0-x86-setup\.exe$/);
     assert.equal(manifest.platforms[key].sha256, "cd".repeat(32));
     assert.equal(manifest.platforms[key].size, 10);
   }
@@ -105,7 +105,7 @@ test("each arch gets its own entries, url and signature (1.0.0, 32-bit)", () => 
     setups: {
       x86: {
         sig: sig("timestamp:1\tversion:1.0.0"),
-        url: "https://dzbuild.com/pos/download/1.0.0/DZBuildPOS-1.0.0-x86-setup.exe",
+        url: "https://dzbuild.com/pos/download/1.0.0/mizanpos-1.0.0-x86-setup.exe",
         sha256: "cd".repeat(32),
         size: 10,
       },
@@ -141,7 +141,7 @@ test("a rollout the app cannot read as a whole percentage is refused, not widene
 function x64Setup() {
   return {
     sig: sig("timestamp:1\tversion:0.6.0"),
-    url: "https://dzbuild.com/pos/download/0.6.0/DZBuildPOS-0.6.0-setup.exe",
+    url: "https://dzbuild.com/pos/download/0.6.0/mizanpos-0.6.0-setup.exe",
     sha256: "ab".repeat(32),
     size: 1,
   };

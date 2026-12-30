@@ -197,8 +197,8 @@ describe("data settings", () => {
   it("exports the data and backup files, imports a backup file and links to the imports", async () => {
     const calls = mockCommands({
       auth_session: () => ownerSession,
-      data_export_all: () => ({ path: "C:\\Users\\caisse\\dzbuild-pos-data-2026-09-30.zip", rows: 1_250 }),
-      backup_export_file: () => "E:\\dzbuild-pos-2026-09-30.dzpos",
+      data_export_all: () => ({ path: "C:\\Users\\caisse\\mizanpos-data-2026-09-30.zip", rows: 1_250 }),
+      backup_export_file: () => "E:\\mizanpos-2026-09-30.dzpos",
       backup_import_file: () => null,
     });
     renderWithProviders(<DataSettings />);

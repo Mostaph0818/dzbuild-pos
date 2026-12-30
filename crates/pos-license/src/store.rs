@@ -55,11 +55,11 @@ impl FileStore {
         FileStore { dir: dir.into() }
     }
 
-    /// `%LOCALAPPDATA%\dev.dzbuild.pos`: this PC's own folder, never the roaming one that holds
+    /// `%LOCALAPPDATA%\dev.mizanpos.app`: this PC's own folder, never the roaming one that holds
     /// `pos.db` and travels with a restore.
     pub fn this_pc() -> Option<FileStore> {
         std::env::var_os("LOCALAPPDATA")
-            .map(|dir| FileStore::new(PathBuf::from(dir).join("dev.dzbuild.pos")))
+            .map(|dir| FileStore::new(PathBuf::from(dir).join("dev.mizanpos.app")))
     }
 
     fn path(&self, account: &str) -> Result<PathBuf, AppError> {
@@ -157,18 +157,18 @@ mod tests {
     #[test]
     fn the_file_store_writes_atomically_and_reads_garbage_as_unreadable() {
         let dir = tempfile::tempdir().unwrap();
-        let store = FileStore::new(dir.path().join("dev.dzbuild.pos"));
+        let store = FileStore::new(dir.path().join("dev.mizanpos.app"));
         assert_eq!(store.get(ACCOUNT).unwrap(), None);
         store.set(ACCOUNT, "{\"v\":1}").unwrap();
         assert_eq!(store.get(ACCOUNT).unwrap().as_deref(), Some("{\"v\":1}"));
         let file = dir
             .path()
-            .join("dev.dzbuild.pos")
+            .join("dev.mizanpos.app")
             .join("dzpos-license.json");
         assert!(file.is_file());
         assert!(
             !dir.path()
-                .join("dev.dzbuild.pos")
+                .join("dev.mizanpos.app")
                 .join("dzpos-license.json.tmp")
                 .exists()
         );

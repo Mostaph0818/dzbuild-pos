@@ -33,7 +33,7 @@ impl Env for Console {
             .map(PathBuf::from)
             .or_else(|| {
                 std::env::var_os("USERPROFILE")
-                    .map(|home| PathBuf::from(home).join("DZBuild POS licence key"))
+                    .map(|home| PathBuf::from(home).join("mizanpos licence key"))
             })
     }
 }

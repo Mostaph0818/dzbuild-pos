@@ -17,7 +17,7 @@
 
 <p align="center">
   <a href="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml"><img src="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
-  <a href="https://github.com/Mostaph0818/dzbuild-pos/releases"><img src="https://img.shields.io/github/v/release/DZBuild-com/dzbuild-pos?label=release&color=2EA043" alt="Release"></a>
+  <a href="https://github.com/Mostaph0818/dzbuild-pos/releases"><img src="https://img.shields.io/github/v/release/Mostaph0818/dzbuild-pos?label=release&color=2EA043" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue" alt="GPL-3.0-or-later"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6" alt="Windows 10 | 11">
   <img src="https://img.shields.io/badge/languages-ar%20%C2%B7%20fr%20%C2%B7%20en-FFC300" alt="العربية، الفرنسية، الإنجليزية">
@@ -33,8 +33,7 @@ mizanpos برنامج لويندوز موجّه للمحلات في الجزائ
 
 ## التحميل
 
-المثبّتات متوفرة على [dzbuild.com/pos](https://dzbuild.com/pos) وفي صفحة
-[GitHub Releases](https://github.com/Mostaph0818/dzbuild-pos/releases).
+المثبّتات متوفرة في صفحة [GitHub Releases](https://github.com/Mostaph0818/dzbuild-pos/releases).
 
 | المثبّت | لمن |
 | --- | --- |
@@ -46,12 +45,11 @@ mizanpos برنامج لويندوز موجّه للمحلات في الجزائ
 
 > [!NOTE]
 > المثبّتات غير موقّعة بعد، لذا قد يعرض ويندوز رسالة «حمى Windows جهاز الكمبيوتر». اضغط
-> **معلومات إضافية** ثم **التشغيل على أي حال** فقط إذا كان الملف من dzbuild.com/pos أو من هذا المستودع
+> **معلومات إضافية** ثم **التشغيل على أي حال** فقط إذا كان الملف من هذا المستودع
 > وتطابقت بصمته SHA-256.
 
 ## لماذا هو مجاني
 
-تطوّر DZBuild هذا البرنامج، وهي أيضًا صاحبة منصة المتاجر الإلكترونية [DZBuild](https://dzbuild.com).
 البرنامج مجاني: دون مفتاح ترخيص، دون اشتراك، دون حساب. كل الخصائص تعمل دون إنترنت.
 
 المحل الذي يبيع أيضًا عبر الإنترنت يمكنه ربط الصندوق بمتجر DZBuild (الكتالوج، المخزون، الطلبيات). هذا
@@ -78,17 +76,17 @@ mizanpos برنامج لويندوز موجّه للمحلات في الجزائ
 
 ## المساهمة
 
-يتولى فريق DZBuild صيانة المشروع. المساهمات في البرمجة والترجمة وتجارب العتاد مرحّب بها: اقرأ
+يتولى Mostaph0818 صيانة المشروع. المساهمات في البرمجة والترجمة وتجارب العتاد مرحّب بها: اقرأ
 [CONTRIBUTING.md](CONTRIBUTING.md) (بالإنجليزية)، واطرح أسئلتك في
 [Discussions](https://github.com/Mostaph0818/dzbuild-pos/discussions). للتبليغ عن ثغرة أمنية اتبع
 [SECURITY.md](SECURITY.md) ولا تفتح تذكرة علنية.
 
 ## الرخصة
 
-برنامج حر تحت رخصة [GNU GPL الإصدار 3 أو أحدث](LICENSE). «DZBuild» و«mizanpos» والشعار علامات
+برنامج حر تحت رخصة [GNU GPL الإصدار 3 أو أحدث](LICENSE). «DZBuild» وشعارها علامات
 تجارية لـ DZBuild غير مشمولة بالرخصة: انظر [TRADEMARKS.md](TRADEMARKS.md).
 
-روابط: [dzbuild.com/pos](https://dzbuild.com/pos) · [المساعدة](https://dzbuild.com/pos/support) ·
-[المدونة](https://blog.dzbuild.com) · [أنشئ متجر DZBuild](https://dzbuild.com/register)
+روابط: [GitHub Releases](https://github.com/Mostaph0818/dzbuild-pos/releases) ·
+[أنشئ متجر DZBuild](https://dzbuild.com/register)
 
 </div>

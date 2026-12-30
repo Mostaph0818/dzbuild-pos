@@ -1,4 +1,4 @@
-# 07 — Technology Stack for DZBuild POS (offline-first Windows desktop POS / gestion commerciale)
+# 07 — Technology Stack for mizanpos (offline-first Windows desktop POS / gestion commerciale)
 
 > Research date: **2026-09-28**. Every version number and platform claim below links to a source.
 > Anything I could not confirm from a source is marked **(unverified)**. Anything that is my own design choice is marked **(design decision)**.
@@ -157,7 +157,7 @@ Pick this only if the team is C#-first.
 ## 4. Architecture (bird's-eye)
 
 ```
-┌──────────────────────────── DZBuild POS.exe (Tauri 2) ─────────────────────────────┐
+┌──────────────────────────── mizanpos.exe (Tauri 2) ─────────────────────────────┐
 │  WebView2 (React 19 UI, fr/ar, RTL)                                                 │
 │   • POS screen, back-office, reports, settings, template designer                   │
 │   • TanStack Query ⇄ typed IPC (tauri-specta)   • Zustand cart   • i18next          │
@@ -233,7 +233,7 @@ From the [SQLite pragma docs](https://sqlite.org/pragma.html) and the [WAL docs]
   - Daily (keep 30), monthly (keep 12)
   - Before every update or migration
 - **Targets:**
-  1. Local `%LOCALAPPDATA%\DZBuild POS\backups`
+  1. Local `%LOCALAPPDATA%\mizanpos\backups`
   2. **USB stick:** detect removable drives (Win32 `GetDriveTypeW`) and offer a one-click "Sauvegarder sur clé USB"
   3. **LAN host**, which pulls from the tills
   4. **DZBuild cloud** (optional, when linked): client-side encrypted (`age` or AES-GCM) before upload
@@ -436,8 +436,8 @@ The product is free, so "licensing" is about **integrity, trust and account link
 ### 13.1 Installer
 - **NSIS** `-setup.exe` (Tauri). It supports `installMode` (perUser/perMachine/both), `languages` (French, Arabic, English), `NSIS_HOOK_PREINSTALL`/`POSTINSTALL` hooks, a custom template, and `minimumWebview2Version` ([Tauri Windows installer](https://v2.tauri.app/distribute/windows-installer/)).
 - **Two artifacts (design decision):**
-  1. `DZBuildPOS-x.y.z-setup.exe` with `embedBootstrapper` (~+1.8 MB). WebView2 is present on Windows 11 and on *"the vast majority of Windows 10 devices"*, but not all ([Microsoft: evergreen vs fixed](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/evergreen-vs-fixed-version), [distribution](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution)).
-  2. `DZBuildPOS-x.y.z-offline-setup.exe` with **`offlineInstaller`** (~127 MB), for shops with no internet and for USB distribution by resellers.
+  1. `mizanpos-x.y.z-setup.exe` with `embedBootstrapper` (~+1.8 MB). WebView2 is present on Windows 11 and on *"the vast majority of Windows 10 devices"*, but not all ([Microsoft: evergreen vs fixed](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/evergreen-vs-fixed-version), [distribution](https://learn.microsoft.com/en-us/microsoft-edge/webview2/concepts/distribution)).
+  2. `mizanpos-x.y.z-offline-setup.exe` with **`offlineInstaller`** (~127 MB), for shops with no internet and for USB distribution by resellers.
 - **Install scope:** perMachine by default, because the firewall rule and multi-user shop PCs need it. Offer perUser as a fallback **(design decision)**.
 - **Silent install** with `/S` (needed by the Microsoft Store and by resellers) ([Tauri MS Store](https://v2.tauri.app/distribute/microsoft-store/)).
 
@@ -512,7 +512,7 @@ The product is free, so "licensing" is about **integrity, trust and account link
 ## 17. Windows service vs desktop app
 
 - **Default:** the **app itself** hosts the LAN server when in *host* role. It lives in the system tray, starts at login through the `autostart` plugin, and closing the window minimises it to the tray. The single-instance plugin prevents duplicates.
-- **Optional later:** a **Windows service** "DZBuild POS Server" using the `windows-service` crate, for back-office PCs where nobody logs in. It would reuse `pos-server` + `pos-core` unchanged, and its data would move to `%ProgramData%` **(design decision)**.
+- **Optional later:** a **Windows service** "mizanpos Server" using the `windows-service` crate, for back-office PCs where nobody logs in. It would reuse `pos-server` + `pos-core` unchanged, and its data would move to `%ProgramData%` **(design decision)**.
 - Printing stays in the user session (spooler access and fonts). Services should not print A4 through a webview.
 
 ---

@@ -277,7 +277,7 @@ The merchant's **Open** button redirects to the app's https launch URL with `dz_
 
 ([security](https://dzbuild.dev/security.md))
 
-**POS use:** the launch URL can be a small https page that tries the `dzbuild-pos://open?store_id=…` deep link and otherwise offers the installer download.
+**POS use:** the launch URL can be a small https page that tries the `mizanpos://open?store_id=…` deep link and otherwise offers the installer download.
 
 #### 3.1.8 WhatsApp API
 
@@ -495,7 +495,7 @@ Because the POS is a **DZBuild first-party product**, DZBuild can extend its own
 1. **Publish RFC 8414 metadata** at `https://dzbuild.com/.well-known/oauth-authorization-server`.
 2. **Register the POS as a public client** (`token_endpoint_auth_method: none`) with:
    - redirect URIs `http://127.0.0.1/oauth/callback` and `http://[::1]/oauth/callback`, with **any port accepted** at request time per RFC 8252 §7.3;
-   - optionally `dzbuild-pos:/oauth/callback` (private-use URI scheme, RFC 8252 §7.1, reverse-domain form `dev.dzbuild.pos:/oauth/callback`).
+   - optionally `mizanpos:/oauth/callback` (private-use URI scheme, RFC 8252 §7.1, reverse-domain form `dev.mizanpos.app:/oauth/callback`).
    - **Loopback is preferred on Windows**, because any app can register a custom scheme there.
 3. **Require PKCE S256** and drop `plain`, per the OAuth 2.1 draft and RFC 9700.
 4. **Issue short-lived access tokens** (JWT, 10–15 min) and **rotating refresh tokens** with reuse detection. The idle timeout should be 30 days and the absolute lifetime 180 days, so a shop that is offline for weeks re-links easily.
@@ -535,7 +535,7 @@ sequenceDiagram
   - Answer with a static, localized page: "Connexion réussie — vous pouvez fermer cet onglet" / "تم الربط بنجاح".
 - **Validation:** check `state` in constant time. If the server sends `iss` (RFC 9207), check it too. With `openid`, validate the ID token signature against the JWKS, plus `aud`, `nonce` and `exp`.
 - **Token storage on Windows:**
-  - Store the **refresh token only** in **Windows Credential Manager** (generic credential, target `DZBuild POS/<account sub>/<device id>`, persistence `LOCAL_MACHINE` or enterprise per policy).
+  - Store the **refresh token only** in **Windows Credential Manager** (generic credential, target `mizanpos/<account sub>/<device id>`, persistence `LOCAL_MACHINE` or enterprise per policy).
   - Rust: the `keyring` crate uses Credential Manager on Windows. Electron: `safeStorage` (DPAPI) plus a file.
   - Credential Manager blobs have a size limit (`CRED_MAX_CREDENTIAL_BLOB_SIZE`, 5×512 bytes; the limit is from memory, so verify it in the Win32 docs). Keep refresh tokens **opaque and short**. If a token is larger, encrypt it with DPAPI in `%LOCALAPPDATA%` and keep only the key reference in Credential Manager.
   - Keep **access tokens in memory only**. Never write any token to the SQLite DB, logs, crash dumps or exports and backups.
@@ -555,7 +555,7 @@ sequenceDiagram
 - **HTTP client:**
   - Native HTTP only, because of CORS (§3.1.5).
   - Use TLS 1.2+ with the OS trust store. Certificate pinning is optional; if used, pin the public key with a backup pin, and don't pin a leaf certificate.
-  - Send a `User-Agent: DZBuildPOS/<version> (Windows <build>)` header and an `X-Request-Id`.
+  - Send a `User-Agent: mizanpos/<version> (Windows <build>)` header and an `X-Request-Id`.
 - **Clock:** POS PCs often have wrong clocks, which breaks JWT `exp` checks and webhook windows. Use the server `Date` header or the `GET /v1/ping` `time` field to compute a skew and apply it.
 - **Idempotency keys:**
   - Derive them deterministically from local immutable ids, for example `pos:{device_id}:{outbox_id}` (at most 64 characters of `[A-Za-z0-9_:.-]`).
@@ -622,7 +622,7 @@ The POS must read the store's deduction mode (confirmation vs arrival, G10). Unt
 
 - **The POS itself:** free, with no plan requirement (`min_plan=free`). Install tokens work on every plan ([concepts](https://dzbuild.dev/concepts.md)).
 - **Plan limits still apply** to what the store accepts: 300 active products on Pro, and landing pages and WhatsApp credits are paid.
-- **Growth loop:** POS users without DZBuild see a "Créez votre boutique en ligne" call to action that opens the register page with UTM `utm_source=dzbuild-pos`.
+- **Growth loop:** POS users without DZBuild see a "Créez votre boutique en ligne" call to action that opens the register page with UTM `utm_source=mizanpos`.
 - **Attribution:** once linked, the POS could send identity-less usage events through `POST /v1/events` with a public key, but only with explicit opt-in consent ([public-key/events](https://dzbuild.com/api-docs/public-key/events)).
 
 ---
@@ -813,7 +813,7 @@ Delivery to desktops goes through `GET /v1/events?cursor=` (long-poll) or SSE. S
 ## 8. Open questions for the DZBuild team
 
 1. **Track A or Track B first?** Track A (broker) works with today's platform. Track B (first-party public client plus refresh tokens) is cleaner and is recommended as the end state. The MCP server suggests most of Track B's building blocks already exist.
-2. **Can the POS be listed as a first-party app despite the "must not contain 'dzbuild'" naming rule?** Suggested names: "DZBuild Caisse" / "DZBuild POS" / "كاشير DZBuild".
+2. **Can the POS be listed as a first-party app despite the "must not contain 'dzbuild'" naming rule?** Suggested names: "DZBuild Caisse" / "mizanpos" / "كاشير DZBuild".
 3. **Should in-store sales be sent to DZBuild at all (G7)?** It would enable one dashboard, but it means building `/v1/pos/sales`.
 4. **Should POS publishing respect plan caps silently (push as `draft`) or up-sell?**
 5. **Should the stock-deduction mode, timezone and plan limits be exposed on `GET /v1/store`?** This is cheap to add and removes guesswork.

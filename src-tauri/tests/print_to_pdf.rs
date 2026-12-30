@@ -1,9 +1,9 @@
 //! One real WebView2 `PrintToPdf` (Windows with the WebView2 runtime, a desktop session):
-//! `cargo test -p dzbuild-pos --test print_to_pdf -- --ignored`. Ignored in CI, run by Task 25.
+//! `cargo test -p mizanpos --test print_to_pdf -- --ignored`. Ignored in CI, run by Task 25.
 #![cfg(windows)]
 
-use dzbuild_pos_lib::print_host::PageSetup;
-use dzbuild_pos_lib::webview_print::print_to_pdf;
+use mizanpos_lib::print_host::PageSetup;
+use mizanpos_lib::webview_print::print_to_pdf;
 use std::sync::mpsc;
 use std::time::Duration;
 use tauri::{WebviewUrl, WebviewWindowBuilder};

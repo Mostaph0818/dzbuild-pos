@@ -135,7 +135,7 @@ fn bindings_are_up_to_date() {
     let (core, packs) = generated_files();
     assert!(
         committed("src/bindings.ts") == core && committed("src/bindings-packs.ts") == packs,
-        "src/bindings.ts or src/bindings-packs.ts is stale: run `cargo test -p dzbuild-pos write_bindings -- --ignored`"
+        "src/bindings.ts or src/bindings-packs.ts is stale: run `cargo test -p mizanpos write_bindings -- --ignored`"
     );
 }
 
@@ -441,7 +441,7 @@ fn the_customer_display_capability_allows_two_commands_and_listening_only() {
 
 #[test]
 fn the_bundled_config_carries_no_secret() {
-    let text = std::fs::read_to_string(repo_file("src-tauri/dzbuild.toml")).unwrap();
+    let text = std::fs::read_to_string(repo_file("src-tauri/cloud.toml")).unwrap();
     let lower = text.to_lowercase();
     for needle in [
         "dzas_", "dzpk_", "secret", "api_key", "apikey", "password", "token",
@@ -451,7 +451,7 @@ fn the_bundled_config_carries_no_secret() {
             .filter(|l| !l.trim_start().starts_with('#'))
             .filter(|l| l.contains(needle))
             .count();
-        assert_eq!(hits, 0, "{needle} in dzbuild.toml");
+        assert_eq!(hits, 0, "{needle} in cloud.toml");
     }
     let config = crate::cloud::bundled_config().unwrap();
     assert_eq!(config.client_id, pos_core::cloud::config::PUBLIC_CLIENT_ID);

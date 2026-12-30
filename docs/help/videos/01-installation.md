@@ -1,8 +1,8 @@
-# 01 — Installer DZBuild POS
+# 01 — Installer mizanpos
 
-Durée : 2 min. Objectif : installer, passer SmartScreen, finir l'assistant. Préparer : un PC Windows 10 propre, l'installateur (`DZBuildPOS-<v>-setup.exe`, ou `-offline-setup.exe` sur clé USB), l'imprimante branchée.
+Durée : 2 min. Objectif : installer, passer SmartScreen, finir l'assistant. Préparer : un PC Windows 10 propre, l'installateur (`mizanpos-<v>-setup.exe`, ou `-offline-setup.exe` sur clé USB), l'imprimante branchée.
 
-1. **À l'écran :** le fichier d'installation dans Téléchargements. **Voix :** السلام عليكم. في هاد الفيديو نوريوكم كيفاش تسطالي DZBuild POS، البرنامج المجاني تاع الكاسة. عندك جوج أنواع: واحد صغير يحتاج الأنترنت، وواحد كبير "offline" تحطو في لا كلي USB وتسطالي بلا أنترنت.
+1. **À l'écran :** le fichier d'installation dans Téléchargements. **Voix :** السلام عليكم. في هاد الفيديو نوريوكم كيفاش تسطالي mizanpos، البرنامج المجاني تاع الكاسة. عندك جوج أنواع: واحد صغير يحتاج الأنترنت، وواحد كبير "offline" تحطو في لا كلي USB وتسطالي بلا أنترنت.
 2. **À l'écran :** double-clic, fenêtre SmartScreen « Informations complémentaires ». **Voix :** إذا طلعتلك هاد الرسالة الزرقة تاع ويندوز، ما تخافش: تكليكي على "Informations complémentaires"، تشوف بلي الناشر هو DZBuild، ومبعد "Exécuter quand même".
 3. **À l'écran :** choix de la langue de l'installateur, puis la barre de progression. **Voix :** تختار اللغة، تقبل صلاحيات المدير، ويسطالي وحدو. إذا ما كانش WebView2 في البيسي، البرنامج يسطاليه وحدو.
 4. **À l'écran :** premier écran de l'assistant (langues, boutique de démonstration, visite). **Voix :** أول مرة يحلّ، يسقسيك على اللغة: العربية، الفرنسية ولا الإنجليزية. تقدر تجرب بمحل تجريبي قبل ما تبدا، ولا تتفرج في الجولة تاع دقيقتين.

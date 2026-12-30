@@ -1,4 +1,4 @@
-//! Per-PC hardware settings in `%APPDATA%\dev.dzbuild.pos\hardware.json` (printers belong to the
+//! Per-PC hardware settings in `%APPDATA%\dev.mizanpos.app\hardware.json` (printers belong to the
 //! PC, not to the shop database): receipt printers, receipt options, scanners; since version 2
 //! (M4) label printers, the scale, the customer displays and the drawer adapter; the A4/A5
 //! document printers per kind (M3, `documents`); since version 3 (M8) the kitchen printers per

@@ -24,7 +24,7 @@ A KO line opens an issue, with an automated regression test where one is possibl
 | 9 | Return with the ticket barcode (F8, scan the receipt), then an exchange | Exact refund shown before confirming, manager PIN asked, BR number printed; the exchange charges only the difference |
 | 10 | Close the till with a count 1 000 DA short | Forced recount, then manager PIN; the Z prints (Z number, per-rate taxes, methods, variance) and a backup appears in Réglages › Sauvegardes |
 | 11 | 1024×768 and 1366×768, light and dark themes, Arabic UI | No horizontal scroll; the cart, totals and "Encaisser" stay visible; RTL mirrors the layout, amounts and barcodes stay LTR |
-| 12 | Kill `dzbuild-pos.exe` in the Task Manager right after "Valider", restart | The ticket is either fully there (numbered, in the history, stock moved) or absent; the numbering has no gap; the journal verifies |
+| 12 | Kill `mizanpos.exe` in the Task Manager right after "Valider", restart | The ticket is either fully there (numbered, in the history, stock moved) or absent; the numbering has no gap; the journal verifies |
 
 ## Record
 

@@ -1,4 +1,4 @@
-# 00 — DZBuild POS: Master Research Report
+# 00 — mizanpos: Master Research Report
 
 > **Product:** a free, offline-first, installable Windows POS plus gestion commerciale / gestion de stock for Algerian shops, offered by DZBuild (dzbuild.dev) and optionally linked to a DZBuild account through OAuth.
 > **Date:** 2026-09-28 (updated the same day after report 01 was recovered). **Role of this file:** synthesis of research files 01–09, for the product owner and the build team.
@@ -34,7 +34,7 @@
    - **Almawarid's free plan** is cloud-bound: 3 invoices a month, no PDF.
    - **Dipposoft** has a free version with undocumented limits.
 
-   No product is at once free, complete, offline, multi-PC and in Arabic RTL, French and English. DZBuild POS wins only if it is **free, complete, compliant and trilingual** at the same time.
+   No product is at once free, complete, offline, multi-PC and in Arabic RTL, French and English. mizanpos wins only if it is **free, complete, compliant and trilingual** at the same time.
 3. **No product covers every vertical.** Pharmacy, restaurant, auto-parts, optician and instalment tools each serve one trade; general tools (BNsoft, KERS, AlgoStock) are shallow on restaurants, scales and instalments. Buyers ask for "commercial management + repairs in one" on three separate listings, and for jewellery, packaging and instalment support (01 §8). Real gaps: scale PLU push and live weight reading, carcass yield for butchers, school-list packs for librairies, jewellery compliance, gyms, small wholesalers with delivery rounds (02 §8, 09 §4). A modular app with **vertical packs** is unmatched.
 4. **The "Algerian way" of running a shop is well defined.** Kridi ledger with versements and opening balances from the paper notebook; at least four price levels (détail, demi-gros, gros, revendeur); held tickets; expenses from the till and "net profit after expenses"; **Zakat** (official nisab 1447 AH: 2,295,000 DA); flexy top-ups; phone repairs; expiry lists; label printing; Arabic RTL + French interface (a few products already add English: AlgoStock, MekaStore, DS Software, FlamePOS, Factor Facile); 58/80 mm tickets and A4/A5 invoices; BL → facture; carton/pack/unit selling; several barcodes per product; scale barcodes; supplier debts; cash float and daily close with variance; several tills on a LAN; NIF/NIS/RC/AI, VAT 19/9 % and timbre on documents; Excel import (01 §1 (5), 02 §1, §4; 09 §5.6).
 5. **Law shapes the product more than features do.** Mandatory invoice mentions (décret 05-468), NIF, a ticket for every consumer sale, gapless numbering, TVA 19/9 % with no TVA shown under IFU, the **droit de timbre** algorithm (flat bracket, not progressive, minimum 5 DA, cash only), and from **1 January 2027** a publisher engagement that the cash software is **inalterable, secured, preserved and archived** (LF 2026). Retention is 10 years for documents. New in 09: warranty law (décret 13-327), soldes law (décret 06-215), regulated staple prices, and the 2026 jeweller register (04 §0, 09 §5).
@@ -45,7 +45,7 @@
 10. **Recommended stack:** **Tauri 2.12 (Rust core) + React 19/TypeScript + SQLite (rusqlite, WAL, `synchronous=FULL`, SQLCipher)**, with an embedded LAN host/client mode (axum + mDNS), our own ESC/POS layer with Arabic raster printing, WebView2 silent printing for A4, calamine/rust_xlsxwriter for Excel, and the signed Tauri updater. Targets Windows 10 1809+ / 11 x64 (07 §0).
 11. **The catalogue:** 756 features (361 MVP, 245 V1, 150 V2+), 85 reports and états, 27 NFRs, 37 import/export entities. All 547 benchmark features (03) and 50 gap additions (09) are traced, and every item of report 01's feature catalogue (01 §4.2, §9) maps to a spec row or an exclusion.
 12. **Research limits.** All work is desk research: no shopkeeper interviews and no hands-on test of competitor software (01 §0, 09 P4). Many local-product facts come from listings and social media (tag [S]). Report 01's coverage of foreign products (Loyverse, Daftra, DEXEF, PC Compta, EBP) is thin because the search stopped before every lead was followed. Facebook pages, YouTube descriptions and Ouedkniss mirrors could not be read. Several regulatory texts are pending or unread (§11).
-13. **Language decision: natively trilingual.** The product owner decided on 2026-09-28 that DZBuild POS ships **Arabic (RTL), French and English as equal first-class languages**, all at MVP. The market research alone pointed to "Arabic + French" (01 §1 (20), 02). English is now an equal; a few small competitors already offer it (AlgoStock, MekaStore, DS Software, FlamePOS, Factor Facile, SmartStock), and most established editors do (Onyx, IntelliX, Inabex, Cirtasoft). What "equal" means (spec §0.6):
+13. **Language decision: natively trilingual.** The product owner decided on 2026-09-28 that mizanpos ships **Arabic (RTL), French and English as equal first-class languages**, all at MVP. The market research alone pointed to "Arabic + French" (01 §1 (20), 02). English is now an equal; a few small competitors already offer it (AlgoStock, MekaStore, DS Software, FlamePOS, Factor Facile, SmartStock), and most established editors do (Onyx, IntelliX, Inabex, Cirtasoft). What "equal" means (spec §0.6):
     - UI in the three languages, switchable at runtime and saved **per user**;
     - receipts, invoices, quotes, BL, statements and labels printable in **any of the three languages, per document or per customer**, with an optional **bilingual AR + FR layout**;
     - **amount in letters** in Arabic, French and English;
@@ -112,7 +112,7 @@
 - **Almawarid's free plan** is cloud-only and capped at 3 invoices a month with no PDF.
 - **Dipposoft's** free limits are undocumented.
 
-**No product is at once free, complete, offline, multi-PC and natively trilingual (Arabic RTL, French and English as equals)** (01 §1 (4), §12 (1)). DZBuild POS can own "free forever, every feature, no activation key, three languages".
+**No product is at once free, complete, offline, multi-PC and natively trilingual (Arabic RTL, French and English as equals)** (01 §1 (4), §12 (1)). mizanpos can own "free forever, every feature, no activation key, three languages".
 
 ### 2.2 Established editors and mid-market suites (segment A)
 
@@ -457,7 +457,7 @@ So **53 % of priced listings cost under 20,000 DA** and 78 % under 40,000 DA.
 ---
 ## 3. What users complain about, and our opportunities
 
-| # | Pain or complaint | Evidence | DZBuild POS answer | Spec |
+| # | Pain or complaint | Evidence | mizanpos answer | Spec |
 |---|---|---|---|---|
 | 1 | Subscription fatigue and yearly add-on fees | Local pitches stress "بدون اشتراكات"; AlgoStock charges 5,000–12,000 DA/yr for mobile and AI; Symloop 35,000–120,000 DA/yr (02 §1, §6) | Free forever, no licence server, no paid tiers | PLT-002, PLT-003 |
 | 2 | "Free" editions paywall the essentials | Klick Stock Express free lacks kridi, multi-depot, price tiers, inventory, reports, treasury (09 §3.1); Crescendo POS Free: 1 PC, 2 tills, 2 users, 2 company files, French only, activation key; Almawarid free: 3 invoices a month, no PDF (01 §1 (4)); Loyverse/Square paywall inventory, staff and history (03 §4 G1) | Everything free, including credit, multi-depot, price levels, counts, reports, treasury | CRD-*, STK-003, PRC-001, FIN-003 |
@@ -503,7 +503,7 @@ So **53 % of priced listings cost under 20,000 DA** and 78 % under 40,000 DA.
 
 ### 3.1 Opportunities named by report 01 (§12) and how the spec answers them
 
-| # | Opportunity | DZBuild POS answer | Spec |
+| # | Opportunity | mizanpos answer | Spec |
 |---|---|---|---|
 | 1 | No product is free, complete, offline, Arabic RTL and multi-PC at once | "Free forever, every feature, no activation key", natively trilingual | PLT-002, PLT-003, UX-001 |
 | 2 | Close the trust gap | Instant signed installer, no activation, auto-update, public changelog, 2027 conformity statement per version | PLT-009, PLT-010, PLT-026, AUD-011 |

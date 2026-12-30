@@ -1,4 +1,4 @@
-//! DZBuild POS licences (M9): the code a customer sends to DZBuild to get a licence for this PC
+//! mizanpos licences (M9): the code a customer sends to DZBuild to get a licence for this PC
 //! (`device`), the licence key (`DZL1.<payload>.<signature>`, Ed25519) verified offline against the
 //! public keys built into the app, and the licence kept three times on this PC (`app_meta`, the
 //! Windows Credential Manager, a file under `%LOCALAPPDATA%`). No Tauri type: the shell wraps it

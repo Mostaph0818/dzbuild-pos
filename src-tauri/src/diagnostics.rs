@@ -85,7 +85,7 @@ pub fn last_crash(logs_dir: &Path) -> Option<CrashRecord> {
     })
 }
 
-/// Minidumps Windows Error Reporting kept for `dzbuild-pos.exe` (the installer's LocalDumps
+/// Minidumps Windows Error Reporting kept for `mizanpos.exe` (the installer's LocalDumps
 /// key points it at [`crash_dumps_dir`]); they stay on the PC and never go into the zip.
 pub fn crash_dump_count(dir: &Path) -> u32 {
     std::fs::read_dir(dir)
@@ -99,7 +99,7 @@ pub fn crash_dump_count(dir: &Path) -> u32 {
         .unwrap_or(0)
 }
 
-/// `%LOCALAPPDATA%\dev.dzbuild.pos\crashdumps`.
+/// `%LOCALAPPDATA%\dev.mizanpos.app\crashdumps`.
 pub fn crash_dumps_dir() -> PathBuf {
     std::env::var_os("LOCALAPPDATA")
         .map(PathBuf::from)
@@ -142,7 +142,7 @@ pub fn system_info(webview: Option<String>, st: Option<&AppState>, paths: &AppPa
     })
 }
 
-/// The newest [`LOGS_IN_ZIP`] daily log files (`dzbuild-pos.<date>.log`), newest first.
+/// The newest [`LOGS_IN_ZIP`] daily log files (`mizanpos.<date>.log`), newest first.
 fn recent_logs(logs_dir: &Path) -> Vec<PathBuf> {
     let mut logs: Vec<PathBuf> = std::fs::read_dir(logs_dir)
         .map(|entries| {
@@ -152,7 +152,7 @@ fn recent_logs(logs_dir: &Path) -> Vec<PathBuf> {
                 .filter(|p| p.is_file())
                 .filter(|p| {
                     p.file_name()
-                        .is_some_and(|n| n.to_string_lossy().starts_with("dzbuild-pos"))
+                        .is_some_and(|n| n.to_string_lossy().starts_with("mizanpos"))
                 })
                 .collect()
         })

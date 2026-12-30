@@ -241,7 +241,7 @@ fn issue_signs_a_key_the_app_accepts_and_keeps_the_ledger() {
         .join(ISSUED_DIR)
         .join(format!("{}.dzlic", verified.payload.id));
     let dzlic = std::fs::read_to_string(file).unwrap();
-    assert!(dzlic.starts_with("# DZBuild POS licence"));
+    assert!(dzlic.starts_with("# mizanpos licence"));
     assert_eq!(
         verify(&dzlic, &ring_of(&e), device.code()).unwrap().key,
         text,
@@ -420,7 +420,7 @@ fn inspect_list_and_revoke() {
         run_with(&mut e, &["inspect", "bonjour"])
             .unwrap_err()
             .0
-            .contains("not a DZBuild POS licence key")
+            .contains("not a mizanpos licence key")
     );
     let listed = run_with(&mut e, &["list"]).unwrap();
     assert!(

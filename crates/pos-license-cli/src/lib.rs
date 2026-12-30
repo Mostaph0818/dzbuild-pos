@@ -88,7 +88,7 @@ fn warn_passphrase_file(dir: &std::path::Path, env: &mut dyn Env) -> Result<(), 
 pub const PASSPHRASE_FILE: &str = "passphrase.txt";
 
 pub const HELP: &str =
-    "dzpos-license — DZBuild POS licences (keep this tool with the licence key; never publish it)
+    "dzpos-license — mizanpos licences (keep this tool with the licence key; never publish it)
 
   dzpos-license keygen [--keys <folder>] [--id k1]
       Makes the licence signing key once, sealed by a passphrase, outside any git folder.
@@ -100,7 +100,7 @@ pub const HELP: &str =
   dzpos-license list [--device <code>] [--keys <folder>]
   dzpos-license revoke <licence id> [--keys <folder>]
 
-The key folder is DZPOS_LICENSE_KEYS, else %USERPROFILE%\\DZBuild POS licence key.
+The key folder is DZPOS_LICENSE_KEYS, else %USERPROFILE%\\mizanpos licence key.
 The passphrase is DZPOS_LICENSE_PASSPHRASE, else it is asked without being shown.
 Guide: docs/release/licensing.md";
 
@@ -336,7 +336,7 @@ fn issue(p: &Parsed, env: &mut dyn Env) -> Result<(), CliError> {
         &device,
     )?;
     let dzlic = format!(
-        "# DZBuild POS licence ({}) for {device}\n# licence {} issued {} with key {key_id}\n{text}\n",
+        "# mizanpos licence ({}) for {device}\n# licence {} issued {} with key {key_id}\n{text}\n",
         kind_word(kind),
         payload.id,
         day(now)
@@ -411,7 +411,7 @@ fn issue_dev(
     payload.validate()?;
     let text = sign(&dev::signing_key(), &payload)?;
     if let Some(out) = p.flag("out") {
-        std::fs::write(out, format!("# DZBuild POS development licence\n{text}\n"))?;
+        std::fs::write(out, format!("# mizanpos development licence\n{text}\n"))?;
     }
     writeln!(
         env.out(),
@@ -445,7 +445,7 @@ fn inspect(p: &Parsed, env: &mut dyn Env) -> Result<(), CliError> {
         given.clone()
     };
     let envelope = key::decode(&text)
-        .map_err(|_| CliError::new("this is not a DZBuild POS licence key (DZL1.…)"))?;
+        .map_err(|_| CliError::new("this is not a mizanpos licence key (DZL1.…)"))?;
     let payload: Payload = serde_json::from_slice(&envelope.payload)
         .map_err(|_| CliError::new("this key does not hold a v1 licence"))?;
     // The key folder's own key when the licence names it (the owner's tool, or a test folder whose

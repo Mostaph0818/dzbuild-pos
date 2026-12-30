@@ -1,4 +1,4 @@
-/* DZBuild POS UI tokens (spec §10.1). Tailwind reads them through @theme inline in index.css.
+/* mizanpos UI tokens (spec §10.1). Tailwind reads them through @theme inline in index.css.
    An element marked data-theme="light" keeps the light values in dark mode: a page of paper
    (the print preview) is always white. */
 [data-theme="light"],

@@ -1,4 +1,4 @@
-# Releasing DZBuild POS for Windows
+# Releasing mizanpos for Windows
 
 How a version goes from `main` to the shops: version bump, notes, gates, build, signing, update
 manifests, checklist, publication. Run the steps in this order.
@@ -18,7 +18,7 @@ manifests, checklist, publication. Run the steps in this order.
    setups are Authenticode-signed when `DZPOS_SIGN_PROVIDER` is set ([`signing.md`](signing.md)). Count about
    40 minutes (two release builds).
    Then `pnpm release:build --arch x86` (run `rustup target add i686-pc-windows-msvc` once) writes
-   `DZBuildPOS-<v>-x86-setup.exe` and `DZBuildPOS-<v>-x86-offline-setup.exe` and merges their lines into the
+   `mizanpos-<v>-x86-setup.exe` and `mizanpos-<v>-x86-offline-setup.exe` and merges their lines into the
    same `SHA256SUMS.txt`. A locked exe (os error 5 / LNK1104) is retried 5 times, 3 s apart.
 6. **Update manifests.** `pnpm release:manifest [--rollout 10]` writes
    `dist-release/<v>/updates/stable|beta/latest.json` with the trilingual notes, the digest, the size and the

@@ -10,7 +10,7 @@ use std::sync::{Arc, Mutex};
 
 /// The token's account in that store; its Credential Manager target is [`TARGET`].
 pub const ACCOUNT: &str = "lan-till-token";
-pub const TARGET: &str = "DZBuild POS/lan-till-token";
+pub const TARGET: &str = "mizanpos/lan-till-token";
 
 pub trait TokenVault: Send + Sync + 'static {
     fn get(&self) -> Result<Option<String>, AppError>;
@@ -63,7 +63,7 @@ impl CredentialVault {
         Self::open_named(ACCOUNT)
     }
 
-    /// The vault of `account` (target `DZBuild POS/<account>`); a test uses its own.
+    /// The vault of `account` (target `mizanpos/<account>`); a test uses its own.
     pub fn open_named(account: &str) -> Result<CredentialVault, AppError> {
         let store = CredentialManager::open().map_err(|_| unavailable())?;
         Ok(CredentialVault {
@@ -153,7 +153,7 @@ mod tests {
             TARGET,
             format!("{}/{ACCOUNT}", pos_core::cloud::secrets::SECRET_SERVICE)
         );
-        assert_eq!(TARGET, "DZBuild POS/lan-till-token");
+        assert_eq!(TARGET, "mizanpos/lan-till-token");
     }
 
     /// Writes to the real Windows Credential Manager of the user running the tests.

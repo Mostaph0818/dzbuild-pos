@@ -255,7 +255,7 @@ impl Driver for WinspoolDriver {
             .map_err(|_| HwError::PrinterNotFound(self.name.clone()))?;
         let handle = Handle(raw);
         self.check_ready(&handle)?;
-        let mut doc_name = wide("DZBuild POS");
+        let mut doc_name = wide("mizanpos");
         let mut datatype = wide("RAW");
         let info = DOC_INFO_1W {
             pDocName: PWSTR(doc_name.as_mut_ptr()),

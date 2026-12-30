@@ -68,5 +68,5 @@ test("the licensing guide covers keygen, custody, issuing, re-issue, rotation an
   ]) {
     assert.ok(guide.includes(needle), `licensing.md lacks "${needle}"`);
   }
-  assert.match(guide, /DZBuild POS licence key/);
+  assert.match(guide, /mizanpos licence key/);
 });

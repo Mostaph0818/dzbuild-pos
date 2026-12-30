@@ -1,4 +1,4 @@
-//! DZBuild POS documents and import/export. Filled from milestone M1.
+//! mizanpos documents and import/export. Filled from milestone M1.
 
 pub mod a4;
 pub mod archive;

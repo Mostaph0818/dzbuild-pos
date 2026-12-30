@@ -18,7 +18,7 @@ use std::path::{Path, PathBuf};
 use zip::ZipWriter;
 use zip::write::SimpleFileOptions;
 
-pub const ARCHIVE_FORMAT: &str = "dzbuild-pos-fiscal-archive/1";
+pub const ARCHIVE_FORMAT: &str = "mizanpos-fiscal-archive/1";
 
 const MAX_MANIFEST_BYTES: u64 = 16 * 1024 * 1024;
 

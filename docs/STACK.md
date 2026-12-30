@@ -1,4 +1,4 @@
-# DZBuild POS: stack and architecture
+# mizanpos: stack and architecture
 
 The background for these choices is in `docs/research/07-tech-stack.md` (framework comparison),
 `05` (hardware) and `06` (DZBuild account link).
@@ -52,7 +52,7 @@ src/                React interface, strings in src/locales/{ar,fr,en}
 
 ## Brand
 
-- Name: **DZBuild POS**. Logo files are in `assets/brand/` (mark, vertical and horizontal, SVG and
-  PNG). Regenerate them with `node assets/brand/gen-logo.mjs`.
+- Name: **mizanpos**. Logo files are in `assets/brand/` (mark, vertical and horizontal, SVG and
+  PNG). Regenerate them with `node assets/brand/gen-mizanpos-icons.mjs`.
 - Colours: brand yellow `#FFC300`, primary amber `#F59E0B`, ink `#1C1917`, light background
   `#FBFAF7`. Fonts: Cairo (Arabic) and Inter (Latin), bundled with the app.

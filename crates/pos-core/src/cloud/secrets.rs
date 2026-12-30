@@ -7,7 +7,7 @@ use crate::error::AppError;
 use std::collections::BTreeMap;
 use std::sync::{Mutex, PoisonError};
 
-pub const SECRET_SERVICE: &str = "DZBuild POS";
+pub const SECRET_SERVICE: &str = "mizanpos";
 
 /// The account of a link's refresh token: `dzbuild-refresh/<link id>`.
 pub fn refresh_account(link_id: &str) -> String {

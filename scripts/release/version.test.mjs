@@ -10,11 +10,11 @@ function repo(version = "0.5.0") {
   mkdirSync(path.join(root, "src-tauri"));
   writeFileSync(
     path.join(root, "package.json"),
-    JSON.stringify({ name: "dzbuild-pos", version }, null, 2) + "\n",
+    JSON.stringify({ name: "mizanpos", version }, null, 2) + "\n",
   );
   writeFileSync(
     path.join(root, "src-tauri", "tauri.conf.json"),
-    JSON.stringify({ productName: "DZBuild POS", version }, null, 2) + "\n",
+    JSON.stringify({ productName: "mizanpos", version }, null, 2) + "\n",
   );
   writeFileSync(
     path.join(root, "Cargo.toml"),
@@ -43,7 +43,7 @@ test("only the version line changes: the files keep their prettier layout", () =
   const root = repo();
   const conf = path.join(root, "src-tauri", "tauri.conf.json");
   const layout = (v) =>
-    `{\n  "productName": "DZBuild POS",\n  "version": "${v}",\n  "bundle": {\n    "targets": ["nsis"],\n    "windows": { "minimumWebview2Version": "120.0.2210.55" }\n  }\n}\n`;
+    `{\n  "productName": "mizanpos",\n  "version": "${v}",\n  "bundle": {\n    "targets": ["nsis"],\n    "windows": { "minimumWebview2Version": "120.0.2210.55" }\n  }\n}\n`;
   writeFileSync(conf, layout("0.5.0"));
   setVersion(root, "0.6.0");
   assert.equal(readFileSync(conf, "utf8"), layout("0.6.0"));

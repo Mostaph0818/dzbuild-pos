@@ -110,7 +110,7 @@ fn count(conn: &Connection, table: &str, sql: &str) -> i64 {
 }
 
 /// Reads a backup without changing it. `Invalid` when it fails `validate_backup_file` for any
-/// reason but a newer schema, `NewerThanApp` for a copy made by a newer DZBuild POS.
+/// reason but a newer schema, `NewerThanApp` for a copy made by a newer mizanpos.
 pub fn inspect_backup(path: &Path) -> BackupPreview {
     match validate_backup_file(path) {
         Ok(()) => {}

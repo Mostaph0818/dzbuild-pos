@@ -1,4 +1,4 @@
-//! DZBuild POS LAN (spec §3, §4.6): the main PC's HTTP + WebSocket server (`host`), the till's
+//! mizanpos LAN (spec §3, §4.6): the main PC's HTTP + WebSocket server (`host`), the till's
 //! engine (`client`), mDNS discovery and the Windows firewall check. The rules of the LAN live
 //! in `pos_core::sync`; this crate only carries them over the network.
 

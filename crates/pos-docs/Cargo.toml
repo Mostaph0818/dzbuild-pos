@@ -1,6 +1,6 @@
 [package]
 name = "pos-docs"
-description = "DZBuild POS documents: receipt/invoice models, amount in letters, xlsx/csv import-export, document locales."
+description = "mizanpos documents: receipt/invoice models, amount in letters, xlsx/csv import-export, document locales."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

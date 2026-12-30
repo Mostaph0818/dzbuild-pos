@@ -530,7 +530,7 @@ mod system {
     use super::Components;
     use pos_core::error::AppError;
 
-    /// DZBuild POS runs on Windows only (spec §2).
+    /// mizanpos runs on Windows only (spec §2).
     pub fn components() -> Result<Components, AppError> {
         Err(AppError::conflict(crate::codes::DEVICE_UNREADABLE))
     }

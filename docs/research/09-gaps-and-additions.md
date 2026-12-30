@@ -1,6 +1,6 @@
 # 09 — Completeness critique: gaps in files 01–08 and the additions that close them
 
-> Research date: 2026-09-28. Role: completeness critic for DZBuild POS (free, offline-first, installable Windows POS + gestion commerciale for Algeria, optionally linked to dzbuild.dev via OAuth).
+> Research date: 2026-09-28. Role: completeness critic for mizanpos (free, offline-first, installable Windows POS + gestion commerciale for Algeria, optionally linked to dzbuild.dev via OAuth).
 > Input read in full: `02-algeria-verticals-arabic.md`, `03-global-pos-features.md`, `04-algeria-legal-fiscal.md`, `05-hardware-environment.md`, `06-dzbuild-integration.md`, `07-tech-stack.md`, plus the draft text of report 01 (see gap P1: that file was not yet in the folder).
 
 ---
@@ -77,7 +77,7 @@ Ouedkniss links use the pattern `https://www.ouedkniss.com/<slug>-d<ID>`; the fu
 | P2 | No **single consolidated requirements list**. Five overlapping lists exist: 01 §9 (catalogue), 02 §7, 03 §3/§5 (547 features, but global), 04 §15, 05 §13. | files | Merge into one backlog with IDs, source file, legal/market/UX origin and release (M/V1/V2). §6 of this file adds the missing rows. |
 | P3 | No **competitor scoring matrix** (DZBuild vs the top local products on the ~60 features buyers ask about). | 01 has lists, not a matrix | Build it for: Klick Stock Express, Crescendo Free, Almawarid, AlgoStock, KERS POS, TifawtTech PME PRO, Dolisoft, Zedkira, CaisseKom, GestiumPRO. |
 | P4 | Everything is **desk research**. No shopkeeper interviews, no hands-on test of competitor software. | method sections of 01–05 | Install the free/demo versions (Stock Express, Crescendo Free, Almawarid Desktop) and interview 10–15 shops (superette, butcher, phones, clothing, wholesale, café) before freezing MVP. |
-| P5 | **Licence model of DZBuild POS itself is undecided** (proprietary freeware vs open source). It changes code-signing options (§10.4), trust, and the exposure created by CPF 51 sexies (the tax office may demand code). | 06 §5.7, 07 §11 | Decide early; see §10.4. |
+| P5 | **Licence model of mizanpos itself is undecided** (proprietary freeware vs open source). It changes code-signing options (§10.4), trust, and the exposure created by CPF 51 sexies (the tax office may demand code). | 06 §5.7, 07 §11 | Decide early; see §10.4. |
 | P6 | **DZBuild as "éditeur" in 2027.** 04 explains what users must show; nobody analysed what DZBuild signs (the publisher engagement), its liability, or its obligation to provide "tous codes, données, traitements ou documentation" (CPF 51 sexies). | 04 §6.1 | Legal review before 1 Jan 2027; design the fiscal journal so the engagement is truthful. |
 | P7 | **Support model for a free product** is missing. Competitors sell installation over AnyDesk/TeamViewer, WhatsApp support and "we enter your products" (01 §6, §8). | 01 | §11. |
 
@@ -598,7 +598,7 @@ Via Windows PowerShell 5.1 WinRT, `Windows.Media.Ocr.OcrEngine.AvailableRecogniz
 ### 10.4 Code signing and distribution options (additions to 07 §13.2)
 
 - **Microsoft Store:** Algeria **is listed** in the Microsoft Store consumer markets for MSI/EXE apps [V] (https://learn.microsoft.com/en-us/windows/apps/publish/publish-your-app/msi/market-selection). Developer-account registration from Algeria is **[U]** (the account page requires sign-in).
-- **If DZBuild POS were open source:** the **SignPath Foundation** signs OSI-licensed projects for free, but the certificate is issued to SignPath Foundation, which appears as publisher; proprietary dual-licensing is not allowed [V] (https://signpath.org/terms). **Certum "Open Source Code Signing"** for individual developers costs from €69 on a crypto card, subject name prefixed "Open Source Developer" [V] (https://shop.certum.eu/open-source-code-signing.html, currently out of stock).
+- **If mizanpos were open source:** the **SignPath Foundation** signs OSI-licensed projects for free, but the certificate is issued to SignPath Foundation, which appears as publisher; proprietary dual-licensing is not allowed [V] (https://signpath.org/terms). **Certum "Open Source Code Signing"** for individual developers costs from €69 on a crypto card, subject name prefixed "Open Source Developer" [V] (https://shop.certum.eu/open-source-code-signing.html, currently out of stock).
 - Neither suits a proprietary DZBuild-branded product. They matter only if P5 (licence) goes open source. Otherwise 07's OV-certificate + Store plan stands.
 
 ### 10.5 Support and remote assistance

@@ -172,14 +172,14 @@ mod tests {
         .unwrap();
         let deny = db.read(DenyList::from_db).unwrap();
         let dir = tempfile::tempdir().unwrap();
-        let log = dir.path().join("dzbuild-pos.2026-09-28.log");
+        let log = dir.path().join("mizanpos.2026-09-28.log");
         std::fs::write(
             &log,
             concat!(
                 "INFO sale customer=\"Karim Benali\" phone=0550 12 34 56\n",
                 "WARN owner hash $argon2id$v=19$m=19456,t=2,p=1$c2FsdA$aGFzaA\n",
                 "DEBUG Authorization: Bearer eyJhbGciOi.payload.sig {\"refresh_token\":\"rt-123456\"}\n",
-                "INFO backup to C:\\Users\\amine\\AppData\\Roaming\\dev.dzbuild.pos\\backups done\n",
+                "INFO backup to C:\\Users\\amine\\AppData\\Roaming\\dev.mizanpos.app\\backups done\n",
                 "INFO mail karim@example.dz\n",
             ),
         )
@@ -193,7 +193,7 @@ mod tests {
         let out = dir.path().join("diagnostic.zip");
         let summary = write_bundle(
             &DiagnosticInput {
-                system: json!({ "os": "Windows 10 22H2", "dataDir": "C:\\Users\\amine\\AppData\\Roaming\\dev.dzbuild.pos" }),
+                system: json!({ "os": "Windows 10 22H2", "dataDir": "C:\\Users\\amine\\AppData\\Roaming\\dev.mizanpos.app" }),
                 snapshot: db.read(pos_core::health::snapshot).unwrap(),
                 hardware_json: Some("{\"printers\":[{\"name\":\"XP-80\"}]}".into()),
                 local_json: Some(
@@ -218,7 +218,7 @@ mod tests {
                 "snapshot.json",
                 "hardware.json",
                 "local.json",
-                "logs/dzbuild-pos.2026-09-28.log",
+                "logs/mizanpos.2026-09-28.log",
                 "logs/crash.log",
             ]
         );
@@ -249,7 +249,7 @@ mod tests {
     #[test]
     fn only_the_end_of_a_long_log_is_kept() {
         let dir = tempfile::tempdir().unwrap();
-        let log = dir.path().join("dzbuild-pos.log");
+        let log = dir.path().join("mizanpos.log");
         let line = "INFO a line of the log\n";
         std::fs::write(
             &log,

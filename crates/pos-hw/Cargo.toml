@@ -1,6 +1,6 @@
 [package]
 name = "pos-hw"
-description = "DZBuild POS hardware: ESC/POS, Arabic raster, labels, scales, drawer, pole display."
+description = "mizanpos hardware: ESC/POS, Arabic raster, labels, scales, drawer, pole display."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

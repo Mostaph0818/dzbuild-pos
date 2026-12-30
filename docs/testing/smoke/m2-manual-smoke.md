@@ -6,7 +6,7 @@ The person who runs it fills in this file. `m2` is tagged only when every line r
 
 - **Machine:** the reference PC: Celeron J1900, 4 GB RAM, HDD, 1024×768 touch screen, Windows 10 or 11
   x64, with an 80 mm ESC/POS printer and a USB barcode scanner.
-- **Build:** `DZBuild POS_0.2.0_x64-setup.exe`, installed over the M1 build (`0.1.0`) that already holds
+- **Build:** `mizanpos_0.2.0_x64-setup.exe`, installed over the M1 build (`0.1.0`) that already holds
   a shop's data. Check its SHA-256 against the record below before installing.
 - **Order:** run the 11 lines in Arabic, then run them again in French. Switch the language with the
   AR/FR/EN toggles in the top bar. The upgrade in line 1 happens only once: check it in Arabic, then
@@ -19,7 +19,7 @@ The person who runs it fills in this file. `m2` is tagged only when every line r
   - a second PC with version 0.2.0 installed (line 9).
 - **Timing:** time each budget with a stopwatch from the click to the result on screen. Write the
   measured value, not only OK. Read the RAM (line 11) in the Task Manager's Details tab. Add the
-  `dzbuild-pos.exe` process and its `msedgewebview2.exe` children.
+  `mizanpos.exe` process and its `msedgewebview2.exe` children.
 - **KO:** a KO line opens a fix task first, with an automated regression test wherever one is possible.
   `m2` is tagged only after that task is done and the line is run again.
 
@@ -89,7 +89,7 @@ Write the measured value and OK or KO in each language cell, for example `41 s O
   the build ran on the tree of the commit that adds this file. Only this file was edited after the
   build.
 - Gates, all exit 0: `cargo fmt --all --check`; `cargo clippy --workspace --all-targets -- -D warnings`;
-  `cargo test --workspace` (dzbuild-pos 119 passed and 1 ignored, pos-core 545 passed and 5 ignored,
+  `cargo test --workspace` (mizanpos 119 passed and 1 ignored, pos-core 545 passed and 5 ignored,
   pos-docs 46, pos-hw 209, pos-server 1); `write_bindings` then `git diff --exit-code src/bindings.ts`
   (no change); `pnpm exec tsc --noEmit`; `pnpm lint`; `pnpm exec prettier --check .`;
   `pnpm exec vitest run` (48 files, 305 tests); `node --test scripts/*.test.mjs` (6);
@@ -98,8 +98,8 @@ Write the measured value and OK or KO in each language cell, for example `41 s O
   the CPU at 96 % at the time. The same files pass alone, and the full suite passed once the load
   dropped.
 - `pnpm tauri build`: exit 0 (release build 16 min 58 s, 18 min 22 s in all). It wrote
-  `target\release\bundle\nsis\DZBuild POS_0.2.0_x64-setup.exe`: unsigned, 7 591 980 bytes (7.24 MiB),
-  SHA-256 `a6838b353514cdccece00d477130b693ff3d65ac19bd8b4991adb747bd8db841`. `dzbuild-pos.exe`
+  `target\release\bundle\nsis\mizanpos_0.2.0_x64-setup.exe`: unsigned, 7 591 980 bytes (7.24 MiB),
+  SHA-256 `a6838b353514cdccece00d477130b693ff3d65ac19bd8b4991adb747bd8db841`. `mizanpos.exe`
   reports product version 0.2.0. Vite warns that the single JavaScript chunk is larger than 500 kB
   (1 439 kB, 411 kB gzip).
 

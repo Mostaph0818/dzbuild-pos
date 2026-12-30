@@ -241,7 +241,7 @@ mod tests {
 
     #[test]
     fn folders_follow_the_data_layout() {
-        let paths = AppPaths::new(Path::new("C:/data/dev.dzbuild.pos"));
+        let paths = AppPaths::new(Path::new("C:/data/dev.mizanpos.app"));
         assert_eq!(folder_path(&paths, FolderKind::Data), paths.data_dir);
         assert!(folder_path(&paths, FolderKind::Backups).ends_with("backups"));
         assert!(folder_path(&paths, FolderKind::Logs).ends_with("logs"));

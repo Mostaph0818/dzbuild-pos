@@ -10,9 +10,9 @@ Every link a shop user sees goes to the marketing site `https://dzbuild.com`, un
 | Setup files | `https://dzbuild.com/pos/download/<version>/<file>` | the update manifests (`pnpm release:manifest --base`, default `https://dzbuild.com/pos/download`) |
 | Support page | `https://dzbuild.com/pos/support` | the default `support.contact` setting (help centre, Réglages › Diagnostic) |
 | Update manifest | `https://dzbuild.com/pos/updates/<channel>/latest.json` (`stable`, `beta`) | `plugins.updater.endpoints` in `tauri.conf.json` |
-| DZBuild itself (online store, account) | `https://dzbuild.com`, sign-up `https://dzbuild.com/register` | the optional account link (`src-tauri/dzbuild.toml`) |
+| DZBuild itself (online store, account) | `https://dzbuild.com`, sign-up `https://dzbuild.com/register` | the optional account link (`src-tauri/cloud.toml`) |
 | DZBuild blog | `https://blog.dzbuild.com` | marketing only |
-| DZBuild API | `https://api.dzbuild.app/v1` | the optional account link (`src-tauri/dzbuild.toml`) |
+| DZBuild API | `https://api.dzbuild.app/v1` | the optional account link (`src-tauri/cloud.toml`) |
 
 `dzbuild.dev` is the developer documentation only: it is never shown to shop users. The app checks
 only that an update endpoint is HTTPS and names a `/stable/` folder, so a manifest or setup still
@@ -25,10 +25,10 @@ Layout on `https://dzbuild.com` (any static host with HTTPS works; change the UR
 `pnpm release:manifest` if it moves; the endpoint must keep `/stable/` in its path, the app reads
 the beta channel from `/beta/` next to it):
 
-    /pos/download/<version>/DZBuildPOS-<version>-setup.exe
-    /pos/download/<version>/DZBuildPOS-<version>-offline-setup.exe
-    /pos/download/<version>/DZBuildPOS-<version>-x86-setup.exe           (32-bit Windows, 1.0.0)
-    /pos/download/<version>/DZBuildPOS-<version>-x86-offline-setup.exe
+    /pos/download/<version>/mizanpos-<version>-setup.exe
+    /pos/download/<version>/mizanpos-<version>-offline-setup.exe
+    /pos/download/<version>/mizanpos-<version>-x86-setup.exe           (32-bit Windows, 1.0.0)
+    /pos/download/<version>/mizanpos-<version>-x86-offline-setup.exe
     /pos/download/<version>/SHA256SUMS.txt
     /pos/updates/stable/latest.json
     /pos/updates/beta/latest.json

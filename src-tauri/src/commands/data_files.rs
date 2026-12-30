@@ -33,7 +33,7 @@ pub async fn backup_export_file(
     let st = state.inner().clone();
     may_manage_data(&st)?;
     blocking(move || {
-        let name = format!("dzbuild-pos-{}.{BACKUP_EXTENSION}", today());
+        let name = format!("mizanpos-{}.{BACKUP_EXTENSION}", today());
         let Some(path) = save_dialog(&app, &window, &name, &[BACKUP_EXTENSION])? else {
             return Ok(None);
         };
@@ -73,7 +73,7 @@ pub async fn data_export_all(
     let st = state.inner().clone();
     may_manage_data(&st)?;
     blocking(move || {
-        let name = format!("dzbuild-pos-data-{}.zip", today());
+        let name = format!("mizanpos-data-{}.zip", today());
         let Some(path) = save_dialog(&app, &window, &name, &["zip"])? else {
             return Ok(None);
         };

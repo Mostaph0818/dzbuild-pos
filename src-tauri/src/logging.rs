@@ -97,7 +97,7 @@ pub fn init(logs_dir: &Path) -> Result<LogGuard, AppError> {
     std::fs::create_dir_all(logs_dir)?;
     let appender = RollingFileAppender::builder()
         .rotation(Rotation::DAILY)
-        .filename_prefix("dzbuild-pos")
+        .filename_prefix("mizanpos")
         .filename_suffix("log")
         .max_log_files(KEEP_LOG_FILES)
         .build(logs_dir)
@@ -142,7 +142,7 @@ pub fn init_best_effort(logs_dir: &Path, fallback_dir: &Path) -> Logging {
         Err(error) => error,
     };
     eprintln!(
-        "DZBuild POS: cannot write logs to {}: {failure}",
+        "mizanpos: cannot write logs to {}: {failure}",
         logs_dir.display()
     );
     match init(fallback_dir) {
@@ -157,7 +157,7 @@ pub fn init_best_effort(logs_dir: &Path, fallback_dir: &Path) -> Logging {
         }
         Err(error) => {
             eprintln!(
-                "DZBuild POS: cannot write logs to {} either: {error}; no log file this run",
+                "mizanpos: cannot write logs to {} either: {error}; no log file this run",
                 fallback_dir.display()
             );
             Logging {
@@ -169,9 +169,9 @@ pub fn init_best_effort(logs_dir: &Path, fallback_dir: &Path) -> Logging {
     }
 }
 
-/// `%TEMP%\dzbuild-pos\logs`: where logs go when the data folder refuses them.
+/// `%TEMP%\mizanpos\logs`: where logs go when the data folder refuses them.
 pub fn fallback_logs_dir() -> PathBuf {
-    std::env::temp_dir().join("dzbuild-pos").join("logs")
+    std::env::temp_dir().join("mizanpos").join("logs")
 }
 
 /// The crash file's folder before `setup` resolves the data folder: `%APPDATA%\<identifier>\logs`,
@@ -211,10 +211,10 @@ pub fn install_crash_hook(dir: &Path) {
         match crash_dir() {
             Some(dir) => {
                 if let Err(error) = write_crash_record(&dir, &text) {
-                    eprintln!("DZBuild POS: could not write {CRASH_FILE}: {error}");
+                    eprintln!("mizanpos: could not write {CRASH_FILE}: {error}");
                 }
             }
-            None => eprintln!("DZBuild POS: {text}"),
+            None => eprintln!("mizanpos: {text}"),
         }
         tracing::error!(panic = %text, "panic");
     }));
@@ -254,7 +254,7 @@ mod tests {
         assert!(
             names
                 .iter()
-                .any(|n| n.starts_with("dzbuild-pos") && n.ends_with(".log")),
+                .any(|n| n.starts_with("mizanpos") && n.ends_with(".log")),
             "{names:?}"
         );
     }

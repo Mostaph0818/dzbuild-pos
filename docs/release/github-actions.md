@@ -1,6 +1,6 @@
 # GitHub Actions
 
-This page lists the GitHub workflows of DZBuild POS, the secrets a release needs and how to add
+This page lists the GitHub workflows of mizanpos, the secrets a release needs and how to add
 them safely, the runner minutes a release uses, and how to start a build by hand.
 The workflows live in `.github/workflows/`; `scripts/release/workflows.test.mjs` checks their key
 properties with the other tooling tests.
@@ -59,7 +59,7 @@ contributors' forks.
 ## Secrets
 
 Only a maintainer adds them, in **Settings › Secrets and variables › Actions › Repository secrets**
-of `DZBuild-com/dzbuild-pos`, or with the GitHub CLI below. Workflows read them only as
+of `Mostaph0818/dzbuild-pos`, or with the GitHub CLI below. Workflows read them only as
 `${{ secrets.NAME }}` in the `env:` of the one step that needs them; GitHub masks them in logs and
 never gives them to pull requests from forks. Never paste a secret on the command line (it stays in
 the shell history): pipe the file or let `gh` prompt for it.
@@ -76,34 +76,34 @@ the shell history): pipe the file or let `gh` prompt for it.
 From PowerShell on the release PC, in the repository folder (nothing is printed):
 
 ```powershell
-Get-Content -Raw src-tauri\keys\updater.key | gh secret set TAURI_SIGNING_PRIVATE_KEY --repo DZBuild-com/dzbuild-pos
-Get-Content -Raw src-tauri\keys\updater.password | gh secret set TAURI_SIGNING_PRIVATE_KEY_PASSWORD --repo DZBuild-com/dzbuild-pos
-gh secret list --repo DZBuild-com/dzbuild-pos   # names and dates only, never values
+Get-Content -Raw src-tauri\keys\updater.key | gh secret set TAURI_SIGNING_PRIVATE_KEY --repo Mostaph0818/dzbuild-pos
+Get-Content -Raw src-tauri\keys\updater.password | gh secret set TAURI_SIGNING_PRIVATE_KEY_PASSWORD --repo Mostaph0818/dzbuild-pos
+gh secret list --repo Mostaph0818/dzbuild-pos   # names and dates only, never values
 ```
 
 Authenticode signing, only for the provider you use (each command asks for the value without
 showing it):
 
 ```powershell
-gh secret set DZPOS_SIGN_PROVIDER --repo DZBuild-com/dzbuild-pos   # esigner, keylocker or signtool
+gh secret set DZPOS_SIGN_PROVIDER --repo Mostaph0818/dzbuild-pos   # esigner, keylocker or signtool
 # esigner (SSL.com eSigner)
-gh secret set ES_USERNAME --repo DZBuild-com/dzbuild-pos
-gh secret set ES_PASSWORD --repo DZBuild-com/dzbuild-pos
-gh secret set ES_CREDENTIAL_ID --repo DZBuild-com/dzbuild-pos
-gh secret set ES_TOTP_SECRET --repo DZBuild-com/dzbuild-pos
-gh secret set CODESIGNTOOL_DIR --repo DZBuild-com/dzbuild-pos
+gh secret set ES_USERNAME --repo Mostaph0818/dzbuild-pos
+gh secret set ES_PASSWORD --repo Mostaph0818/dzbuild-pos
+gh secret set ES_CREDENTIAL_ID --repo Mostaph0818/dzbuild-pos
+gh secret set ES_TOTP_SECRET --repo Mostaph0818/dzbuild-pos
+gh secret set CODESIGNTOOL_DIR --repo Mostaph0818/dzbuild-pos
 # keylocker (DigiCert KeyLocker)
-gh secret set SM_HOST --repo DZBuild-com/dzbuild-pos
-gh secret set SM_API_KEY --repo DZBuild-com/dzbuild-pos
-gh secret set SM_CLIENT_CERT_FILE --repo DZBuild-com/dzbuild-pos
-gh secret set SM_CLIENT_CERT_PASSWORD --repo DZBuild-com/dzbuild-pos
-gh secret set SM_KEYPAIR_ALIAS --repo DZBuild-com/dzbuild-pos
+gh secret set SM_HOST --repo Mostaph0818/dzbuild-pos
+gh secret set SM_API_KEY --repo Mostaph0818/dzbuild-pos
+gh secret set SM_CLIENT_CERT_FILE --repo Mostaph0818/dzbuild-pos
+gh secret set SM_CLIENT_CERT_PASSWORD --repo Mostaph0818/dzbuild-pos
+gh secret set SM_KEYPAIR_ALIAS --repo Mostaph0818/dzbuild-pos
 # signtool (a certificate in the Windows store)
-gh secret set DZPOS_SIGN_THUMBPRINT --repo DZBuild-com/dzbuild-pos
+gh secret set DZPOS_SIGN_THUMBPRINT --repo Mostaph0818/dzbuild-pos
 ```
 
 From Git Bash the same works with a redirect:
-`gh secret set TAURI_SIGNING_PRIVATE_KEY --repo DZBuild-com/dzbuild-pos < src-tauri/keys/updater.key`.
+`gh secret set TAURI_SIGNING_PRIVATE_KEY --repo Mostaph0818/dzbuild-pos < src-tauri/keys/updater.key`.
 
 Optional hardening once the secrets are in place: move them into an environment (**Settings ›
 Environments › New environment**, for example `release`, with a deployment rule that only allows
@@ -119,7 +119,7 @@ request workflows" set to require approval for first-time contributors.
 - **Labels** are listed in `.github/labels.yml` (type, `area/*`, `lang/*`, `priority/*`,
   `status/*`). The issue templates, Dependabot and the path labeler (`.github/labeler.yml`) only use
   names from that list. To add or change one, edit the file and run
-  `gh label create "<name>" --color <color> --description "<description>" --force --repo DZBuild-com/dzbuild-pos`.
+  `gh label create "<name>" --color <color> --description "<description>" --force --repo Mostaph0818/dzbuild-pos`.
 - **Milestones**: `1.0.x` (fixes to the LTS), `1.1.0` (next feature release), `Backlog`.
 - **Branch protection** for `main` is the ruleset in `.github/rulesets/main.json`: no deletion, no
   force push, changes through a pull request (stale approvals dismissed), and the three CI jobs
@@ -128,7 +128,7 @@ request workflows" set to require approval for first-time contributors.
   repository is public (or the plan allows it):
 
   ```powershell
-  gh api -X POST repos/DZBuild-com/dzbuild-pos/rulesets --input .github/rulesets/main.json
+  gh api -X POST repos/Mostaph0818/dzbuild-pos/rulesets --input .github/rulesets/main.json
   ```
 
   The check names must match the `name:` of the jobs in `ci.yml`; rename both together.
@@ -154,10 +154,10 @@ one and a half hours from the tag to the draft. A warm Rust cache shortens later
 ## Run a build by hand
 
 ```powershell
-gh workflow run release.yml --repo DZBuild-com/dzbuild-pos -f arch=both
-gh workflow run release.yml --repo DZBuild-com/dzbuild-pos -f arch=x86 -f prerelease=true
-gh run watch --repo DZBuild-com/dzbuild-pos          # follow the run
-gh run download --repo DZBuild-com/dzbuild-pos -n installers-x86   # the setups of one arch
+gh workflow run release.yml --repo Mostaph0818/dzbuild-pos -f arch=both
+gh workflow run release.yml --repo Mostaph0818/dzbuild-pos -f arch=x86 -f prerelease=true
+gh run watch --repo Mostaph0818/dzbuild-pos          # follow the run
+gh run download --repo Mostaph0818/dzbuild-pos -n installers-x86   # the setups of one arch
 ```
 
 A run started by hand from a branch builds the version in that branch and drafts the release

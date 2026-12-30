@@ -11,7 +11,7 @@ development with C++" that the README lists) and a checkout of the release's tag
 It runs the release-mode budget tests of pos-core and pos-hw (the first run compiles them in
 release, which takes a while on a J1900; the busy year alone took about 10 minutes on the
 development PC, so allow an hour or more on the reference PC), starts
-DZBuild POS five times and reads `cold_start_ms` from the log (the app's own mark, logged by
+mizanpos five times and reads `cold_start_ms` from the log (the app's own mark, logged by
 `app_ready` on the first login screen; run 1 is the first start after the reboot, the others
 are warm), measures the idle memory with `idle-ram.ps1` once you have logged in and opened the
 sale screen, and writes `docs\release\perf-<date>.md` with one line per budget (`OK` / `OVER`).
@@ -20,4 +20,4 @@ would make the next start an unclean one, which runs the integrity check. Paste 
 the release checklist, section 5. A line `OVER` blocks the release.
 
 `-Exe <path>` measures a copy installed elsewhere (default
-`C:\Program Files\DZBuild POS\dzbuild-pos.exe`); `-Runs <n>` changes the number of starts.
+`C:\Program Files\mizanpos\mizanpos.exe`); `-Runs <n>` changes the number of starts.

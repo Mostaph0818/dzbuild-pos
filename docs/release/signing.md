@@ -1,4 +1,4 @@
-# Signing DZBuild POS
+# Signing mizanpos
 
 Every `.exe` of a release is Authenticode-signed with an RFC 3161 timestamp (the signature stays
 valid after the certificate expires). An EV certificate no longer skips SmartScreen (March 2024):
@@ -35,7 +35,7 @@ before the first signed release. With eSigner, no value may contain `"` or `%`: 
     $env:CODESIGNTOOL_DIR = "C:\Tools\CodeSignTool"
     pnpm release:build
 
-Check: `Get-AuthenticodeSignature "dist-release\<v>\DZBuildPOS-<v>-setup.exe" | Format-List Status, SignerCertificate, TimeStamperCertificate`
+Check: `Get-AuthenticodeSignature "dist-release\<v>\mizanpos-<v>-setup.exe" | Format-List Status, SignerCertificate, TimeStamperCertificate`
 → `Status : Valid`, the subject `CN=DZBuild…`, a timestamper.
 
 ## In CI

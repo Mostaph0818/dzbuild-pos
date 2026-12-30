@@ -361,7 +361,7 @@ impl UpdateSource for MirrorSource {
             "x64"
         };
         let path =
-            std::env::temp_dir().join(format!("DZBuildPOS_{}_{arch}-setup.exe", update.version));
+            std::env::temp_dir().join(format!("mizanpos_{}_{arch}-setup.exe", update.version));
         std::fs::write(&path, &bytes)?;
         self.shut_down.store(true, Ordering::SeqCst);
         before_exit(&self.app);
