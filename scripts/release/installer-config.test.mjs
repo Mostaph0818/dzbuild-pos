@@ -35,8 +35,8 @@ const LANG_KEYS = [
   "deleteAppData",
 ];
 
-test("the online setup embeds the bootstrapper and the offline one the runtime", () => {
-  assert.deepEqual(windows.webviewInstallMode, { type: "embedBootstrapper", silent: true });
+test("the online setup downloads the bootstrapper and the offline one embeds the runtime", () => {
+  assert.deepEqual(windows.webviewInstallMode, { type: "downloadBootstrapper", silent: true });
   const offline = JSON.parse(readFileSync("src-tauri/tauri.offline.conf.json", "utf8"));
   assert.deepEqual(offline.bundle.windows.webviewInstallMode, { type: "offlineInstaller", silent: true });
   const rust = readFileSync("src-tauri/src/webview.rs", "utf8");

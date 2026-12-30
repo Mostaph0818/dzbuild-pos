@@ -87,8 +87,20 @@ export function isTransientLockError(output) {
   return /os error 5\b|Access is denied|LNK1104/i.test(output);
 }
 
+/** The bundler downloading NSIS or the WebView2 runtime (the offline setup) hit a network
+ * failure — e.g. Microsoft's CDN answering the TLS handshake with a fatal alert
+ * ("io: received fatal alert: InternalError", seen 2026-12-30 after the app had compiled):
+ * worth another try, the download is the only thing left to redo. The online setup needs no
+ * bundle-time download at all (downloadBootstrapper in tauri.conf.json). */
+export function isTransientDownloadError(output) {
+  return /received fatal alert|failed to download|error sending request|connection (reset|closed|timed out)|operation timed out|temporary failure in name resolution/i.test(
+    output,
+  );
+}
+
 export const BUILD_TRIES = 5;
 export const RETRY_DELAY_MS = 3000;
+export const DOWNLOAD_RETRY_DELAY_MS = 15000;
 
 export function releaseConfig({ updater, signScript, offline }) {
   const config = { bundle: { createUpdaterArtifacts: updater && !offline } };
@@ -173,21 +185,25 @@ function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
-/** `pnpm tauri build`, run again (up to BUILD_TRIES, RETRY_DELAY_MS apart) when Windows refused the
- * freshly linked exe (1.0.0, the first i686 build); cargo has nothing left to compile then, so a
- * retry only links and bundles. Any other failure stops at once. Resolves to the tries it took. */
+/** `pnpm tauri build`, run again (up to BUILD_TRIES) when Windows refused the freshly linked exe
+ * (1.0.0, the first i686 build; RETRY_DELAY_MS apart) or the bundler's download of NSIS/WebView2
+ * failed on the network (DOWNLOAD_RETRY_DELAY_MS apart); cargo has nothing left to compile then,
+ * so a retry only links and bundles. Any other failure stops at once. Resolves to the tries it took. */
 export async function tauriBuild(configFile, arch, env, run = runOnce, wait = delay) {
   const command = tauriBuildCommand(configFile, arch);
   for (let attempt = 1; ; attempt += 1) {
     const { status, output } = await run(command, env);
     if (status === 0) return attempt;
-    if (attempt >= BUILD_TRIES || !isTransientLockError(output)) {
+    const locked = isTransientLockError(output);
+    const download = !locked && isTransientDownloadError(output);
+    if (attempt >= BUILD_TRIES || (!locked && !download)) {
       throw new Error(`tauri build failed${attempt > 1 ? ` after ${attempt} tries` : ""}`);
     }
+    const waitMs = download ? DOWNLOAD_RETRY_DELAY_MS : RETRY_DELAY_MS;
     console.log(
-      `tauri build: the exe was locked (try ${attempt} of ${BUILD_TRIES}), again in ${RETRY_DELAY_MS / 1000} s`,
+      `tauri build: ${download ? "the bundler download failed" : "the exe was locked"} (try ${attempt} of ${BUILD_TRIES}), again in ${waitMs / 1000} s`,
     );
-    await wait(RETRY_DELAY_MS);
+    await wait(waitMs);
   }
 }
 

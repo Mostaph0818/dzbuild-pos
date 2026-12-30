@@ -5,7 +5,9 @@ import { test } from "node:test";
 import {
   archLayout,
   BUILD_TRIES,
+  DOWNLOAD_RETRY_DELAY_MS,
   isFreeEdition,
+  isTransientDownloadError,
   isTransientLockError,
   mergeSums,
   ownerToolBuild,
@@ -158,6 +160,26 @@ test("a locked exe is tried again up to five times, 3 s apart; any other failure
   const broken = fake([{ status: 1, output: "error[E0308]: mismatched types" }]);
   await assert.rejects(tauriBuild("c.json", "x64", {}, broken.run, wait), /tauri build failed$/);
   assert.equal(broken.calls.length, 1);
+});
+
+test("a bundler download failure is tried again, 15 s apart", async () => {
+  assert.equal(DOWNLOAD_RETRY_DELAY_MS, 15000);
+  const tls =
+    "Downloading https://go.microsoft.com/fwlink/?linkid=2124701\n" +
+    "failed to bundle project: `io: received fatal alert: InternalError`";
+  assert.ok(isTransientDownloadError(tls));
+  assert.ok(!isTransientDownloadError("failed to bundle project: icon file not found"));
+  assert.ok(!isTransientDownloadError("error[E0308]: mismatched types"));
+
+  const waits = [];
+  const wait = async (ms) => waits.push(ms);
+  const results = [
+    { status: 1, output: tls },
+    { status: 0, output: "" },
+  ];
+  const run = async () => results.shift();
+  assert.equal(await tauriBuild("c.json", "x64", {}, run, wait), 2);
+  assert.deepEqual(waits, [15000]);
 });
 
 test("the free edition is read from license.toml (no owner tool, no sales contact)", () => {
