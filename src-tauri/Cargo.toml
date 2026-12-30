@@ -1,6 +1,6 @@
 [package]
 name = "mizanpos"
-description = "mizanpos: free, offline-first point of sale for Algerian shops"
+description = "mizanpos by Mostaph0818: offline point of sale for Algerian shops"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

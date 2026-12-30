@@ -881,7 +881,7 @@
     "terminal": "Poste",
     "openData": "Ouvrir le dossier des données",
     "openLogs": "Ouvrir les journaux techniques",
-    "tagline": "mizanpos fonctionne sans internet et garde vos données sur ce PC.",
+    "tagline": "mizanpos, un projet de Mostaph0818, fonctionne sans internet et garde vos données sur ce PC.",
     "free": "mizanpos est gratuit : pas de licence, pas de clé, pas d'abonnement. Les mises à jour sont gratuites aussi.",
     "basedOn": "Basé sur DZBuild POS. Sans affiliation avec DZBuild.",
     "lastCrash": "Dernier plantage : {{at}}",

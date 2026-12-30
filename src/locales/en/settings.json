@@ -881,7 +881,7 @@
     "terminal": "Terminal",
     "openData": "Open the data folder",
     "openLogs": "Open the technical logs",
-    "tagline": "mizanpos works without internet and keeps your data on this PC.",
+    "tagline": "mizanpos, a project by Mostaph0818, works without internet and keeps your data on this PC.",
     "free": "mizanpos is free: no licence, no key, no subscription. Updates are free too.",
     "basedOn": "Based on DZBuild POS. Not affiliated with DZBuild.",
     "lastCrash": "Last crash: {{at}}",

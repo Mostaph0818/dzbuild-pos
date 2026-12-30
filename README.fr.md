@@ -9,9 +9,9 @@
   </picture>
 </p>
 
-<p align="center"><i>Based on DZBuild POS. Not affiliated with DZBuild.</i></p>
+<p align="center">Un projet de <b>Mostaph0818</b></p>
 
-<h3 align="center">Logiciel de caisse et de gestion de stock gratuit pour les commerces algériens. Fonctionne hors ligne.</h3>
+<h3 align="center">Ma caisse pour les commerces algériens : vendre vite, stock carré, hors ligne.</h3>
 
 <p align="center">
   <a href="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml"><img src="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
@@ -25,10 +25,10 @@
   <img src="assets/screenshots/settings-ar.png" alt="Page des réglages de mizanpos, interface en arabe, thème sombre" width="820">
 </p>
 
-mizanpos est un logiciel Windows pour les commerces en Algérie : caisse, stock, crédit client
-(kridi), fournisseurs et factures conformes à la loi algérienne. L'interface et les documents
-imprimés existent en arabe, en français et en anglais. Il fonctionne sans internet et sans
-abonnement.
+J'ai construit mizanpos pour la réalité d'un comptoir algérien : douchette, tiroir-caisse,
+clients qui achètent à crédit (kridi) et papiers qui doivent suivre la loi algérienne. C'est un
+logiciel Windows qui gère caisse, stock, crédit client, fournisseurs et factures en arabe, français
+et anglais — sans internet, sans compte et sans abonnement. Vos données restent sur votre PC.
 
 ## Télécharger
 
@@ -47,12 +47,11 @@ Chaque version fournit un fichier `SHA256SUMS.txt` pour vérifier le télécharg
 > votre ordinateur ». Cliquez sur **Informations complémentaires**, puis **Exécuter quand même**,
 > seulement si le fichier vient de ce dépôt et que son SHA-256 correspond.
 
-## Pourquoi c'est gratuit
+## Pourquoi je l'ai fait ainsi
 
-Le logiciel est gratuit : pas de clé de licence, pas d'abonnement,
-pas de compte. Tout fonctionne hors ligne.
-
-mizanpos ne se lie à aucun site : catalogue, stock, ventes et sauvegardes restent sur ce PC.
+Un commerce ne doit pas arrêter de vendre parce qu'internet tombe ou qu'un abonnement expire.
+mizanpos est donc gratuit, ne se lie à aucun site, et garde catalogue, stock, ventes et
+sauvegardes sur ce PC.
 
 ## Fonctionnalités
 
@@ -83,13 +82,15 @@ Voir la section « Build from source » du [README anglais](README.md#build-from
 
 ## Contribuer
 
-Le projet est maintenu par Mostaph0818. Code, traductions et retours sur le matériel sont les
+mizanpos est mon projet (Mostaph0818) et je le maintiens. Code, traductions et retours sur le matériel sont les
 bienvenus : lisez [CONTRIBUTING.md](CONTRIBUTING.md) (en anglais). Questions dans les
 [Discussions](https://github.com/Mostaph0818/dzbuild-pos/discussions). Pour une faille de sécurité,
 suivez [SECURITY.md](SECURITY.md), jamais de ticket public.
 
 ## Licence
 
-Logiciel libre sous [GNU GPL version 3 ou ultérieure](LICENSE). « DZBuild » et son logo sont des marques de DZBuild, non couvertes par la licence : voir [TRADEMARKS.md](TRADEMARKS.md).
+Logiciel libre sous [GNU GPL version 3 ou ultérieure](LICENSE).
+
+Based on DZBuild POS. Not affiliated with DZBuild. « DZBuild » et son logo sont des marques de DZBuild, non couvertes par la licence : voir [TRADEMARKS.md](TRADEMARKS.md).
 
 Liens : [Releases GitHub](https://github.com/Mostaph0818/dzbuild-pos/releases)

@@ -9,9 +9,9 @@
   </picture>
 </p>
 
-<p align="center"><i>Based on DZBuild POS. Not affiliated with DZBuild.</i></p>
+<p align="center">A project by <b>Mostaph0818</b></p>
 
-<h3 align="center">Free point of sale and stock management for Algerian shops. Works offline.</h3>
+<h3 align="center">My point of sale for Algerian shops: sell fast, keep stock straight, work offline.</h3>
 
 <p align="center">
   <a href="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml"><img src="https://github.com/Mostaph0818/dzbuild-pos/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
@@ -25,10 +25,10 @@
   <img src="assets/screenshots/settings-ar.png" alt="mizanpos settings page, Arabic interface, dark theme" width="820">
 </p>
 
-mizanpos is a Windows desktop application for shops in Algeria. It handles the till, stock,
-customer credit (kridi), suppliers and the invoices required by Algerian law. The interface and the
-printed documents are available in Arabic, French and English. It runs without an internet
-connection and without a subscription.
+I built mizanpos for the reality of an Algerian shop counter: a barcode scanner, a cash drawer,
+customers who buy on kridi, and paperwork that has to match Algerian law. It is a Windows desktop
+app that runs the till, stock, customer credit, suppliers and invoices in Arabic, French and
+English — with no internet connection, no account and no subscription. Your data stays on your PC.
 
 ## Download
 
@@ -47,11 +47,10 @@ Each release includes a `SHA256SUMS.txt` file to check the download.
 > Click **More info**, then **Run anyway**, only if the file came from this
 > repository and its SHA-256 matches `SHA256SUMS.txt`.
 
-## Why it is free
+## Why I made it this way
 
-mizanpos is free: no licence key, no subscription, no account. All features work offline.
-
-mizanpos links to no website: the catalogue, stock, sales and backups stay on this PC.
+A shop should not stop selling because the internet dropped or a subscription expired. So mizanpos
+is free, links to no website, and keeps the catalogue, stock, sales and backups on this PC.
 
 The source still contains a licence module (`crates/pos-license`). It is turned off by `free = true`
 in `src-tauri/license.toml`.
@@ -133,7 +132,7 @@ including the list of features that must never be built.
 
 ## Contributing
 
-The project is maintained by Mostaph0818. Code, translations, documentation and hardware test reports are all welcome. Read
+mizanpos is my project (Mostaph0818), and I maintain it. Code, translations, documentation and hardware test reports are all welcome. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) first. Issues labelled
 [good first issue](https://github.com/Mostaph0818/dzbuild-pos/labels/good%20first%20issue) are a
 good place to start. Questions go to
@@ -158,8 +157,8 @@ or a pull request.
 mizanpos is free software, released under the
 [GNU General Public License, version 3 or later](LICENSE).
 
-The name "DZBuild" and its logo are trademarks of DZBuild and are not covered by
-the licence. See [TRADEMARKS.md](TRADEMARKS.md).
+Based on DZBuild POS. Not affiliated with DZBuild. The name "DZBuild" and its logo are
+trademarks of DZBuild and are not covered by the licence. See [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Links
 
