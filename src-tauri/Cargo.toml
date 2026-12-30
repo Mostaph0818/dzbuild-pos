@@ -7,7 +7,6 @@ rust-version.workspace = true
 authors.workspace = true
 license.workspace = true
 repository.workspace = true
-homepage.workspace = true
 publish.workspace = true
 
 [lib]
@@ -53,6 +52,8 @@ tauri-specta = { version = "=2.0.0-rc.25", features = ["derive", "typescript"] }
 specta = { workspace = true, features = ["serde_json"] }
 specta-typescript = "0.0.12"
 serde.workspace = true
+# `license.rs` parses the embedded `license.toml` seller file; contract tests read manifests.
+toml.workspace = true
 serde_json.workspace = true
 tracing.workspace = true
 tracing-appender = "0.2.5"
@@ -72,8 +73,6 @@ webview2-com = "0.39.1"
 windows-core = "0.62.2"
 
 [dev-dependencies]
-# Contract tests read the workspace manifest.
-toml.workspace = true
 # The test signing key and device (`license_tests.rs`, `commands::license_tests`).
 pos-license = { workspace = true, features = ["testkit"] }
 # Test photos for `products_pick_image` (`commands::m2_tests`); pos-docs does the real work.

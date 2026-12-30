@@ -1,7 +1,11 @@
 import type { Lang } from "@/lib/i18n";
 
 // One lazy chunk per page: the help works offline and costs nothing until it is opened.
-const files = import.meta.glob<string>("../../help/*/*.md", { query: "?raw", import: "default" });
+// The orders/settings-dzbuild stubs stay on disk pending deletion; they are not help pages.
+const files = import.meta.glob<string>(
+  ["../../help/*/*.md", "!../../help/*/orders.md", "!../../help/*/settings-dzbuild.md"],
+  { query: "?raw", import: "default" },
+);
 
 /** The page of `topic` in `lang` (French when that language lacks it), or `null` for no such page. */
 export async function loadHelpPage(lang: Lang, topic: string): Promise<string | null> {

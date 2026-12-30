@@ -10,11 +10,14 @@ import { SETTINGS_SECTIONS } from "@/features/settings/sections";
 import { LANGS, setLanguage } from "@/lib/i18n";
 import { mockCommands, renderWithProviders } from "@/test/render";
 
-const pages = import.meta.glob<string>("../../help/*/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-});
+const pages = import.meta.glob<string>(
+  ["../../help/*/*.md", "!../../help/*/orders.md", "!../../help/*/settings-dzbuild.md"],
+  {
+    query: "?raw",
+    import: "default",
+    eager: true,
+  },
+);
 const page = (lang: string, topic: string) => pages[`../../help/${lang}/${topic}.md`];
 const count = (text: string, prefix: string) => text.split("\n").filter((l) => l.startsWith(prefix)).length;
 
