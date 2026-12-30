@@ -553,23 +553,6 @@ pub const OPEN: &[&str] = &[
     "lan_confirm_close",
     // the DZBuild link: its state, sending what is already done, a link called off or ended
     // (the owner's data never waits for a licence)
-    "cloud_status",
-    "cloud_sync_now",
-    "cloud_notices",
-    "cloud_notice_dismiss",
-    "cloud_outbox_failed",
-    "cloud_outbox_retry",
-    "cloud_stock_reconcile",
-    "cloud_publish_list",
-    "cloud_devices",
-    "cloud_open_page",
-    "cloud_link_cancel",
-    "cloud_unlink",
-    "cloud_orders_list",
-    "cloud_orders_get",
-    "cloud_orders_seen",
-    "cloud_orders_quote",
-    "cloud_customer_flag",
     // updates, diagnostics, support, this PC's display
     "updates_status",
     "updates_check",
@@ -823,19 +806,6 @@ pub const NEVER_OPEN: &[&str] = &[
     "lan_promote",
     "lan_leave",
     // the DZBuild link: linking, publishing, importing, online orders
-    "cloud_link_start",
-    "cloud_device_flow_start",
-    "cloud_link_poll",
-    "cloud_link_choose",
-    "cloud_publish_set",
-    "cloud_import_online",
-    "cloud_orders_claim",
-    "cloud_orders_release",
-    "cloud_orders_prepare",
-    "cloud_orders_sell",
-    "cloud_orders_hand_over",
-    "cloud_orders_ship",
-    "cloud_orders_refuse",
     // M8 packs: every money, stock, document and register write — the float, deposits
     // and repairs, instalments, wholesale prices and packs, delivery rounds, customer orders and
     // appointments, loyalty and vouchers, jewellery, staff advances, zakat statements, payment types,

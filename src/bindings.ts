@@ -1233,9 +1233,6 @@ export type AssignedBarcode = {
 	barcode: string,
 };
 
-/**  One attempt at a time, behind one mutex: the size of `Linked` costs nothing worth a box. */
-/**  One attempt at a time, behind one mutex: the size of `Linked` costs nothing worth a box. */
-/**  One attempt at a time, behind one mutex: the size of `Linked` costs nothing worth a box. */
 /**
  *  One record's history (AUD-002: who, when, before → after) or one family of actions
  *  (`sale.`, `cash.`, `drawer.`…), newest first, keyset-paginated on `seq`.
@@ -3757,16 +3754,6 @@ export type ImportProgress = {
 /**  One batch of an import applied (`import-progress`). */
 export type ImportProgressEvent = ImportProgress;
 
-export type ImportReport = {
-	imported: number,
-	matched: number,
-	/**
-	 *  Products with variants the till cannot hold: no readable family, more than three axes,
-	 *  none listed, a family refused here, or a simple product here.
-	 */
-	skippedVariants: number,
-};
-
 export type InstallBlocker = { kind: "cashSessionOpen"; terminalCode: string; userName: string; openedAt: number };
 
 /**  A verified pack kept in the data folder. */
@@ -4771,7 +4758,6 @@ export type Notice = {
 
 export type NoticeKind = "oversold" | "credit_over_limit" | "store_credit_overdrawn" | "allocation_skipped" | "chain_rebased" | "journal_broken" | "offline_z" | "clock_skew" | "replay_rejected" | "version_mismatch" | "closure_unlinked";
 
-/**  The number of new online orders nobody opened yet changed (the nav badge, a soft sound). */
 export type OpenInput = {
 	mode: DiningMode,
 	tableId: string | null,
@@ -6481,9 +6467,6 @@ export type Reminder = {
 	due: DueState,
 };
 
-/**  A store the account may link (token response `stores[]`, `/v1/me`). */
-/**  A store the account may link (token response `stores[]`, `/v1/me`). */
-/**  A store the account may link (token response `stores[]`, `/v1/me`). */
 export type RemovableDrive = {
 	/**  `E:\` */
 	mount: string,
