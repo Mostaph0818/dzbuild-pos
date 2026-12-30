@@ -7,5 +7,5 @@ contact_links:
     url: https://github.com/Mostaph0818/dzbuild-pos/security/advisories/new
     about: Please report security problems privately, never in a public issue.
   - name: Download and help for shops
-    url: https://dzbuild.com/pos
+    url: https://github.com/Mostaph0818/dzbuild-pos/releases
     about: Download mizanpos and get help using it in your shop.

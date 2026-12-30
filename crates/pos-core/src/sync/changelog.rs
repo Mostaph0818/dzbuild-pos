@@ -1,4 +1,4 @@
-//! The change feed of spec §5.1 (`changelog`), shared by the DZBuild link (M7) and the LAN (M5).
+//! The change feed of spec §5.1 (`changelog`), used by the LAN (M5).
 //! Triggers of migration 0006 write it only while a reader is registered; each reader keeps its
 //! position in `sync_cursors` (kind `changelog`) and moves it in the same transaction as what it
 //! derived from the rows; rows every reader has passed are pruned. Payloads carry routing fields
@@ -8,7 +8,7 @@ use crate::error::AppError;
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde_json::Value;
 
-pub const CLOUD_CONSUMER: &str = "changelog:cloud";
+pub const TEST_CONSUMER: &str = "changelog:test";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ChangeOp {
@@ -151,7 +151,7 @@ mod tests {
     fn readers_register_at_the_head_read_advance_and_prune() {
         let db = Db::open_memory().unwrap();
         touch_product(&db);
-        let start = db.write(|tx| register(tx, CLOUD_CONSUMER, 1)).unwrap();
+        let start = db.write(|tx| register(tx, TEST_CONSUMER, 1)).unwrap();
         assert_eq!(start, 0, "nothing was written before the first reader");
         // Registered before the rows: a reader registered later starts at the head and has
         // passed every row already written.
@@ -167,7 +167,7 @@ mod tests {
         assert_eq!(late, rows[1].seq, "a later reader starts at the head");
         db.write(|tx| unregister(tx, "changelog:lan:C3")).unwrap();
         let first = rows[0].seq;
-        db.write(move |tx| advance(tx, CLOUD_CONSUMER, first, 3))
+        db.write(move |tx| advance(tx, TEST_CONSUMER, first, 3))
             .unwrap();
         assert_eq!(
             db.write(|tx| prune(tx)).unwrap(),
@@ -181,14 +181,14 @@ mod tests {
             1,
             "only rows every reader passed"
         );
-        db.write(move |tx| advance(tx, CLOUD_CONSUMER, first - 1, 5))
+        db.write(move |tx| advance(tx, TEST_CONSUMER, first - 1, 5))
             .unwrap();
         assert_eq!(
-            db.read(|c| position(c, CLOUD_CONSUMER)).unwrap(),
+            db.read(|c| position(c, TEST_CONSUMER)).unwrap(),
             Some(first),
             "positions never go back"
         );
-        db.write(|tx| unregister(tx, CLOUD_CONSUMER)).unwrap();
+        db.write(|tx| unregister(tx, TEST_CONSUMER)).unwrap();
         db.write(|tx| unregister(tx, "changelog:lan:C2")).unwrap();
         touch_product(&db);
         assert_eq!(

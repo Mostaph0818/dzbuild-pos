@@ -227,7 +227,6 @@ pub fn load_receipt(
             original_number: original.as_deref(),
             duplicate,
         })?;
-        receipt.store_url = pos_core::cloud::store::receipt_url(conn)?;
         // M8: a restaurant ticket names its table or takeaway number (RST-009), and a ticket
         // that earned points says so with the customer's balance (LOY-002).
         receipt.dining =

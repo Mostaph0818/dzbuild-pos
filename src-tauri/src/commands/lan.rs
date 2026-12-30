@@ -205,7 +205,7 @@ fn firewall(st: &AppState) -> Result<FirewallCheck, AppError> {
 
 /// A PC not yet set up may join a main PC (it only receives data once the owner of the main PC
 /// shows a code); once set up, only its owner may replace its database by a till's copy, and
-/// never while it holds paired tills' books or is linked to DZBuild ([`join_refused`]).
+/// never while it holds paired tills' books ([`join_refused`]).
 pub(crate) fn may_join(st: &AppState) -> Result<(), AppError> {
     st.demo_guard()?;
     owner_once_set_up(st)?;
@@ -214,13 +214,9 @@ pub(crate) fn may_join(st: &AppState) -> Result<(), AppError> {
 
 /// Checked before any network call, so the wizard says it at its first step and no pairing code
 /// is spent: a main PC with paired tills would archive their tickets, Z and journals and orphan
-/// them (`lan_tills_paired`, as `become_standalone`); a PC linked to DZBuild would drop its link
-/// silently and archive its unsent uploads (`cloud_unlink_first`).
+/// them (`lan_tills_paired`, as `become_standalone`).
 fn join_refused(st: &AppState) -> Result<(), AppError> {
-    st.db.read(|c| {
-        role::host_releasable(c)?;
-        pos_core::cloud::store::refuse_while_linked(c)
-    })
+    st.db.read(role::host_releasable)
 }
 
 /// The owner's session once this PC is set up; `None` on a new PC (no shop, no user yet).

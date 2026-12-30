@@ -7,7 +7,6 @@ import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Sheet } from "@/components/ui/sheet";
-import { BuyerFlag } from "@/features/orders/BuyerFlag";
 import { toAsciiDigits } from "@/lib/digits";
 import { useCustomer, useCustomerSearch, useLastTicket, useQuickCreateCustomer } from "@/lib/ipc/customers";
 import type { Customer, CustomerHit, Session } from "@/lib/ipc/types";
@@ -209,8 +208,6 @@ export function CustomerPicker({ ctx, onClose }: { ctx: PosContext; onClose: () 
           >
             <CustomerName customer={current.data} />
             {seesCredit ? <CreditFigures customer={current.data} /> : null}
-            {/* DZB-015: DZBuild's flag on his number, a warning only (nothing while unlinked) */}
-            <BuyerFlag phone={current.data.phone} />
             <div className="flex flex-wrap gap-2">
               <Button
                 variant="outline"

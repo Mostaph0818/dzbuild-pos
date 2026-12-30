@@ -52,8 +52,7 @@ Chaque version fournit un fichier `SHA256SUMS.txt` pour vérifier le télécharg
 Le logiciel est gratuit : pas de clé de licence, pas d'abonnement,
 pas de compte. Tout fonctionne hors ligne.
 
-Un commerce qui vend aussi en ligne peut relier sa caisse à une boutique DZBuild (catalogue, stock,
-commandes en ligne). Ce lien est facultatif.
+mizanpos ne se lie à aucun site : catalogue, stock, ventes et sauvegardes restent sur ce PC.
 
 ## Fonctionnalités
 
@@ -93,5 +92,4 @@ suivez [SECURITY.md](SECURITY.md), jamais de ticket public.
 
 Logiciel libre sous [GNU GPL version 3 ou ultérieure](LICENSE). « DZBuild » et son logo sont des marques de DZBuild, non couvertes par la licence : voir [TRADEMARKS.md](TRADEMARKS.md).
 
-Liens : [Releases GitHub](https://github.com/Mostaph0818/dzbuild-pos/releases) ·
-[créer une boutique DZBuild](https://dzbuild.com/register)
+Liens : [Releases GitHub](https://github.com/Mostaph0818/dzbuild-pos/releases)

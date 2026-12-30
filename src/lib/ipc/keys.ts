@@ -124,17 +124,6 @@ export const qk = {
   lanNotices: (includeAcknowledged: boolean) => ["lan", "notices", includeAcknowledged] as const,
   lanFirewall: ["lan", "firewall"] as const,
   lanDiscover: ["lan", "discover"] as const,
-  cloudStatus: ["cloud", "status"] as const,
-  cloudAttempt: ["cloud", "attempt"] as const,
-  cloudNotices: ["cloud", "notices"] as const,
-  cloudFailed: ["cloud", "failed"] as const,
-  cloudPublish: (query: unknown) => ["cloud", "publish", query] as const,
-  cloudDevices: ["cloud", "devices"] as const,
-  onlineOrders: (query: unknown) => ["onlineOrders", "list", query] as const,
-  onlineOrder: (id: string) => ["onlineOrders", "one", id] as const,
-  onlineOrderQuote: (id: string, label: string, tenders: unknown) =>
-    ["onlineOrders", "quote", id, label, tenders] as const,
-  customerFlag: (phone: string | null) => ["onlineOrders", "flag", phone] as const,
   updates: ["updates"] as const,
   diagnostics: ["diagnostics"] as const,
   lastCrash: ["diagnostics", "lastCrash"] as const,
@@ -284,9 +273,6 @@ export const PRIVATE_KEYS = [
   ["scale"],
   // The tills and notices need `settings.data`.
   ["lan"],
-  // the owner's link attempt, notices and publish list; buyers' details on online orders
-  ["cloud"],
-  ["onlineOrders"],
   // M8 Task 20: what the pack screens read depends on the signed-in user's permissions.
   qk.flexy,
   qk.deposits,

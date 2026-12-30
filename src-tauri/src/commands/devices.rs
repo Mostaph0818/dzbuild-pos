@@ -44,9 +44,6 @@ pub struct DisplayShop {
     pub logo: Option<String>,
     pub show_logo: bool,
     pub thanks_seconds: u8,
-    /// "Commandez en ligne": the linked DZBuild store and its QR, when the owner prints it.
-    pub store_url: Option<String>,
-    pub store_qr: Option<pos_docs::a4::qr::QrMatrix>,
 }
 
 /// Any signed-in user: the top bar's device dots.
@@ -285,13 +282,9 @@ pub(crate) fn current(st: &AppState) -> Result<Option<DisplayFrame>, AppError> {
 
 pub(crate) fn shop_branding(st: &AppState) -> Result<DisplayShop, AppError> {
     let screen = st.hw.config().map_err(hw_error)?.display.screen;
-    let (company, logo, url) = st.db.read(|c| {
-        Ok((
-            pos_core::company::get(c)?,
-            pos_core::company::logo(c)?,
-            pos_core::cloud::store::receipt_url(c)?,
-        ))
-    })?;
+    let (company, logo) = st
+        .db
+        .read(|c| Ok((pos_core::company::get(c)?, pos_core::company::logo(c)?)))?;
     let company = company.ok_or_else(|| AppError::conflict("setup_required"))?;
     let logo = logo
         .filter(|_| screen.show_logo)
@@ -303,8 +296,6 @@ pub(crate) fn shop_branding(st: &AppState) -> Result<DisplayShop, AppError> {
         logo,
         show_logo: screen.show_logo,
         thanks_seconds: screen.thanks_seconds,
-        store_qr: url.as_deref().and_then(pos_docs::a4::qr::qr),
-        store_url: url,
     })
 }
 

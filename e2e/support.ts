@@ -159,18 +159,14 @@ export const SCREENS: readonly Screen[] = [
   // M8: the cash page's flexy tab, and the repair and service board
   { name: "cash-flexy", mode: "shop", route: "/cash?tab=flexy", ready: backOffice },
   { name: "services", mode: "shop", route: "/services", ready: backOffice },
-  // M8: the instalment contracts and the customer orders (`/orders` is the online store's)
+  // M8: the instalment contracts and the customer orders
   { name: "instalments", mode: "shop", route: "/instalments", ready: backOffice },
   { name: "customer-orders", mode: "shop", route: "/customer-orders", ready: backOffice },
   // M8: the delivery rounds of a wholesaler
   { name: "rounds", mode: "shop", route: "/rounds", ready: backOffice },
-  // M7: the online orders of a linked DZBuild store (the fake shop is not linked)
-  { name: "orders", mode: "shop", route: "/orders", ready: backOffice },
   // M5: the shop's network, on a single PC
   { name: "settings-network", mode: "shop", route: "/settings/network", ready: backOffice },
   { name: "settings-backups", mode: "shop", route: "/settings/backups", ready: backOffice },
-  // M7: the optional DZBuild link, unlinked
-  { name: "settings-dzbuild", mode: "shop", route: "/settings/dzbuild", ready: backOffice },
   { name: "settings-updates", mode: "shop", route: "/settings/updates", ready: backOffice },
   // M8: the activity template, the module switches and the till screen
   { name: "settings-activity", mode: "shop", route: "/settings/activity", ready: backOffice },

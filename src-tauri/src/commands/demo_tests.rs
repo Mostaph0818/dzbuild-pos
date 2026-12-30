@@ -117,8 +117,6 @@ fn the_demo_shop_refuses_the_network_dzbuild_and_the_real_backup_media() {
         code(super::lan::pairing_code(&st).map(drop)),
         code(super::lan::promote(&st, pos_core::demo::OWNER_PIN)),
         code(super::lan::leave(&st, pos_core::demo::OWNER_PIN)),
-        code(super::cloud::link_start(&st, Lang::Fr).map(drop)),
-        code(super::cloud::device_flow_start(&st).map(drop)),
         code(super::backup::mirror_set(&st, dir.path().join("stick")).map(drop)),
         code(super::backup::mirror_clear(&st).map(drop)),
         code(super::backup::to_drive(&st, "E:\\").map(drop)),

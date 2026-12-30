@@ -821,67 +821,6 @@ export const commands = {
 	hardwareDoctor: () => __TAURI_INVOKE<PrinterIssue[]>("hardware_doctor"),
 	/**  A test label on `printer`, saved or not yet. */
 	hardwareTestLabel: (printer: LabelPrinterConfig, lang: Lang) => __TAURI_INVOKE<PrintOutcome>("hardware_test_label", { printer, lang }),
-	/**  The link and sync state (the top bar's dot, Settings › DZBuild): any signed-in user. */
-	cloudStatus: () => __TAURI_INVOKE<SyncStatus>("cloud_status"),
-	/**  Starts the browser sign-in and opens the system browser on DZBuild's page. */
-	cloudLinkStart: (lang: Lang) => __TAURI_INVOKE<LinkStart_Serialize>("cloud_link_start", { lang }),
-	/**  Starts the phone sign-in: a code and its QR, approved on DZBuild from a phone. */
-	cloudDeviceFlowStart: () => __TAURI_INVOKE<LinkStart_Serialize>("cloud_device_flow_start"),
-	cloudLinkPoll: () => __TAURI_INVOKE<{
-	id: string,
-	kind: AttemptKind,
-	state: AttemptState_Serialize,
-	/**  The browser flow's URL, shown with "copy" for a PC whose default browser will not open. */
-	authorizeUrl: string | null,
-	device: DeviceCodeView | null,
-	expiresAt: number,
-} | null>("cloud_link_poll"),
-	/**
-	 *  Links the store the owner chose (fetches its profile, registers this till: seconds on a slow
-	 *  line).
-	 */
-	cloudLinkChoose: (storeId: string) => __TAURI_INVOKE<CloudLink>("cloud_link_choose", { storeId }),
-	cloudLinkCancel: () => __TAURI_INVOKE<null>("cloud_link_cancel"),
-	cloudUnlink: (pin: string) => __TAURI_INVOKE<UnlinkOutcome>("cloud_unlink", { pin }),
-	cloudSyncNow: () => __TAURI_INVOKE<null>("cloud_sync_now"),
-	cloudNotices: () => __TAURI_INVOKE<CloudNotice[]>("cloud_notices"),
-	cloudNoticeDismiss: (id: string) => __TAURI_INVOKE<null>("cloud_notice_dismiss", { id }),
-	cloudOutboxFailed: () => __TAURI_INVOKE<FailedItem[]>("cloud_outbox_failed"),
-	cloudOutboxRetry: (id: string) => __TAURI_INVOKE<null>("cloud_outbox_retry", { id }),
-	cloudPublishList: (query: PublishQuery) => __TAURI_INVOKE<PublishRow[]>("cloud_publish_list", { query }),
-	cloudPublishSet: (change: PublishChange) => __TAURI_INVOKE<number>("cloud_publish_set", { change }),
-	/**
-	 *  "Recaler le stock en ligne": the next sync sends the local level of `product_ids` (every
-	 *  product sent so far when `None`).
-	 */
-	cloudStockReconcile: (productIds: string[] | null) => __TAURI_INVOKE<number>("cloud_stock_reconcile", { productIds }),
-	/**  "Importer les produits de ma boutique en ligne" (a store that already sells online). */
-	cloudImportOnline: () => __TAURI_INVOKE<ImportReport>("cloud_import_online"),
-	cloudDevices: () => __TAURI_INVOKE<DeviceRow[]>("cloud_devices"),
-	/**  Opens a DZBuild page in the system browser (never in the app's window). */
-	cloudOpenPage: (page: CloudPage) => __TAURI_INVOKE<null>("cloud_open_page", { page }),
-	cloudOrdersList: (query: OrderQuery) => __TAURI_INVOKE<OnlineOrderSummary[]>("cloud_orders_list", { query }),
-	cloudOrdersGet: (id: string) => __TAURI_INVOKE<OnlineOrder>("cloud_orders_get", { id }),
-	cloudOrdersSeen: (ids: string[]) => __TAURI_INVOKE<number>("cloud_orders_seen", { ids }),
-	/**  Asks DZBuild first (3 s): another device's claim is refused, an unreachable DZBuild queues it. */
-	cloudOrdersClaim: (id: string) => __TAURI_INVOKE<OnlineOrder>("cloud_orders_claim", { id }),
-	cloudOrdersRelease: (id: string) => __TAURI_INVOKE<OnlineOrder>("cloud_orders_release", { id }),
-	cloudOrdersPrepare: (id: string) => __TAURI_INVOKE<OnlineOrder>("cloud_orders_prepare", { id }),
-	/**  The order as the till prices it (online prices, discount, delivery fee) with `tenders`. */
-	cloudOrdersQuote: (id: string, shippingLabel: string, tenders: PaymentInput[]) => __TAURI_INVOKE<PaymentPreview_Serialize>("cloud_orders_quote", { id, shippingLabel, tenders }),
-	cloudOrdersSell: (request: OrderSaleRequest_Deserialize) => __TAURI_INVOKE<SaleDone_Serialize>("cloud_orders_sell", { request }),
-	/**
-	 *  An order paid online, handed over at the shop or to a courier (`courier`): a ticket settled by
-	 *  the online payment, never cash.
-	 */
-	cloudOrdersHandOver: (id: string, shippingLabel: string, courier: boolean, printReceipt: boolean) => __TAURI_INVOKE<SaleDone_Serialize>("cloud_orders_hand_over", { id, shippingLabel, courier, printReceipt }),
-	cloudOrdersShip: (id: string, shippingLabel: string, customerId: string | null) => __TAURI_INVOKE<Document>("cloud_orders_ship", { id, shippingLabel, customerId }),
-	cloudOrdersRefuse: (id: string, reason: RefuseReason, note: string | null) => __TAURI_INVOKE<OnlineOrder>("cloud_orders_refuse", { id, reason, note }),
-	/**  A flag DZBuild shares for this phone (a warning, never a refusal). */
-	cloudCustomerFlag: (phone: string) => __TAURI_INVOKE<{
-	isBanned: boolean,
-	fraudScore: number | null,
-} | null>("cloud_customer_flag", { phone }),
 	updatesStatus: () => __TAURI_INVOKE<UpdateStatus>("updates_status"),
 	updatesCheck: () => __TAURI_INVOKE<UpdateStatus>("updates_check"),
 	/**  Starts the download in the background and answers at once; `update-progress` events follow. */
@@ -980,11 +919,9 @@ export const events = {
 	lanCloseRequested: makeEvent<LanCloseRequested>("lan-close-requested"),
 	lanPairProgress: makeEvent<LanPairProgress>("lan-pair-progress"),
 	lanStatusChanged: makeEvent<LanStatusChanged>("lan-status-changed"),
-	onlineOrdersChanged: makeEvent<OnlineOrdersChanged>("online-orders-changed"),
 	printFailed: makeEvent<PrintFailed>("print-failed"),
 	printHostWake: makeEvent<PrintHostWake>("print-host-wake"),
 	serialScanned: makeEvent<SerialScanned>("serial-scanned"),
-	syncStatusChanged: makeEvent<SyncStatusChanged>("sync-status-changed"),
 	updateProgress: makeEvent<UpdateProgress>("update-progress"),
 	weightChanged: makeEvent<WeightChanged>("weight-changed"),
 };
@@ -1296,39 +1233,9 @@ export type AssignedBarcode = {
 	barcode: string,
 };
 
-export type AttemptKind = "browser" | "device";
-
 /**  One attempt at a time, behind one mutex: the size of `Linked` costs nothing worth a box. */
-export type AttemptState = AttemptState_Serialize | AttemptState_Deserialize;
-
 /**  One attempt at a time, behind one mutex: the size of `Linked` costs nothing worth a box. */
-export type AttemptState_Deserialize = ({ state: "waiting" }) & { code?: never; link?: never; stores?: never } | ({ state: "chooseStore"; stores: RemoteStore_Deserialize[] }) & { code?: never; link?: never } | ({ state: "finishing" }) & { code?: never; link?: never; stores?: never } | ({ state: "linked"; link: CloudLink }) & { code?: never; stores?: never } | ({ state: "failed"; code: string }) & { link?: never; stores?: never } | ({ state: "cancelled" }) & { code?: never; link?: never; stores?: never };
-
 /**  One attempt at a time, behind one mutex: the size of `Linked` costs nothing worth a box. */
-export type AttemptState_Serialize = ({ state: "waiting" }) & { code?: never; link?: never; stores?: never } | ({ state: "chooseStore"; stores: RemoteStore_Serialize[] }) & { code?: never; link?: never } | ({ state: "finishing" }) & { code?: never; link?: never; stores?: never } | ({ state: "linked"; link: CloudLink }) & { code?: never; stores?: never } | ({ state: "failed"; code: string }) & { link?: never; stores?: never } | ({ state: "cancelled" }) & { code?: never; link?: never; stores?: never };
-
-export type AttemptView = AttemptView_Serialize | AttemptView_Deserialize;
-
-export type AttemptView_Deserialize = {
-	id: string,
-	kind: AttemptKind,
-	state: AttemptState_Deserialize,
-	/**  The browser flow's URL, shown with "copy" for a PC whose default browser will not open. */
-	authorizeUrl: string | null,
-	device: DeviceCodeView | null,
-	expiresAt: number,
-};
-
-export type AttemptView_Serialize = {
-	id: string,
-	kind: AttemptKind,
-	state: AttemptState_Serialize,
-	/**  The browser flow's URL, shown with "copy" for a PC whose default browser will not open. */
-	authorizeUrl: string | null,
-	device: DeviceCodeView | null,
-	expiresAt: number,
-};
-
 /**
  *  One record's history (AUD-002: who, when, before → after) or one family of actions
  *  (`sale.`, `cash.`, `drawer.`…), newest first, keyset-paginated on `seq`.
@@ -1881,62 +1788,6 @@ export type ClosureChainReport = {
 	lastHash: string,
 };
 
-export type CloudLink = {
-	id: string,
-	accountSub: string,
-	accountName: string | null,
-	storeId: string,
-	storeName: string,
-	storeLanguage: Lang,
-	storePlan: string | null,
-	publicUrl: string | null,
-	locationId: string | null,
-	deviceId: string | null,
-	scopes: string[],
-	stockDeduction: string | null,
-	activeProductsCap: number | null,
-	status: LinkStatus,
-	linkedAt: number,
-	lastSyncAt: number | null,
-};
-
-/**
- *  Something the owner should know about the link, said once and counted (never a toast storm).
- *  `code` is translated by the UI (`sync:notices.<code>`), `subject` names what it is about (an
- *  endpoint, a product, an order), `details` fill the sentence.
- */
-export type CloudNotice = {
-	id: string,
-	kind: CloudNoticeKind,
-	code: string,
-	subject: string,
-	details: JsonValue,
-	count: number,
-	firstAt: number,
-	lastAt: number,
-	dismissed: boolean,
-};
-
-/**
- *  What a DZBuild notice is about (`CloudNotice::kind`). Named apart from the shop network's
- *  `NoticeKind` (M5): `src/bindings.ts` gives every exported type one name.
- */
-export type CloudNoticeKind = "not_ready" | "plan_cap" | "conflict" | "relink" | "revoked" | "failed_items" | "order" | "stock" | 
-/**
- *  The automatic online backup of 0.7–0.9, removed in 1.0.0 (free edition, no cloud
- *  storage). Never raised any more; kept so a `cloud_notices` row of an older version still
- *  reads (`notices` leaves those rows out).
- */
-"backup";
-
-export type CloudPage = 
-/**  Create a DZBuild account (with the POS campaign). */
-"signup" | 
-/**  DZBuild's connected devices page (revoke this till from there too). */
-"devices" | 
-/**  The linked online store. */
-"store";
-
 export type CodePage = 
 /**  PC858: PC850 with the euro sign at 0xD5. */
 "pc858" | 
@@ -2354,11 +2205,6 @@ export type CustomerDisplayUpdate = {
 	frame: DisplayFrame,
 };
 
-export type CustomerFlag = {
-	isBanned: boolean,
-	fraudScore: number | null,
-};
-
 export type CustomerHit = {
 	id: string,
 	code: string,
@@ -2613,22 +2459,7 @@ export type DepositQuote = {
 	toReceive: Money,
 };
 
-export type DeviceCodeView = {
-	userCode: string,
-	verificationUri: string,
-	verificationUriComplete: string | null,
-	expiresAt: number,
-};
-
 export type DeviceKind = "scale" | "vfd" | "serial_scanner";
-
-export type DeviceRow = {
-	id: string,
-	name: string | null,
-	appVersion: string | null,
-	lastSeenAt: number | null,
-	thisTill: boolean,
-};
 
 export type DeviceState = 
 /**  Not configured on this PC. */
@@ -2741,9 +2572,6 @@ export type DisplayShop = {
 	logo: string | null,
 	showLogo: boolean,
 	thanksSeconds: number,
-	/**  "Commandez en ligne": the linked DZBuild store and its QR, when the owner prints it. */
-	storeUrl: string | null,
-	storeQr: QrMatrix | null,
 };
 
 export type DisplayWeight = {
@@ -3213,13 +3041,6 @@ export type DueStatus = "paid" |
 /**  Past its date and not fully paid. */
 "overdue" | "upcoming";
 
-export type EntityCount = {
-	kind: OutboxKind,
-	pending: number,
-	failed: number,
-	lastSentAt: number | null,
-};
-
 export type EntryKind = "sale_credit" | "voucher_redeemed" | "purchase" | "payment" | "refund" | "return" | "adjustment" | "opening";
 
 /**
@@ -3444,26 +3265,7 @@ export type ExportedCustomer = {
  *  The only pages the app opens in the browser: the webview names one of these, never a URL.
  *  (`LinkKind` already names the links between documents.)
  */
-export type ExternalLink = "webview2_download" | "dzbuild_site" | "download_page" | 
-/**
- *  A DZBuild account (and the shop's website) for a shop without one: Settings › About, the
- *  setup wizard's last step.
- */
-"dzbuild_register" | 
-/**  DZBuild's tips and guides for shop owners (Settings › About). */
-"dzbuild_blog";
-
-export type FailedItem = {
-	id: string,
-	kind: OutboxKind,
-	entityId: string,
-	/**  The document number or the product name, for the owner. */
-	label: string | null,
-	code: string,
-	details: JsonValue | null,
-	attempts: number,
-	createdAt: number,
-};
+export type ExternalLink = "webview2_download" | "download_page";
 
 /**  A field of the entity with its label in the user's language. */
 export type FieldInfo = {
@@ -4656,27 +4458,7 @@ export type LinkKind =
 /**  A quote was sold at the till. */
 "sold_from_quote";
 
-export type LinkStart = LinkStart_Serialize | LinkStart_Deserialize;
-
-export type LinkStart_Deserialize = {
-	attempt: AttemptView_Deserialize,
-	/**  The phone flow: the verification link as a QR the owner scans. */
-	qr: QrMatrix | null,
-};
-
-export type LinkStart_Serialize = {
-	attempt: AttemptView_Serialize,
-	/**  The phone flow: the verification link as a QR the owner scans. */
-	qr: QrMatrix | null,
-};
-
 export type LinkState = "connecting" | "online" | "offline" | "replaying" | "behind" | "attention" | "version_mismatch";
-
-export type LinkStatus = "linked" | 
-/**  The refresh token was refused: the tokens are gone, the outbox and the map wait. */
-"relink_required" | 
-/**  DZBuild revoked this device or the link. */
-"revoked" | "unlinked";
 
 /**  A link with the document at its other end. */
 export type LinkedDocument = {
@@ -4989,74 +4771,7 @@ export type Notice = {
 
 export type NoticeKind = "oversold" | "credit_over_limit" | "store_credit_overdrawn" | "allocation_skipped" | "chain_rebased" | "journal_broken" | "offline_z" | "clock_skew" | "replay_rejected" | "version_mismatch" | "closure_unlinked";
 
-export type OnlineOrder = {
-	id: string,
-	remoteId: string,
-	orderNumber: string,
-	remoteStatus: string,
-	localState: OrderState,
-	deliveryType: string,
-	paymentMethod: string,
-	/**  DZBuild's payment status as sent (`pending`, `paid`…); none before migration 0009. */
-	paymentStatus: string | null,
-	customerName: string | null,
-	customerPhone: string | null,
-	wilayaId: number | null,
-	commune: string | null,
-	address: string | null,
-	customerNotes: string | null,
-	subtotal: Money,
-	shippingCost: Money,
-	discount: Money,
-	total: Money,
-	claimedByMe: boolean,
-	claimedElsewhere: boolean,
-	claimConfirmed: boolean,
-	localDocumentId: string | null,
-	localDocumentNumber: string | null,
-	refuseReason: string | null,
-	remoteCreatedAt: number,
-	lines: OnlineOrderLine[],
-};
-
-export type OnlineOrderLine = {
-	lineNo: number,
-	productId: string | null,
-	productName: string,
-	variantName: string | null,
-	sku: string | null,
-	unitPrice: Money,
-	qty: Qty,
-	total: Money,
-	/**  The shop's price today, to show a difference before selling. */
-	localPrice: Money | null,
-};
-
-export type OnlineOrderSummary = {
-	id: string,
-	orderNumber: string,
-	remoteStatus: string,
-	localState: OrderState,
-	deliveryType: string,
-	paymentMethod: string,
-	/**  DZBuild's payment status as sent (`pending`, `paid`…); none before migration 0009. */
-	paymentStatus: string | null,
-	customerName: string | null,
-	wilayaId: number | null,
-	total: Money,
-	items: number,
-	claimedByMe: boolean,
-	claimedElsewhere: boolean,
-	claimConfirmed: boolean,
-	remoteCreatedAt: number,
-	seen: boolean,
-};
-
 /**  The number of new online orders nobody opened yet changed (the nav badge, a soft sound). */
-export type OnlineOrdersChanged = {
-	unseen: number,
-};
-
 export type OpenInput = {
 	mode: DiningMode,
 	tableId: string | null,
@@ -5107,14 +4822,6 @@ export type OrderEvent = {
 	userName: string,
 };
 
-export type OrderFilter = 
-/**  New, claimed or prepared. */
-"open" | 
-/**  Claimed or prepared by this till. */
-"mine" | 
-/**  Fulfilled, refused or closed. */
-"done" | "all";
-
 export type OrderInput = {
 	supplierId: string,
 	lines: PurchaseLineInput[],
@@ -5132,41 +4839,6 @@ export type OrderLine = {
 	totalTtc: Money,
 };
 
-export type OrderQuery = {
-	filter: OrderFilter,
-	limit: number | null,
-};
-
-export type OrderSaleRequest = OrderSaleRequest_Serialize | OrderSaleRequest_Deserialize;
-
-export type OrderSaleRequest_Deserialize = {
-	id: string,
-	/**  The delivery fee's line label, in the till's language ("Livraison", "التوصيل"). */
-	shippingLabel: string,
-	payments: PaymentInput[],
-	printReceipt: boolean,
-	/**
-	 *  The packs' part of the sale (M8: prescriptions, serials, buyer, payment types), empty
-	 *  by default.
-	 */
-	extras?: SaleExtras_Deserialize,
-};
-
-export type OrderSaleRequest_Serialize = {
-	id: string,
-	/**  The delivery fee's line label, in the till's language ("Livraison", "التوصيل"). */
-	shippingLabel: string,
-	payments: PaymentInput[],
-	printReceipt: boolean,
-	/**
-	 *  The packs' part of the sale (M8: prescriptions, serials, buyer, payment types), empty
-	 *  by default.
-	 */
-	extras?: SaleExtras_Serialize,
-};
-
-export type OrderState = "new" | "claimed" | "prepared" | "fulfilled" | "refused" | "closed";
-
 export type OrderStatus = "draft" | "sent" | "partial" | "received" | "cancelled";
 
 export type OrderSummary = {
@@ -5180,8 +4852,6 @@ export type OrderSummary = {
 	held: Money,
 	daysOpen: number,
 };
-
-export type OutboxKind = "product_upsert" | "media_upload" | "stock_batch" | "pos_sale" | "pos_refund" | "closure" | "order_claim" | "order_status" | "order_cancel";
 
 export type OverrideGrant = {
 	approverId: string,
@@ -5495,7 +5165,7 @@ export type PendingKind =
 
 export type Permission = "sales.create" | "sales.discount" | "sales.price_override" | "sales.void_line" | "sales.hold" | "sales.return" | "sales.reprint" | "sales.view_all" | "cash.open" | "cash.close" | "cash.paid_in_out" | "cash.view_expected" | "cash.view_history" | "products.view" | "products.edit" | "products.price" | "products.import" | "products.labels" | "stock.view" | "stock.adjust" | "stock.count" | "stock.transfer" | "purchases.view" | "purchases.manage" | "suppliers.manage" | "customers.view" | "customers.manage" | "credit.view" | "credit.collect" | "credit.limit_override" | 
 /**  Read and write the controlled-medicine register (health data, pharmacy pack only). */
-"pharmacy.register" | "documents.invoice" | "documents.quote" | "documents.delivery" | "documents.credit_note" | "reports.sales" | "reports.stock" | "reports.profit" | "reports.cash" | "reports.tax" | "settings.company" | "settings.users" | "settings.hardware" | "settings.data" | "settings.dzbuild" | "audit.view";
+"pharmacy.register" | "documents.invoice" | "documents.quote" | "documents.delivery" | "documents.credit_note" | "reports.sales" | "reports.stock" | "reports.profit" | "reports.cash" | "reports.tax" | "settings.company" | "settings.users" | "settings.hardware" | "settings.data" | "audit.view";
 
 export type PermissionGroup = "sales" | "cash" | "products" | "stock" | "purchases" | "customers" | "documents" | "reports" | "settings" | "audit";
 
@@ -6302,31 +5972,6 @@ export type PromotionInput = {
 	active: boolean,
 };
 
-export type PublishChange = {
-	productIds: string[],
-	publish: boolean,
-	draft: boolean,
-};
-
-export type PublishQuery = {
-	text: string | null,
-	onlyPublished: boolean,
-	limit: number | null,
-};
-
-export type PublishRow = {
-	productId: string,
-	name: string,
-	reference: string | null,
-	price: Money,
-	publish: boolean,
-	onlineStatus: string,
-	/**  DZBuild's id once the product was sent. */
-	remoteId: string | null,
-	hasImage: boolean,
-	archived: boolean,
-};
-
 export type PurchaseLineInput = {
 	productId: string,
 	/**  Units, or packs when `pack_qty` is set. */
@@ -6668,8 +6313,6 @@ export type Receipt_Deserialize = {
 	duplicate: boolean,
 	/**  Printed as a Code 128 barcode for returns (DOC-016). */
 	barcode: string,
-	/**  "Commandez en ligne": the linked DZBuild store (M7), printed with its QR. */
-	storeUrl: string | null,
 	/**  The customer's kridi balance after the sale. */
 	customerBalance: Money | null,
 	customer?: ReceiptCustomer | null,
@@ -6718,8 +6361,6 @@ export type Receipt_Serialize = {
 	duplicate: boolean,
 	/**  Printed as a Code 128 barcode for returns (DOC-016). */
 	barcode: string,
-	/**  "Commandez en ligne": the linked DZBuild store (M7), printed with its QR. */
-	storeUrl: string | null,
 	/**  The customer's kridi balance after the sale. */
 	customerBalance: Money | null,
 	customer?: ReceiptCustomer | null,
@@ -6748,8 +6389,6 @@ export type RecoveryRestoreInput = {
 	ownerId: string,
 	pin: string,
 };
-
-export type RefuseReason = "out_of_stock" | "customer_unreachable" | "duplicate" | "other";
 
 export type RegisterEntry = {
 	id: string,
@@ -6843,28 +6482,8 @@ export type Reminder = {
 };
 
 /**  A store the account may link (token response `stores[]`, `/v1/me`). */
-export type RemoteStore = RemoteStore_Serialize | RemoteStore_Deserialize;
-
 /**  A store the account may link (token response `stores[]`, `/v1/me`). */
-export type RemoteStore_Deserialize = {
-	/**  DZBuild may send a number; the window always gets the text. */
-	store_id: string,
-	store_name: string,
-	plan?: string | null,
-	role?: string | null,
-	public_url?: string | null,
-};
-
 /**  A store the account may link (token response `stores[]`, `/v1/me`). */
-export type RemoteStore_Serialize = {
-	/**  DZBuild may send a number; the window always gets the text. */
-	storeId: string,
-	storeName: string,
-	plan: string | null,
-	role: string | null,
-	publicUrl: string | null,
-};
-
 export type RemovableDrive = {
 	/**  `E:\` */
 	mount: string,
@@ -8595,38 +8214,6 @@ export type SymbologyChoice = "auto" | "code128" | "qr" | "none" |
 /**  LBL-004: the product's barcode digits in Interleaved 2 of 5. */
 "itf";
 
-/**  What the top bar's dot and Settings › DZBuild show. */
-export type SyncStatus = {
-	linked: boolean,
-	linkStatus: LinkStatus | null,
-	storeName: string | null,
-	publicUrl: string | null,
-	online: boolean,
-	paused: boolean,
-	running: boolean,
-	lastCycleAt: number | null,
-	lastSuccessAt: number | null,
-	pending: number,
-	failed: number,
-	entities: EntityCount[],
-	notReady: string[],
-	openNotices: number,
-	unseenOrders: number,
-	/**  The events feed answers (orders arrive within seconds); else they are pulled every 2 minutes. */
-	eventsLive: boolean,
-	/**
-	 *  On a LAN till: the main PC that runs the link (its name), and Settings › DZBuild is
-	 *  read-only there (spec §4.6); `None` on the main PC or a single PC. The engine never runs on
-	 *  a till, so only the status command fills it.
-	 */
-	mainPc: string | null,
-};
-
-/**  The sync state changed (the top bar's dot, Settings › DZBuild). */
-export type SyncStatusChanged = {
-	status: SyncStatus,
-};
-
 export type Table = Table_Serialize | Table_Deserialize;
 
 export type TableColumn = TableColumn_Serialize | TableColumn_Deserialize;
@@ -9053,13 +8640,6 @@ export type UnitInput = {
 	nameFr: string,
 	nameEn: string,
 	decimals: number,
-};
-
-export type UnlinkOutcome = {
-	/**  DZBuild confirmed the revocation of the refresh token. */
-	revoked: boolean,
-	/**  DZBuild deleted this device. */
-	deviceRemoved: boolean,
 };
 
 export type UpdateChannel = "stable" | "beta";

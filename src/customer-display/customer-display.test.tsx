@@ -73,20 +73,6 @@ describe("customer display", () => {
     expect(screen.getByTestId("weight")).toHaveTextContent("120,00");
   });
 
-  it("shows the store QR while idle when the shop prints it", async () => {
-    mockCommands({
-      display_current: () => ({ ...frameFixture, mode: "idle", line: null, items: 0, total: 0 }),
-      display_shop: () => ({
-        ...shop,
-        storeUrl: "https://amel.dzbuild.app",
-        storeQr: { size: 21, modules: "1".repeat(441) },
-      }),
-    });
-    render(<CustomerDisplay />);
-    expect(await screen.findByRole("img", { name: "Commandez en ligne" })).toBeInTheDocument();
-    expect(screen.getByText("amel.dzbuild.app")).toBeInTheDocument();
-  });
-
   it("shows the BaridiMob QR while the customer pays by BaridiMob (HW-042)", async () => {
     mockCommands({
       display_current: () => ({ ...frameFixture, payQr: { size: 21, modules: "1".repeat(441) } }),

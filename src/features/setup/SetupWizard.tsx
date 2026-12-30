@@ -12,7 +12,7 @@ import { SCALE_ACTIVITIES } from "@/features/packs/modules";
 import { markUrl } from "@/lib/brand";
 import { toAsciiDigits } from "@/lib/digits";
 import { LANGS, currentLang, setLanguage } from "@/lib/i18n";
-import { useDatapack, useOpenLink } from "@/lib/ipc/app";
+import { useDatapack } from "@/lib/ipc/app";
 import { useHardwareConfig, useSaveHardware } from "@/lib/ipc/hardware";
 import { useCompleteFirstRun, useFinishSetup } from "@/lib/ipc/setup";
 import type {
@@ -85,7 +85,6 @@ export function SetupWizard() {
   const complete = useCompleteFirstRun();
   const finish = useFinishSetup();
   const saveHardware = useSaveHardware();
-  const openLink = useOpenLink();
   const [step, setStep] = useState<Step>("language");
   // A new shop, or a till of a shop whose main PC already runs on this network (LAN-001).
   const [mode, setMode] = useState<"new" | "join">("new");
@@ -455,20 +454,6 @@ export function SetupWizard() {
             <ScaleStep config={scaleDraft} onChange={(next) => setScale(next.scale ?? null)} />
           ) : null}
         </Card>
-
-        {/* The free edition, said once on the last step: one quiet line, no extra step. */}
-        {step === last ? (
-          <p className="text-sm text-ink-2">
-            {t("setup:free.note")}{" "}
-            <button
-              type="button"
-              className="inline-flex min-h-11 items-center font-semibold text-info underline focus-visible:outline-3 focus-visible:outline-focus"
-              onClick={() => openLink.mutate("dzbuild_register")}
-            >
-              <bdi dir="ltr">{t("setup:free.link")}</bdi>
-            </button>
-          </p>
-        ) : null}
 
         {complete.error ? (
           <p role="alert" className="rounded-control bg-danger-soft p-3 text-danger">

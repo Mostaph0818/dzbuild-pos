@@ -130,8 +130,6 @@ pub struct Receipt {
     pub duplicate: bool,
     /// Printed as a Code 128 barcode for returns (DOC-016).
     pub barcode: String,
-    /// "Commandez en ligne": the linked DZBuild store (M7), printed with its QR.
-    pub store_url: Option<String>,
     /// The customer's kridi balance after the sale.
     pub customer_balance: Option<Money>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -380,7 +378,6 @@ pub fn build(src: &ReceiptSource<'_>) -> Result<Receipt, AppError> {
         ),
         duplicate: src.duplicate,
         barcode: number,
-        store_url: None,
         customer_balance: None,
         customer: None,
         dining: None,

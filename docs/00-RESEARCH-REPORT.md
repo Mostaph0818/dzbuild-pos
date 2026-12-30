@@ -759,7 +759,6 @@ Prices in DZD from Algerian e-shops and Ouedkniss (05, 09 §7, 01 §10). Common 
 | [`research/03-global-pos-features.md`](research/03-global-pos-features.md) | 547-feature global benchmark of 21 POS products | Complete |
 | [`research/04-algeria-legal-fiscal.md`](research/04-algeria-legal-fiscal.md) | Invoicing, TVA, timbre, IFU/réel, 2027 cash-software rules, personal data, payments, COD, wilayas | Complete |
 | [`research/05-hardware-environment.md`](research/05-hardware-environment.md) | Printers, labels, scanners, scales, drawers, displays, terminals, Windows, power, LAN, TPE | Complete (Win7 section superseded by 07) |
-| [`research/06-dzbuild-integration.md`](research/06-dzbuild-integration.md) | DZBuild platform, OAuth servers, API inventory, gaps, Track A/B design, proposed endpoints | Complete |
 | [`research/07-tech-stack.md`](research/07-tech-stack.md) | Framework comparison, architecture, DB, LAN sync, printing, import/export, updates, signing, tests | Complete |
 | [`research/09-gaps-and-additions.md`](research/09-gaps-and-additions.md) | Completeness critique: 30 gaps, new verticals, new laws, contradictions, 50 backlog additions | Complete |
 

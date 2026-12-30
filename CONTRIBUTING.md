@@ -59,7 +59,7 @@ show the test output in your pull request.
 A pull request that breaks one of these rules will not be merged.
 
 1. **Offline first.** Selling, returns, stock, cash closing, import and export, and printing work with
-   no network at all. The DZBuild link is optional and never gates a feature.
+   no network at all. mizanpos links to no website.
 2. **Tamper-evident books.** A validated sale, invoice or Z report is never edited or deleted:
    corrections go through a credit note or a return, numbering has no gaps, and the audit journal is a
    hash chain. Every write that touches stock or money runs in one SQLite transaction; stock is an

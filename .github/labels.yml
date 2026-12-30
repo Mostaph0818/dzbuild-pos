@@ -54,9 +54,6 @@
 - name: area/lan
   color: fbca04
   description: Several tills on one shop network (host and client roles)
-- name: area/dzbuild-link
-  color: fbca04
-  description: Optional DZBuild account link
 - name: area/i18n
   color: fbca04
   description: Arabic, French and English texts, right-to-left layout

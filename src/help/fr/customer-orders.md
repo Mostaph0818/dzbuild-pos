@@ -1,6 +1,6 @@
 # Commandes et rendez-vous
 
-Les commandes des clients, les ventes avec réservation et le carnet de rendez-vous. Ouvrez [Commandes](route:/customer-orders). Les commandes de la boutique en ligne DZBuild sont sur une autre page : [Commandes en ligne](help:orders).
+Les commandes des clients, les ventes avec réservation et le carnet de rendez-vous. Ouvrez [Commandes](route:/customer-orders).
 
 ## Prendre une commande
 

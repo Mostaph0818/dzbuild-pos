@@ -63,7 +63,6 @@ export const ALL_PERMISSIONS: Permission[] = [
   "settings.users",
   "settings.hardware",
   "settings.data",
-  "settings.dzbuild",
   "audit.view",
 ];
 
@@ -154,7 +153,7 @@ export const managerSession: Session = {
   roleNameEn: "Manager",
   isOwner: false,
   permissions: ALL_PERMISSIONS.filter(
-    (p) => !["settings.company", "settings.users", "settings.data", "settings.dzbuild"].includes(p),
+    (p) => !["settings.company", "settings.users", "settings.data"].includes(p),
   ),
 };
 
@@ -213,7 +212,7 @@ export const settingsValues: Record<string, unknown> = {
   "updates.channel": "stable",
   "updates.auto_check": true,
   "updates.auto_download": true,
-  "support.contact": { url: "https://dzbuild.com/pos/support" },
+  "support.contact": { url: "https://github.com/Mostaph0818/dzbuild-pos/issues" },
 };
 
 export const packFixture = {

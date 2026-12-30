@@ -87,7 +87,6 @@ Windows 11 PC with an earlier internal build installed and a month of data.
 - [ ] M2: `docs/testing/smoke/m2-manual-smoke.md`.
 - [ ] M3: `docs/testing/smoke/m3-manual-smoke.md`.
 - [ ] M5: `docs/testing/smoke/m5-two-pc-smoke.md` on two PCs (no licence needed any more), one of them the x86 build. The main PC mirrors only its own arch's setup and marks the mirrored manifest with it (`mirror_arch`; no mark = x86_64). A till of the other arch skips the mirror and takes its own setup from dzbuild.com (it needs Internet for that; offline, run its own setup from USB). Check: x86 till behind an x64 main PC is offered the update from dzbuild.com, not from the main PC, and installs it.
-- [ ] M7: `docs/testing/smoke/m7-dzbuild-staging.md` (the optional link); Settings › About shows "free" and the "Grow with DZBuild" card opening `https://dzbuild.com/register` and `https://blog.dzbuild.com`.
 
 ## 8. Help and languages
 

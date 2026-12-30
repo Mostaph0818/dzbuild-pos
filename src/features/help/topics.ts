@@ -18,7 +18,6 @@ export const HELP_TOPICS: readonly HelpTopic[] = [
   { id: "pos", group: "sell", routes: ["/pos"] },
   { id: "cash", group: "sell", routes: ["/cash"] },
   { id: "sales", group: "sell", routes: ["/sales"] },
-  { id: "orders", group: "sell", routes: ["/orders"] },
   // M8: repairs and services (the cash page's Flexy tab is in `cash`)
   { id: "services", group: "sell", routes: ["/services"] },
   // M8: instalment sales, customer orders and the appointment book
@@ -63,7 +62,6 @@ export const HELP_TOPICS: readonly HelpTopic[] = [
   { id: "settings-hardware", group: "settings", routes: ["/settings/hardware"] },
   { id: "settings-display", group: "settings", routes: ["/settings/display"] },
   { id: "settings-network", group: "settings", routes: ["/settings/network"] },
-  { id: "settings-dzbuild", group: "settings", routes: ["/settings/dzbuild"] },
   { id: "settings-regulatory", group: "settings", routes: ["/settings/regulatory"] },
   { id: "settings-audit", group: "settings", routes: ["/settings/audit"] },
   { id: "settings-about", group: "settings", routes: ["/settings/about"] },

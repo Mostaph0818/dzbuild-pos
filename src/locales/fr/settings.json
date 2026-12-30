@@ -8,7 +8,6 @@
     "users": "Utilisateurs et rôles",
     "hardware": "Matériel",
     "backups": "Sauvegardes",
-    "dzbuild": "DZBuild",
     "updates": "Mises à jour",
     "audit": "Journal des opérations",
     "about": "À propos",
@@ -885,21 +884,6 @@
     "tagline": "mizanpos fonctionne sans internet et garde vos données sur ce PC.",
     "free": "mizanpos est gratuit : pas de licence, pas de clé, pas d'abonnement. Les mises à jour sont gratuites aussi.",
     "basedOn": "Basé sur DZBuild POS. Sans affiliation avec DZBuild.",
-    "grow": {
-      "title": "Développez votre commerce avec DZBuild",
-      "website": {
-        "text": "Créez votre site et vendez dans toute l'Algérie.",
-        "action": "Créer mon site"
-      },
-      "link": {
-        "text": "Liez ce magasin à votre compte DZBuild pour publier votre catalogue et recevoir les commandes en ligne.",
-        "action": "Ouvrir la liaison DZBuild"
-      },
-      "blog": {
-        "text": "Conseils et guides pour les commerçants.",
-        "action": "Lire le blog"
-      }
-    },
     "lastCrash": "Dernier plantage : {{at}}",
     "openDiagnostics": "Ouvrir le diagnostic"
   },

@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### Removed
+- **website link**: mizanpos no longer links to DZBuild or any website — the DZBuild settings, catalogue publishing, online store sync and online orders are removed, and the till works fully offline on this PC. Existing databases keep their old link tables harmlessly; no migration is needed.
+
 ## 1.2.0 — 2026-10-28
 
 One database migration (0010): the online variant map.

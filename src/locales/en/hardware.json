@@ -121,7 +121,6 @@
     "perKilo": "{{price}} per kg",
     "tare": "Tare {{tare}} kg",
     "saved": "You save {{amount}}",
-    "orderOnline": "Order online",
     "payBaridimob": "Scan with BaridiMob to pay"
   },
   "hub": {

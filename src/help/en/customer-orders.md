@@ -1,6 +1,6 @@
 # Orders and appointments
 
-Customer orders, layaways and the appointment book. Open [Orders](route:/customer-orders). The orders of the DZBuild online store are on another page: [Online orders](help:orders).
+Customer orders, layaways and the appointment book. Open [Orders](route:/customer-orders).
 
 ## Taking an order
 

@@ -26,11 +26,7 @@ hex.workspace = true
 getrandom.workspace = true
 argon2.workspace = true
 unicode-normalization.workspace = true
-url.workspace = true
-reqwest = { workspace = true, features = ["native-tls", "blocking", "form", "system-proxy"] }
-tiny_http.workspace = true
 base64.workspace = true
-keyring-core.workspace = true
 semver = "1.0.28"
 regex = "1.13.1"
 aho-corasick = "1.1.5"
@@ -41,6 +37,7 @@ icu_calendar = { version = "=2.3.0", default-features = false }
 minisign-verify = "0.2.5"
 
 [target.'cfg(windows)'.dependencies]
+keyring-core.workspace = true
 windows-native-keyring-store.workspace = true
 
 [features]
@@ -51,7 +48,6 @@ testkit = []
 proptest.workspace = true
 insta.workspace = true
 tempfile.workspace = true
-wiremock.workspace = true
 tokio = { workspace = true, features = ["rt-multi-thread", "macros"] }
 tracing-subscriber.workspace = true
 

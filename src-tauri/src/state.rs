@@ -323,8 +323,6 @@ pub struct AppState {
     pub backups: BackupWatch,
     /// Prints receipts after the commit; failures reach the window as `print-failed`.
     pub printer: PrintQueue,
-    /// The optional DZBuild link (M7); `None` when the bundled configuration is invalid.
-    pub cloud: Option<crate::cloud::CloudRuntime>,
     /// Files opened for an import, in memory for the user who opened them.
     pub staging: Staging,
     /// Where every command takes "now" from ([`AppState::now`]).
@@ -643,7 +641,6 @@ impl AppState {
         }
         let hw = Arc::new(pos_hw::Registry::open(&paths.hardware_config));
         let printer = PrintQueue::start(db.clone(), hw.clone(), notify);
-        let cloud = crate::cloud::CloudRuntime::open(&db, &terminal, paths);
         Ok(AppState {
             db,
             session: RwLock::new(None),
@@ -656,7 +653,6 @@ impl AppState {
             approvals: Approvals::default(),
             backups: BackupWatch::default(),
             printer,
-            cloud,
             staging: Staging::default(),
             clock: Clock::default(),
             devices: crate::devices::Devices::idle(),
@@ -889,77 +885,6 @@ impl AppState {
             approvals: Approvals::default(),
             backups: BackupWatch::default(),
             printer,
-            cloud: None,
-            staging: Staging::default(),
-            clock: Clock::default(),
-            devices: crate::devices::Devices::idle(),
-            lan: Lan::new(
-                Arc::new(vault::MemoryVault::default()),
-                LanOptions {
-                    bind: std::net::SocketAddr::from(([127, 0, 0, 1], 0)),
-                    advertise: false,
-                },
-            ),
-            local: crate::local::LocalStore::in_memory(),
-            license,
-        })
-    }
-
-    /// The DZBuild link, or `cloud_config_invalid` when the bundled configuration is invalid.
-    pub fn cloud(&self) -> Result<&crate::cloud::CloudRuntime, AppError> {
-        self.cloud
-            .as_ref()
-            .ok_or_else(|| AppError::sync("cloud_config_invalid"))
-    }
-
-    /// A state on a file database in a temporary folder (backups work), with a DZBuild runtime
-    /// on `config` (a local stand-in) and `secrets`.
-    #[cfg(test)]
-    pub fn for_tests_cloud(
-        config: pos_core::cloud::config::CloudConfig,
-        secrets: Arc<dyn pos_core::cloud::secrets::SecretStore>,
-    ) -> SharedState {
-        // lives as long as the test process
-        let root = tempfile::tempdir().unwrap().keep();
-        let paths = AppPaths::new(&root);
-        let db = Db::open(
-            Path::new(&paths.db_path),
-            DbOptions {
-                readers: 2,
-                backup_dir: Some(PathBuf::from(&paths.backups_dir)),
-            },
-        )
-        .unwrap();
-        let terminal = pos_core::setup::bootstrap(&db).unwrap();
-        let datapack = Arc::new(datapack::bundled().unwrap());
-        let pack = datapack.clone();
-        db.write(move |tx| pos_core::catalog::ensure_defaults(tx, &pack))
-            .unwrap();
-        let hw = Arc::new(pos_hw::Registry::default());
-        let printer = PrintQueue::start(db.clone(), hw.clone(), crate::printing::silent());
-        let media = PathBuf::from(&paths.media);
-        let cloud =
-            crate::cloud::CloudRuntime::new(db.clone(), &terminal, config, secrets, media).unwrap();
-        let license = crate::license::LicenseRuntime::open(
-            &db,
-            crate::license::LicenseEnv::for_tests(),
-            false,
-            &Actor::system(Some(terminal.id.clone())),
-            now_ms(),
-        );
-        Arc::new(AppState {
-            db,
-            session: RwLock::new(None),
-            terminal,
-            hw,
-            sync: pos_core::sync::Handle::default(),
-            datapack,
-            paths,
-            notices: Vec::new(),
-            approvals: Approvals::default(),
-            backups: BackupWatch::default(),
-            printer,
-            cloud: Some(cloud),
             staging: Staging::default(),
             clock: Clock::default(),
             devices: crate::devices::Devices::idle(),
@@ -1225,15 +1150,6 @@ pub fn on_ready(handle: &AppHandle) {
             || status.mirror_error.is_some()
             || status.last_auto.as_ref().is_some_and(|a| !a.ok);
         crate::tray::set_backup_problem(&handle, problem);
-        // The DZBuild link after the backup, off the async threads too (it reads the LAN role).
-        let app = handle.clone();
-        if let Err(error) = tauri::async_runtime::spawn_blocking(move || {
-            crate::cloud::start_engine(&app, &state);
-        })
-        .await
-        {
-            tracing::warn!(%error, "the DZBuild link task failed");
-        }
         crate::updates::spawn_checker(handle.clone());
     });
 }
@@ -1482,10 +1398,6 @@ pub fn hold_close_for_tills(window: &tauri::Window) -> bool {
 /// flushed last, so the final lines reach the file before the process ends.
 pub fn on_exit(handle: &AppHandle) {
     if let Some(state) = handle.try_state::<SharedState>() {
-        // The sync engine stops before `Db::close` writes the clean-shutdown mark.
-        if let Some(cloud) = &state.cloud {
-            cloud.stop();
-        }
         // The device threads end and close their serial ports before the database closes.
         state.devices.stop_all();
         // The server finishes its in-flight requests (5 s at most); the engine stops between

@@ -1,12 +1,9 @@
 import type {
-  AttemptState_Serialize,
-  AttemptView_Serialize,
   DraftPreview_Serialize,
   ErrorPayload_Serialize,
   ExchangeDone_Serialize,
   HostJob_Serialize,
   HostPage_Serialize,
-  LinkStart_Serialize,
   PaidTicket_Serialize,
   PaidTicketDone_Serialize,
   PaymentPreview_Serialize,
@@ -14,7 +11,6 @@ import type {
   PricedCart_Serialize,
   PricedDocument_Serialize,
   ReceiptPage_Serialize,
-  RemoteStore_Serialize,
   RepricedCart_Serialize,
   Report_Serialize,
   ReportView_Serialize,
@@ -88,8 +84,6 @@ export type {
   Closed,
   CloseInput,
   ClosureChainReport,
-  CloudNotice,
-  CloudPage,
   CodePage,
   CollectDone,
   Collected,
@@ -122,7 +116,6 @@ export type {
   CreditReason,
   Customer,
   CustomerDisplayUpdate,
-  CustomerFlag,
   CustomerHit,
   CustomerInput,
   CustomerQuery,
@@ -136,7 +129,6 @@ export type {
   DeliveriesInput,
   DemoStatus,
   DeviceKind,
-  DeviceRow,
   DeviceState,
   DeviceStatus,
   DeviceStatusChanged,
@@ -191,7 +183,6 @@ export type {
   ExportRequest,
   ExportTarget,
   ExternalLink,
-  FailedItem,
   FieldInfo,
   FieldKind,
   FileFormat,
@@ -298,15 +289,8 @@ export type {
   NoSaleReason,
   Notice,
   NoticeKind,
-  OnlineOrder,
-  OnlineOrderLine,
-  OnlineOrderSummary,
-  OrderFilter,
   Notes,
   OrderInput,
-  OrderQuery,
-  OrderSaleRequest,
-  OrderState,
   OrderStatus,
   OverrideGrant,
   OverrideInput,
@@ -364,9 +348,6 @@ export type {
   PromoScope,
   Promotion,
   PromotionInput,
-  PublishChange,
-  PublishQuery,
-  PublishRow,
   PurchaseLineInput,
   PurchaseQuery,
   PurchaseSummary,
@@ -381,7 +362,6 @@ export type {
   RecoveryBackup,
   RecoveryLocation,
   RecoveryRestoreInput,
-  RefuseReason,
   RemainingLine,
   RemovableDrive,
   RenderMode,
@@ -462,7 +442,6 @@ export type {
   SupplierReturnLine,
   SupportChannel,
   SupportContact,
-  SyncStatus,
   SymbologyChoice,
   TableColumnPrint,
   TablePrint,
@@ -574,11 +553,6 @@ export type HostPage = HostPage_Serialize;
 export type ReceiptPage = ReceiptPage_Serialize;
 export type DraftPreview = DraftPreview_Serialize;
 export type PricedDocument = PricedDocument_Serialize;
-// M7: `RemoteStore` reads DZBuild's numbers as text, so it and what carries it are phased too.
-export type AttemptState = AttemptState_Serialize;
-export type AttemptView = AttemptView_Serialize;
-export type LinkStart = LinkStart_Serialize;
-export type RemoteStore = RemoteStore_Serialize;
 
 // M8 Task 20: phones and flexy, deposits and service tickets, instalments, wholesale and delivery
 // rounds, orders and appointments.

@@ -174,25 +174,6 @@ describe("JoinWizard", () => {
   });
 });
 
-describe("JoinWizard refusals", () => {
-  it("says at its first step that a PC linked to DZBuild unlinks first", async () => {
-    mockCommands({
-      lan_discover: () =>
-        Promise.reject({
-          code: "cloud_unlink_first",
-          details: { store: "El Amel en ligne", pending: 3 },
-        }),
-      app_info: () => appInfoFixture,
-      setup_status: () => ({ completed: true }),
-    });
-    renderWithProviders(<JoinWizard onBack={() => {}} />);
-    const alert = await screen.findByRole("alert");
-    expect(alert).toHaveTextContent("El Amel en ligne");
-    expect(alert).toHaveTextContent("Réglages › DZBuild");
-    expect(screen.queryByText("Aucun poste principal trouvé. Tapez son adresse.")).not.toBeInTheDocument();
-  });
-});
-
 describe("TillPanel", () => {
   it("retries the refused operation and sends now", async () => {
     const calls = mockCommands({
@@ -262,20 +243,6 @@ describe("TillPanel", () => {
     await user.click(screen.getByRole("button", { name: "Rejoindre à nouveau le poste principal" }));
     expect(
       await screen.findByRole("dialog", { name: "Rejoindre à nouveau le poste principal" }),
-    ).toBeInTheDocument();
-  });
-
-  it("tells the owner that DZBuild must be linked again after a promotion", async () => {
-    mockCommands({});
-    const user = userEvent.setup();
-    renderWithProviders(
-      <TillPanel session={ownerSession} status={{ ...clientStatusFixture, link: "offline" }} />,
-    );
-    await user.click(screen.getByRole("button", { name: "Faire de ce poste le poste principal" }));
-    expect(
-      screen.getByText(
-        "La liaison DZBuild ne suit pas : liez à nouveau la boutique sur ce poste dans Réglages › DZBuild.",
-      ),
     ).toBeInTheDocument();
   });
 

@@ -56,10 +56,6 @@
   },
   "skip": "Passer",
   "finish": "Terminer et ouvrir le logiciel",
-  "free": {
-    "note": "mizanpos est gratuit pour toujours. Envie d'un site pour votre boutique aussi ?",
-    "link": "dzbuild.com/register"
-  },
   "first": {
     "demo": "Découvrir avec une boutique de démonstration",
     "import": "Transférer ma boutique depuis un autre PC (fichier .dzpos)",

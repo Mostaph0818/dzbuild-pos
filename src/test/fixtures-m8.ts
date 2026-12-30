@@ -99,7 +99,6 @@ import {
 } from "./fixtures-m1";
 import { customerFixture, locationsFixture } from "./fixtures-m2";
 import { lanStandaloneFixture } from "./fixtures-m5";
-import { unlinkedStatus } from "./fixtures-m7";
 import { activeStatus } from "./fixtures-m9";
 import type { Handler } from "./render";
 
@@ -1599,7 +1598,6 @@ export function mockEveryPack(lang: Lang): Record<string, Handler> {
     display_show: () => null,
     demo_status: () => ({ active: false, exists: false, ownerPin: null, cashierPin: null }),
     backup_status: () => ({ lastAuto: null, newestAt: null, stale: false, databaseDamaged: false }),
-    cloud_status: () => unlinkedStatus,
     updates_status: () => updateStatusFixture,
     devices_status: () => [],
     datapack_get: () => datapack(),

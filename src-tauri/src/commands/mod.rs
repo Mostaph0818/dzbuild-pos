@@ -8,8 +8,6 @@ pub mod billing;
 pub mod butcher;
 pub mod cash;
 pub mod catalog;
-pub mod cloud;
-pub mod cloud_orders;
 pub mod company;
 pub mod completion;
 pub mod credit;
@@ -66,14 +64,6 @@ pub mod wholesale;
 mod backup_tests;
 #[cfg(test)]
 mod catalog_tests;
-#[cfg(test)]
-pub(crate) mod cloud_mock;
-#[cfg(test)]
-mod cloud_orders_tests;
-#[cfg(test)]
-mod cloud_smoke_tests;
-#[cfg(test)]
-mod cloud_tests;
 #[cfg(test)]
 mod count_lots_tests;
 #[cfg(test)]

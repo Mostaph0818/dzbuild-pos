@@ -13,7 +13,6 @@ import {
   statementFixture,
 } from "@/test/fixtures-m2";
 import { managerSession, cashierSession, packFixture } from "@/test/fixtures";
-import { linkedStatus } from "@/test/fixtures-m7";
 import { type Handler, mockCommands, renderWithProviders } from "@/test/render";
 
 beforeEach(() => {
@@ -118,17 +117,6 @@ describe("customers", () => {
     expect(sale).toHaveTextContent(/Vente à crédit.*TK2026-C1-000012.*5\s?000,00/);
     fireEvent.click(within(entries).getByRole("button", { name: "Réimprimer RV2026-000001" }));
     await waitFor(() => expect(reprinted).toEqual([{ entryId: "e-versement", lang: null }]));
-  });
-
-  it("warns on the customer's file when DZBuild flags his number (DZB-015)", async () => {
-    openFile({
-      cloud_status: () => linkedStatus,
-      cloud_customer_flag: () => ({ isBanned: true, fraudScore: 95 }),
-    });
-    expect(await screen.findByRole("heading", { name: /Karim Benali/ })).toBeInTheDocument();
-    expect(await screen.findByRole("status", { name: "Acheteur signalé" })).toHaveTextContent(
-      "DZBuild a signalé ce numéro.",
-    );
   });
 
   it("shows the newest entries first and pages back to older ones on demand", async () => {

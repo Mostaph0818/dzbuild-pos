@@ -86,7 +86,6 @@ describe("SetupWizard", () => {
     await user.click(screen.getByRole("button", { name: "Suivant" }));
     expect(await screen.findByText("Imprimante de tickets")).toBeInTheDocument();
     // a supérette's last step is the scale: the free note waits for it
-    expect(screen.queryByText(/gratuit pour toujours/)).toBeNull();
     // the shop exists, but the gate keeps the wizard until the printer step ends
     expect(client.getQueryData(["setup", "status"])).toMatchObject({ completed: false });
     expect(screen.queryByRole("button", { name: /Retour/ })).toBeNull();
@@ -97,7 +96,6 @@ describe("SetupWizard", () => {
     // a supérette (the default activity) weighs its fruit: the scale step comes last (ONB-009)
     await user.click(screen.getByRole("button", { name: "Suivant" }));
     expect(await screen.findByRole("heading", { name: "Balance" })).toBeInTheDocument();
-    expect(screen.getByText(/gratuit pour toujours/)).toBeInTheDocument();
     expect(saved).toHaveLength(0);
     await user.click(screen.getByRole("button", { name: "Terminer et ouvrir le logiciel" }));
     await waitFor(() => expect(saved).toHaveLength(1));
@@ -111,12 +109,7 @@ describe("SetupWizard", () => {
   });
 
   it("lets the owner skip the printer for now", async () => {
-    const opened: unknown[] = [];
     mockCommands({
-      app_open_link: ({ kind }: Record<string, unknown>) => {
-        opened.push(kind);
-        return null;
-      },
       datapack_get: () => packFixture,
       packs_templates: () => templateInfos(),
       setup_complete_first_run: () => ownerSession,
@@ -145,12 +138,6 @@ describe("SetupWizard", () => {
     });
     // a restaurant has no scale step: the printer step is the last one
     await fillUpToPrinter(user, undefined, "Restaurant, café, fast-food");
-    // the last step says once that the POS is free, with the DZBuild sign-up a click away
-    expect(
-      screen.getByText(/mizanpos est gratuit pour toujours\. Envie d'un site pour votre boutique aussi \?/),
-    ).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "dzbuild.com/register" }));
-    await waitFor(() => expect(opened).toEqual(["dzbuild_register"]));
     await user.click(screen.getByRole("button", { name: "Passer pour l'instant" }));
     await waitFor(() =>
       expect(client.getQueryData(["setup", "status"])).toMatchObject({ completed: true, hasOwner: true }),

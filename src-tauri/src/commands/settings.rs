@@ -47,7 +47,6 @@ pub(crate) fn get(st: &AppState, key: String) -> Result<Value, AppError> {
 }
 
 /// The key's permission, or none for `ui.*` keys (journaled with the user when one is signed in).
-/// A `cloud.*` switch wakes the sync engine, so it applies now rather than at the next cycle.
 pub(crate) fn set(st: &AppState, key: String, value: Value) -> Result<Value, AppError> {
     let def = settings::def(&key)?;
     let session = match def.permission {
@@ -55,12 +54,8 @@ pub(crate) fn set(st: &AppState, key: String, value: Value) -> Result<Value, App
         None => st.current_session()?,
     };
     let actor = st.actor(session.as_ref());
-    let cloud_key = key.starts_with("cloud.");
     let saved = st
         .db
         .write(move |tx| settings::set_value(tx, &actor, &key, value))?;
-    if cloud_key && let Ok(cloud) = st.cloud() {
-        cloud.wake();
-    }
     Ok(saved)
 }

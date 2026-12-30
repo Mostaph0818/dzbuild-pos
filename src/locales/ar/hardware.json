@@ -121,7 +121,6 @@
     "perKilo": "{{price}} للكلغ",
     "tare": "وزن الغلاف {{tare}} كلغ",
     "saved": "وفّرتم {{amount}}",
-    "orderOnline": "اطلب عبر الإنترنت",
     "payBaridimob": "امسح الرمز بتطبيق بريدي موب للدفع"
   },
   "hub": {

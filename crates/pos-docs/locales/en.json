@@ -66,7 +66,6 @@
     "customer": "Customer",
     "customerCode": "Customer code",
     "customerBalance": "Your account balance",
-    "orderOnline": "Order online",
     "demo": "DEMO – no fiscal value",
     "dining": {
       "dine_in": "Dine in",

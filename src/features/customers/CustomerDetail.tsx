@@ -17,7 +17,6 @@ import { Input } from "@/components/ui/input";
 import { OrdersTable } from "@/features/customer-orders/OrdersTable";
 import { ContractsTable } from "@/features/instalments/ContractsTable";
 import { LoyaltyTab } from "@/features/loyalty/LoyaltyTab";
-import { BuyerFlag } from "@/features/orders/BuyerFlag";
 import { CustomerPrices } from "@/features/wholesale/CustomerPrices";
 import { dayToMs } from "@/lib/dates";
 import { formatDate } from "@/lib/format";
@@ -219,8 +218,6 @@ function CustomerFile({ customer, back }: { customer: Customer; back: ReactNode 
             {customer.phone ? <bdi dir="ltr">{customer.phone}</bdi> : null}
             {customer.address ? <span dir="auto">{customer.address}</span> : null}
           </p>
-          {/* DZB-015: DZBuild's flag on his number, a warning only (nothing while unlinked) */}
-          <BuyerFlag phone={customer.phone} />
         </div>
         <div className="flex flex-wrap gap-2">
           {manages ? (

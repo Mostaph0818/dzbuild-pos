@@ -18,7 +18,6 @@ import type {
   Category,
   Closed,
   CloseInput,
-  CloudNotice,
   Company,
   Consent,
   DemoStatus,
@@ -30,7 +29,6 @@ import type {
   DocumentLine,
   DocumentSummary,
   ExpiryBoard,
-  FailedItem,
   FirstRunInput,
   FloatEntry,
   HardwareConfig,
@@ -41,7 +39,6 @@ import type {
   MetalPrice,
   MirrorStatus,
   Module,
-  OnlineOrderSummary,
   OrderSummary,
   OverrideGrant,
   OverrideInput,
@@ -114,7 +111,6 @@ import {
 } from "@/test/fixtures-m1";
 import { dashboardFixture, locationsFixture } from "@/test/fixtures-m2";
 import { lanStandaloneFixture } from "@/test/fixtures-m5";
-import { unlinkedStatus } from "@/test/fixtures-m7";
 import { flexyOperators, ticket } from "@/test/fixtures-m8";
 import { activeStatus, expiredStatus, unlicensedStatus } from "@/test/fixtures-m9";
 
@@ -941,7 +937,7 @@ export function createFakeBackend(mode: FakeMode, { lang = "fr", activity }: Fak
       case "support_contact":
         return {
           whatsapp: null,
-          url: "https://dzbuild.com/pos/support",
+          url: "https://github.com/Mostaph0818/dzbuild-pos/issues",
           label: null,
         } satisfies SupportContact;
       case "setup_status":
@@ -1120,18 +1116,9 @@ export function createFakeBackend(mode: FakeMode, { lang = "fr", activity }: Fak
       case "cash_movements":
         // no paid-in, paid-out or expense in the fake shop
         return [] satisfies CashMovement[];
-      // The fake shop is a single PC (M5) with no DZBuild store linked (M7): the shell asks both
-      // on every screen (the network pill and banner, the sync dot, the online orders entry).
+      // The fake shop is a single PC (M5): the shell asks on every screen (the network pill).
       case "lan_status":
         return lanStandaloneFixture;
-      case "cloud_status":
-        return unlinkedStatus;
-      case "cloud_notices":
-        return [] satisfies CloudNotice[];
-      case "cloud_outbox_failed":
-        return [] satisfies FailedItem[];
-      case "cloud_orders_list":
-        return [] satisfies OnlineOrderSummary[];
       // M8 (Tasks 26, 27, 28): no ticket, contract, order, appointment nor round yet, and the
       // operators' float (the general shop runs these modules: `packStateOf`)
       case "rounds_list":

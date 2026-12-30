@@ -76,12 +76,6 @@ area/lan:
           - src-tauri/src/lan/**
           - src/features/network/**
 
-area/dzbuild-link:
-  - changed-files:
-      - any-glob-to-any-file:
-          - crates/pos-core/src/cloud/**
-          - src-tauri/src/cloud.rs
-
 area/i18n:
   - changed-files:
       - any-glob-to-any-file:

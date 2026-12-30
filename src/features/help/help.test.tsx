@@ -59,7 +59,11 @@ describe("help centre", () => {
 
   it("F1 opens the page of the current screen in the UI language", async () => {
     mockCommands({
-      support_contact: () => ({ whatsapp: null, url: "https://dzbuild.com/pos/support", label: null }),
+      support_contact: () => ({
+        whatsapp: null,
+        url: "https://github.com/Mostaph0818/dzbuild-pos/issues",
+        label: null,
+      }),
     });
     await setLanguage("ar");
     let path = "";

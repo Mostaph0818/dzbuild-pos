@@ -32,7 +32,6 @@ import {
   supplierFixture,
 } from "@/test/fixtures-m2";
 import { lanStandaloneFixture } from "@/test/fixtures-m5";
-import { unlinkedStatus } from "@/test/fixtures-m7";
 import { packState } from "@/test/fixtures-m8";
 import { activeStatus } from "@/test/fixtures-m9";
 import { type Handler, missingKeys, mockCommands, renderWithProviders } from "@/test/render";
@@ -101,8 +100,7 @@ function mockShop(session: Session): () => string[] {
     app_info: () => appInfoFixture,
     cash_current: () => cashSessionFixture,
     cash_sessions: () => [cashSessionFixture],
-    // the shop is not linked to DZBuild: no sync dot, no online orders in the rail
-    cloud_status: () => unlinkedStatus,
+    // no online orders in the rail
     // a supérette with no pack module on (M8): no pack screen in the rail
     packs_state: () => packState(),
     backup_status: () => ({

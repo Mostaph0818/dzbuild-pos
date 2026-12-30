@@ -4,7 +4,6 @@ pub mod approvals;
 mod backups;
 mod bindings_split;
 mod closing;
-pub mod cloud;
 mod command_names;
 pub mod commands;
 #[cfg(test)]
@@ -376,36 +375,6 @@ macro_rules! app_commands {
             commands::devices::hardware_printer_status,
             commands::devices::hardware_doctor,
             commands::devices::hardware_test_label,
-            commands::cloud::cloud_status,
-            commands::cloud::cloud_link_start,
-            commands::cloud::cloud_device_flow_start,
-            commands::cloud::cloud_link_poll,
-            commands::cloud::cloud_link_choose,
-            commands::cloud::cloud_link_cancel,
-            commands::cloud::cloud_unlink,
-            commands::cloud::cloud_sync_now,
-            commands::cloud::cloud_notices,
-            commands::cloud::cloud_notice_dismiss,
-            commands::cloud::cloud_outbox_failed,
-            commands::cloud::cloud_outbox_retry,
-            commands::cloud::cloud_publish_list,
-            commands::cloud::cloud_publish_set,
-            commands::cloud::cloud_stock_reconcile,
-            commands::cloud::cloud_import_online,
-            commands::cloud::cloud_devices,
-            commands::cloud::cloud_open_page,
-            commands::cloud_orders::cloud_orders_list,
-            commands::cloud_orders::cloud_orders_get,
-            commands::cloud_orders::cloud_orders_seen,
-            commands::cloud_orders::cloud_orders_claim,
-            commands::cloud_orders::cloud_orders_release,
-            commands::cloud_orders::cloud_orders_prepare,
-            commands::cloud_orders::cloud_orders_quote,
-            commands::cloud_orders::cloud_orders_sell,
-            commands::cloud_orders::cloud_orders_hand_over,
-            commands::cloud_orders::cloud_orders_ship,
-            commands::cloud_orders::cloud_orders_refuse,
-            commands::cloud_orders::cloud_customer_flag,
             commands::updates::updates_status,
             commands::updates::updates_check,
             commands::updates::updates_download,
@@ -639,8 +608,6 @@ fn builder_with_events() -> Builder<tauri::Wry> {
             lan::LanStatusChanged,
             lan::LanPairProgress,
             lan::LanCloseRequested,
-            cloud::SyncStatusChanged,
-            cloud::OnlineOrdersChanged,
             closing::AppClosing,
             updates::UpdateProgress
         ])

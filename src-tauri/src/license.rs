@@ -6,9 +6,9 @@
 
 use crate::state::{AppState, SharedState};
 use pos_core::audit::Actor;
-use pos_core::cloud::secrets::SecretStore;
 use pos_core::db::Db;
 use pos_core::error::AppError;
+use pos_core::secrets::SecretStore;
 use pos_license::codes;
 use pos_license::device::DeviceId;
 use pos_license::engine::{self, Context};
@@ -31,10 +31,10 @@ struct Unavailable;
 
 impl SecretStore for Unavailable {
     fn get(&self, _: &str) -> Result<Option<String>, AppError> {
-        Err(AppError::sync("cloud_secret_store_failed"))
+        Err(AppError::sync("secret_store_failed"))
     }
     fn set(&self, _: &str, _: &str) -> Result<(), AppError> {
-        Err(AppError::sync("cloud_secret_store_failed"))
+        Err(AppError::sync("secret_store_failed"))
     }
     fn delete(&self, _: &str) -> Result<(), AppError> {
         Ok(())
@@ -87,8 +87,8 @@ impl LicenseEnv {
     pub fn for_tests() -> LicenseEnv {
         LicenseEnv {
             device: Ok(pos_license::testkit::device()),
-            vault: Arc::new(pos_core::cloud::secrets::MemorySecrets::default()),
-            file: Arc::new(pos_core::cloud::secrets::MemorySecrets::default()),
+            vault: Arc::new(pos_core::secrets::MemorySecrets::default()),
+            file: Arc::new(pos_core::secrets::MemorySecrets::default()),
             keyring: pos_license::testkit::keyring(),
             free: false,
         }
@@ -99,7 +99,7 @@ impl LicenseEnv {
     /// beside the test's files).
     #[cfg(test)]
     pub fn for_tests_in(data_dir: &std::path::Path) -> LicenseEnv {
-        use pos_core::cloud::secrets::MemorySecrets;
+        use pos_core::secrets::MemorySecrets;
         use std::collections::HashMap;
         use std::path::PathBuf;
         use std::sync::{LazyLock, Mutex, PoisonError};
@@ -124,7 +124,7 @@ impl LicenseEnv {
 
 #[cfg(windows)]
 fn credential_manager() -> Arc<dyn SecretStore> {
-    match pos_core::cloud::secrets::CredentialManager::open() {
+    match pos_core::secrets::CredentialManager::open() {
         Ok(store) => Arc::new(store),
         Err(_) => {
             tracing::warn!(target: "license", "the Credential Manager is unavailable this run");

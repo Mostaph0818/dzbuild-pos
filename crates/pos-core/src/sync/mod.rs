@@ -1,4 +1,4 @@
-//! LAN (M5) and cloud (M7) sync. `catalogue` says what replicates and who owns each row;
+//! LAN (M5) sync. `catalogue` says what replicates and who owns each row;
 //! the other modules build the change feed, the till's outbox and the host's replay on it.
 
 pub mod answers;
@@ -40,6 +40,6 @@ pub const SKEW_WARN_MS: i64 = 5 * 60_000;
 pub const SKEW_BLOCK_MS: i64 = 15 * 60_000;
 
 /// Handle to the background sync tasks held by `AppState` (spec §4.2). The LAN runtime lives in
-/// `src-tauri` (it needs `pos-server`); this stays the cloud engine's slot for M7.
+/// `src-tauri` (it needs `pos-server`).
 #[derive(Debug, Clone, Default)]
 pub struct Handle {}

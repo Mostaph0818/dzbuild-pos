@@ -1,7 +1,7 @@
 # 09 — Completeness critique: gaps in files 01–08 and the additions that close them
 
 > Research date: 2026-09-28. Role: completeness critic for mizanpos (free, offline-first, installable Windows POS + gestion commerciale for Algeria, optionally linked to dzbuild.dev via OAuth).
-> Input read in full: `02-algeria-verticals-arabic.md`, `03-global-pos-features.md`, `04-algeria-legal-fiscal.md`, `05-hardware-environment.md`, `06-dzbuild-integration.md`, `07-tech-stack.md`, plus the draft text of report 01 (see gap P1: that file was not yet in the folder).
+> Input read in full: `02-algeria-verticals-arabic.md`, `03-global-pos-features.md`, `04-algeria-legal-fiscal.md`, `05-hardware-environment.md`, `07-tech-stack.md`, plus the draft text of report 01 (see gap P1: that file was not yet in the folder).
 
 ---
 

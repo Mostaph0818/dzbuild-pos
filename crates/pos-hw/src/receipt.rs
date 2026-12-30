@@ -301,21 +301,6 @@ pub fn receipt_layout(r: &Receipt, second: Option<Lang>) -> Layout {
     if let Some(footer) = &r.footer_text {
         rows.push(text(footer.clone(), Align::Center));
     }
-    // M7: the linked DZBuild store, when the owner prints it ("Commandez en ligne")
-    if let Some(url) = r.store_url.as_deref()
-        && let Some(matrix) = pos_docs::a4::qr::qr(url)
-    {
-        rows.push(Row::Rule);
-        rows.push(strong(w.key("receipt.orderOnline"), Align::Center));
-        rows.push(Row::Qr {
-            size: matrix.size,
-            modules: matrix.modules,
-        });
-        rows.push(text(
-            url.trim_start_matches("https://").trim_end_matches('/'),
-            Align::Center,
-        ));
-    }
     rows.push(strong(w.get(|l| &l.thanks), Align::Center));
     rows.push(Row::Feed { lines: 1 });
     rows.push(Row::Barcode {
@@ -776,34 +761,5 @@ mod tests {
             "{text}"
         );
         assert!(text.contains("Livraison gratuite<0A>"), "{text}");
-    }
-
-    #[test]
-    fn a_receipt_with_the_store_url_ends_with_the_order_online_qr() {
-        let mut r = crate::testdata::ticket(Lang::Fr);
-        r.store_url = Some("https://amel.dzbuild.app".into());
-        let layout = receipt_layout(&r, None);
-        let qr_at = layout
-            .rows
-            .iter()
-            .position(|row| matches!(row, Row::Qr { .. }))
-            .expect("a QR row");
-        assert!(
-            layout.rows[..qr_at]
-                .iter()
-                .any(|row| matches!(row, Row::Text { text, .. } if text == "Commandez en ligne"))
-        );
-        assert!(
-            layout.rows[qr_at..]
-                .iter()
-                .any(|row| matches!(row, Row::Text { text, .. } if text == "amel.dzbuild.app"))
-        );
-        r.store_url = None;
-        assert!(
-            !receipt_layout(&r, None)
-                .rows
-                .iter()
-                .any(|row| matches!(row, Row::Qr { .. }))
-        );
     }
 }

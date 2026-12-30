@@ -3,7 +3,6 @@ import {
   ChartColumn,
   CircleHelp,
   FileText,
-  Globe,
   LayoutDashboard,
   type LucideIcon,
   Package,
@@ -28,9 +27,6 @@ export interface NavItem {
   icon: LucideIcon | LazyExoticComponent<LucideIcon>;
   /** Shown when the user has any of these; empty = everyone. */
   anyOf: readonly Permission[];
-  /** Shown only while a DZBuild store is linked to this PC: the online orders (the link is
-   * optional, so an unlinked shop never sees an empty module). */
-  linkedOnly?: boolean;
   /** Shown only while one of these modules is on (the vertical packs, M8). */
   modules?: readonly Module[];
 }
@@ -70,7 +66,6 @@ export const ARCHIVE_PERMISSIONS: readonly Permission[] = [
 
 export const NAV_ITEMS: readonly NavItem[] = [
   { path: "/dashboard", labelKey: "nav:dashboard", icon: LayoutDashboard, anyOf: ["reports.sales"] },
-  { path: "/orders", labelKey: "nav:orders", icon: Globe, anyOf: ["sales.create"], linkedOnly: true },
   {
     path: "/sales",
     labelKey: "nav:sales",
@@ -98,7 +93,6 @@ export const LIVE_MODULES: readonly string[] = [
   "/dashboard",
   "/cash",
   "/pos",
-  "/orders",
   "/sales",
   "/products",
   "/stock",
@@ -116,7 +110,7 @@ export const MODULE_ITEMS: readonly NavItem[] = NAV_ITEMS.filter(
 
 /** The vertical packs' screens (M8): each shows while one of its modules is on. The pharmacy,
  * butcher and variant screens are tabs of `/products` and `/stock`; the customer orders live at
- * `/customer-orders`, since `/orders` is the DZBuild store's online orders (M7). */
+ * `/customer-orders`. */
 export const PACK_ITEMS: readonly NavItem[] = [
   {
     path: "/restaurant",
@@ -187,9 +181,9 @@ export const PACK_ITEMS: readonly NavItem[] = [
   },
 ];
 
-/** The rail's items for this user; the online orders only while a DZBuild store is `linked`. */
-export function visibleNavItems(session: Session, linked = false): NavItem[] {
-  return NAV_ITEMS.filter((item) => (linked || !item.linkedOnly) && mayOpen(session, item));
+/** The rail's items for this user. */
+export function visibleNavItems(session: Session): NavItem[] {
+  return NAV_ITEMS.filter((item) => mayOpen(session, item));
 }
 
 function mayOpen(session: Session, item: NavItem): boolean {
@@ -198,18 +192,17 @@ function mayOpen(session: Session, item: NavItem): boolean {
 
 /** The rail: the screens the user may open, then the pack screens whose module is on (and that
  * the user may open), just before the settings. */
-export function visibleItems(session: Session, modules: readonly Module[], linked = false): NavItem[] {
+export function visibleItems(session: Session, modules: readonly Module[]): NavItem[] {
   const on = (item: NavItem) => !item.modules || item.modules.some((m) => modules.includes(m));
   const packs = PACK_ITEMS.filter((item) => mayOpen(session, item) && on(item));
-  const base = visibleNavItems(session, linked);
+  const base = visibleNavItems(session);
   const settingsAt = base.findIndex((item) => item.path === "/settings");
   return [...base.slice(0, settingsAt), ...packs, ...base.slice(settingsAt)];
 }
 
 /** The first back-office screen with real content the user may open: the dashboard with
  * `reports.sales`, else the first allowed module (sales history, cash, products, stock…), else the
- * settings; never a "coming soon" page, the help centre, nor the online orders of the optional
- * DZBuild link. */
+ * settings; never a "coming soon" page nor the help centre. */
 export function backOfficeHome(session: Session): string {
   const live = visibleNavItems(session).find(
     (item) => item.path !== "/pos" && item.path !== "/help" && LIVE_MODULES.includes(item.path),

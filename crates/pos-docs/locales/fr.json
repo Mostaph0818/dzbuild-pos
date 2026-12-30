@@ -66,7 +66,6 @@
     "customer": "Client",
     "customerCode": "Code client",
     "customerBalance": "Solde de votre compte",
-    "orderOnline": "Commandez en ligne",
     "demo": "DÉMO – sans valeur fiscale",
     "dining": {
       "dine_in": "Sur place",

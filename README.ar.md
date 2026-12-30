@@ -52,8 +52,7 @@ mizanpos برنامج لويندوز موجّه للمحلات في الجزائ
 
 البرنامج مجاني: دون مفتاح ترخيص، دون اشتراك، دون حساب. كل الخصائص تعمل دون إنترنت.
 
-المحل الذي يبيع أيضًا عبر الإنترنت يمكنه ربط الصندوق بمتجر DZBuild (الكتالوج، المخزون، الطلبيات). هذا
-الربط اختياري.
+لا يرتبط mizanpos بأي موقع: الكتالوج والمخزون والمبيعات والنسخ الاحتياطية تبقى على هذا الحاسوب.
 
 ## الخصائص
 
@@ -86,7 +85,6 @@ mizanpos برنامج لويندوز موجّه للمحلات في الجزائ
 برنامج حر تحت رخصة [GNU GPL الإصدار 3 أو أحدث](LICENSE). «DZBuild» وشعارها علامات
 تجارية لـ DZBuild غير مشمولة بالرخصة: انظر [TRADEMARKS.md](TRADEMARKS.md).
 
-روابط: [GitHub Releases](https://github.com/Mostaph0818/dzbuild-pos/releases) ·
-[أنشئ متجر DZBuild](https://dzbuild.com/register)
+روابط: [GitHub Releases](https://github.com/Mostaph0818/dzbuild-pos/releases)
 
 </div>

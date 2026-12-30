@@ -56,10 +56,6 @@
   },
   "skip": "Skip",
   "finish": "Finish and open the app",
-  "free": {
-    "note": "mizanpos is free forever. Want a website for your shop too?",
-    "link": "dzbuild.com/register"
-  },
   "first": {
     "demo": "Try it with a demo shop",
     "import": "Move my shop from another PC (.dzpos file)",

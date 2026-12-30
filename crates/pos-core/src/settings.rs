@@ -533,97 +533,6 @@ pub const REGISTRY: &[SettingDef] = &[
         default: || Value::Null,
         validate: crate::labels::template::valid_arabic_categories,
     },
-    // M7: DZBuild link (spec §4.7). Every switch is off-network by default where data leaves.
-    SettingDef {
-        key: "cloud.sync.enabled",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!(true),
-        validate: Value::is_boolean,
-    },
-    SettingDef {
-        key: "cloud.publish.mode",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!("selected"),
-        validate: |v| matches!(v.as_str(), Some("selected" | "all")),
-    },
-    SettingDef {
-        key: "cloud.images.push",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!(true),
-        validate: Value::is_boolean,
-    },
-    SettingDef {
-        key: "cloud.stock.push",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!(true),
-        validate: Value::is_boolean,
-    },
-    // A price changed on DZBuild becomes the till's price only when the owner says so: the
-    // shop's prices are set at the shop.
-    SettingDef {
-        key: "cloud.prices.pull",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!(false),
-        validate: Value::is_boolean,
-    },
-    SettingDef {
-        key: "cloud.stock.pull",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!(true),
-        validate: Value::is_boolean,
-    },
-    SettingDef {
-        key: "cloud.sales.push",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!(true),
-        validate: Value::is_boolean,
-    },
-    SettingDef {
-        key: "cloud.orders.intake",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!(true),
-        validate: Value::is_boolean,
-    },
-    SettingDef {
-        key: "cloud.orders.document",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!("ticket"),
-        validate: |v| matches!(v.as_str(), Some("ticket" | "delivery_note")),
-    },
-    SettingDef {
-        key: "cloud.orders.retention_days",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!(90),
-        validate: |v| v.as_i64().is_some_and(|d| (30..=365).contains(&d)),
-    },
-    // loi 18-07: customer phones and names leave the PC only when the owner turns this on.
-    SettingDef {
-        key: "cloud.customers.sync",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!(false),
-        validate: Value::is_boolean,
-    },
-    SettingDef {
-        key: "cloud.customers.flags",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!(true),
-        validate: Value::is_boolean,
-    },
-    SettingDef {
-        key: "cloud.receipt_qr",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || json!(false),
-        validate: Value::is_boolean,
-    },
-    // M7: the linked store's public address, written by the main PC with every change of its
-    // link (`cloud::store`), so the tills print the "Commandez en ligne" QR: a shared setting
-    // replicates, the main PC's `cloud_links` does not.
-    SettingDef {
-        key: "cloud.store_public_url",
-        permission: Some(Permission::SettingsDzbuild),
-        default: || Value::Null,
-        validate: |v| v.is_null() || v.as_str().is_some_and(|u| u.starts_with("https://")),
-    },
     // M6: backup retention (DAT-007) and the backup when the app closes (DAT-024).
     SettingDef {
         key: "backup.keep_daily",
@@ -704,11 +613,11 @@ pub const REGISTRY: &[SettingDef] = &[
         validate: Value::is_boolean,
     },
     // M6: who the "Contacter l'assistance" button reaches (ONB-012): the shop's reseller or
-    // DZBuild's page. Opened by Rust in the system browser, never by the webview.
+    // the project page. Opened by Rust in the system browser, never by the webview.
     SettingDef {
         key: "support.contact",
         permission: Some(Permission::SettingsCompany),
-        default: || json!({ "url": "https://dzbuild.com/pos/support" }),
+        default: || json!({ "url": "https://github.com/Mostaph0818/dzbuild-pos/issues" }),
         validate: is_support_contact,
     },
 ];
@@ -1339,70 +1248,6 @@ mod tests {
     }
 
     #[test]
-    fn dzbuild_settings_are_private_and_quiet_by_default() {
-        let db = Db::open_memory().unwrap();
-        let get = |key: &'static str| db.read(move |c| get_value(c, key)).unwrap();
-        assert_eq!(get("cloud.sync.enabled"), json!(true));
-        assert_eq!(
-            get("cloud.publish.mode"),
-            json!("selected"),
-            "nothing is published unasked"
-        );
-        assert_eq!(
-            get("cloud.customers.sync"),
-            json!(false),
-            "loi 18-07: personal data stays unless the owner says so"
-        );
-        assert_eq!(get("cloud.receipt_qr"), json!(false));
-        assert_eq!(
-            get("cloud.prices.pull"),
-            json!(false),
-            "the shop's prices stay the shop's"
-        );
-        assert_eq!(get("cloud.orders.document"), json!("ticket"));
-        assert_eq!(get("cloud.orders.retention_days"), json!(90));
-        for key in [
-            "cloud.sync.enabled",
-            "cloud.publish.mode",
-            "cloud.images.push",
-            "cloud.stock.push",
-            "cloud.prices.pull",
-            "cloud.stock.pull",
-            "cloud.sales.push",
-            "cloud.orders.intake",
-            "cloud.orders.document",
-            "cloud.orders.retention_days",
-            "cloud.customers.sync",
-            "cloud.customers.flags",
-            "cloud.receipt_qr",
-        ] {
-            assert_eq!(
-                def(key).unwrap().permission,
-                Some(Permission::SettingsDzbuild),
-                "{key}"
-            );
-        }
-        // the online backup of 0.7–0.9 is gone (1.0.0, free edition): its setting with it, and a
-        // value an older version stored is left alone, unread
-        assert_eq!(
-            def("cloud.backup.auto").unwrap_err().code(),
-            "setting_unknown"
-        );
-        for (key, bad) in [
-            ("cloud.publish.mode", json!("everything")),
-            ("cloud.orders.document", json!("invoice")),
-            ("cloud.orders.retention_days", json!(10)),
-            ("cloud.orders.retention_days", json!(400)),
-            ("cloud.customers.sync", json!("yes")),
-        ] {
-            let err = db
-                .write(move |tx| set_value(tx, &Actor::default(), key, bad))
-                .unwrap_err();
-            assert_eq!(err.code(), "value_invalid", "{key}");
-        }
-    }
-
-    #[test]
     fn a_stored_value_no_longer_valid_reads_as_the_default() {
         let db = Db::open_memory().unwrap();
         db.write(|tx| {
@@ -1488,7 +1333,7 @@ mod tests {
         let db = Db::open_memory().unwrap();
         assert_eq!(
             db.read(|c| get_value(c, "support.contact")).unwrap(),
-            json!({ "url": "https://dzbuild.com/pos/support" })
+            json!({ "url": "https://github.com/Mostaph0818/dzbuild-pos/issues" })
         );
         for bad in [
             json!({ "whatsapp": "05501" }),

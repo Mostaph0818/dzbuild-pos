@@ -67,7 +67,6 @@ Run `powershell -ExecutionPolicy Bypass -File scripts\perf\bench.ps1` (see `docs
 - [ ] M2: `docs/testing/smoke/m2-manual-smoke.md`.
 - [ ] M3: `docs/testing/smoke/m3-manual-smoke.md` when M3 is in the release.
 - [ ] M5: `docs/testing/smoke/m5-two-pc-smoke.md` (the LAN smoke on two PCs) when M5 is in the release.
-- [ ] M7: `docs/testing/smoke/m7-dzbuild-staging.md` when M7 is in the release and DZBuild staging answers.
 
 ## 8. Help and languages
 

@@ -86,9 +86,6 @@ const LoyaltyScreen = lazy(() =>
 const NetworkSettings = lazy(() =>
   withTexts(import("@/features/network/NetworkSettings")).then((m) => ({ default: m.NetworkSettings })),
 );
-const OrdersScreen = lazy(() =>
-  withTexts(import("@/features/orders/OrdersScreen")).then((m) => ({ default: m.OrdersScreen })),
-);
 // A pack screen and its gate are chunks of their own, with the packs' texts (the back
 // office's chunk), never in the till's entry.
 const PackGate = lazy(() =>
@@ -151,9 +148,6 @@ const DisplaySettings = lazy(() =>
 );
 const DocumentsSettings = lazy(() =>
   withTexts(import("@/features/settings/DocumentsSettings")).then((m) => ({ default: m.DocumentsSettings })),
-);
-const DzbuildSettings = lazy(() =>
-  withTexts(import("@/features/settings/DzbuildSettings")).then((m) => ({ default: m.DzbuildSettings })),
 );
 const ExpenseCategoriesSettings = lazy(() =>
   withTexts(import("@/features/settings/ExpenseCategoriesSettings")).then((m) => ({
@@ -296,8 +290,6 @@ export function AppRoutes({ session }: { session: Session }) {
               <CashScreen session={session} />,
             )}
           />
-          {/* the DZBuild store's orders; the rail shows them while a store is linked */}
-          <Route path="orders" element={allow(["sales.create"], <OrdersScreen session={session} />)} />
           <Route
             path="sales"
             element={allow(
@@ -346,8 +338,7 @@ export function AppRoutes({ session }: { session: Session }) {
             )}
           />
           {/* M8 vertical packs: each screen behind its rail entry's permissions and its module
-              (`pack`: PACK_ITEMS, then PackGate). `/customer-orders` (`/orders` is the DZBuild
-              store's); the jewellery screen admits `products.view`, `sales.create` or
+              (`pack`: PACK_ITEMS, then PackGate); the jewellery screen admits `products.view`, `sales.create` or
               `customers.manage` (its register tab needs `customers.manage`); the staff files and
               advances are `settings.users`'s, the shifts `reports.cash`'s. */}
           <Route path="restaurant/*" element={pack("restaurant", <RestaurantAdmin session={session} />)} />
@@ -380,10 +371,6 @@ export function AppRoutes({ session }: { session: Session }) {
             <Route path="network" element={guard("settings.data", <NetworkSettings session={session} />)} />
             <Route path="display" element={guard("settings.hardware", <DisplaySettings />)} />
             <Route path="backups" element={guard("settings.data", <BackupsSettings session={session} />)} />
-            <Route
-              path="dzbuild"
-              element={guard("settings.dzbuild", <DzbuildSettings session={session} />)}
-            />
             <Route path="updates" element={guard("settings.data", <UpdatesSettings session={session} />)} />
             <Route
               path="diagnostics"

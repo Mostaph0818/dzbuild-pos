@@ -43,8 +43,7 @@ tauri-plugin-updater = { version = "2.13.0", default-features = false, features 
 # plugin's own minisign verifier and the semver of its versions; both already in the lockfile).
 minisign-verify = "0.2.5"
 semver = "1.0.28"
-# The update endpoint (`updates.rs`); in the tests, the DZBuild stand-in's authorize redirect
-# (`commands::cloud_mock`).
+# The update endpoint (`updates.rs`).
 url.workspace = true
 # Tauri's own runtime; `watch` lets commands wait for the database opened after `setup`;
 # `time` paces the update checker (`updates::spawn_checker`); `macros` watches a download
@@ -60,8 +59,6 @@ tracing-appender = "0.2.5"
 tracing-subscriber = { version = "0.3.23", features = ["fmt"] }
 # The fiscal archive's `summary.pdf` is written by WebView2 into a temporary folder first.
 tempfile.workspace = true
-# The DZBuild link's public client values, bundled as `cloud.toml` (`cloud::bundled_config`).
-toml.workspace = true
 # Removable drives and free space (`disks.rs`): the second copy, USB sticks, the fatal screen.
 sysinfo = { version = "0.39.6", default-features = false, features = ["system", "disk"] }
 
@@ -75,13 +72,13 @@ webview2-com = "0.39.1"
 windows-core = "0.62.2"
 
 [dev-dependencies]
+# Contract tests read the workspace manifest.
+toml.workspace = true
 # The test signing key and device (`license_tests.rs`, `commands::license_tests`).
 pos-license = { workspace = true, features = ["testkit"] }
 # Test photos for `products_pick_image` (`commands::m2_tests`); pos-docs does the real work.
 image = { version = "0.25.10", default-features = false, features = ["png", "jpeg"] }
 insta.workspace = true
-# The DZBuild link's tests: a DZBuild stand-in and a browser following the loopback redirect.
-wiremock.workspace = true
 tokio = { workspace = true, features = ["rt-multi-thread", "macros", "test-util"] }
 reqwest = { workspace = true, features = ["blocking"] }
 # The fake update manifests' digests (`commands::updates_tests`).

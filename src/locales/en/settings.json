@@ -8,7 +8,6 @@
     "users": "Users and roles",
     "hardware": "Hardware",
     "backups": "Backups",
-    "dzbuild": "DZBuild",
     "updates": "Updates",
     "audit": "Action log",
     "about": "About",
@@ -885,21 +884,6 @@
     "tagline": "mizanpos works without internet and keeps your data on this PC.",
     "free": "mizanpos is free: no licence, no key, no subscription. Updates are free too.",
     "basedOn": "Based on DZBuild POS. Not affiliated with DZBuild.",
-    "grow": {
-      "title": "Grow with DZBuild",
-      "website": {
-        "text": "Create your website and sell to all of Algeria.",
-        "action": "Create my website"
-      },
-      "link": {
-        "text": "Link this shop to your DZBuild account to publish your catalogue and receive online orders.",
-        "action": "Open the DZBuild link"
-      },
-      "blog": {
-        "text": "Tips and guides for shop owners.",
-        "action": "Read the blog"
-      }
-    },
     "lastCrash": "Last crash: {{at}}",
     "openDiagnostics": "Open the diagnostic"
   },

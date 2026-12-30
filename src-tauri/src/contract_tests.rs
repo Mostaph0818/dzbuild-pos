@@ -439,35 +439,6 @@ fn the_customer_display_capability_allows_two_commands_and_listening_only() {
     assert_eq!(allowed, ["display_current", "display_shop"]);
 }
 
-#[test]
-fn the_bundled_config_carries_no_secret() {
-    let text = std::fs::read_to_string(repo_file("src-tauri/cloud.toml")).unwrap();
-    let lower = text.to_lowercase();
-    for needle in [
-        "dzas_", "dzpk_", "secret", "api_key", "apikey", "password", "token",
-    ] {
-        let hits = lower
-            .lines()
-            .filter(|l| !l.trim_start().starts_with('#'))
-            .filter(|l| l.contains(needle))
-            .count();
-        assert_eq!(hits, 0, "{needle} in cloud.toml");
-    }
-    let config = crate::cloud::bundled_config().unwrap();
-    assert_eq!(config.client_id, pos_core::cloud::config::PUBLIC_CLIENT_ID);
-    assert!(config.issuer.starts_with("https://") && config.api_base.starts_with("https://"));
-    // nothing else in the shell's configuration or installer names a DZBuild credential
-    for file in [
-        "src-tauri/tauri.conf.json",
-        "src-tauri/capabilities/default.json",
-    ] {
-        let text = std::fs::read_to_string(repo_file(file))
-            .unwrap()
-            .to_lowercase();
-        assert!(!text.contains("dzas_") && !text.contains("dzpk_"), "{file}");
-    }
-}
-
 /// mizanpos ships without the DZBuild updater: the plugin accepts the committed config (a bad
 /// one stops the app at start), but it carries no public key and no endpoint, so no update is
 /// ever fetched. Downgrades and insecure transport stay off, the setup runs passive, and a plain

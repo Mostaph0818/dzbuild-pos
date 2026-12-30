@@ -237,7 +237,7 @@ export function JoinWizard({ onBack, titled = true }: { onBack: () => void; titl
       <p>{t("sync:lan.join.intro")}</p>
       {discover.isFetching ? <p role="status">{t("sync:lan.join.searching")}</p> : null}
       {discover.error ? (
-        // a refusal before any network call (paired tills, a DZBuild link), or discovery itself
+        // a refusal before any network call (paired tills), or discovery itself
         <p role="alert" className="rounded-control bg-danger-soft p-3 text-danger">
           {errorText(discover.error)}
         </p>

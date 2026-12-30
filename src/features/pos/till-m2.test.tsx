@@ -17,7 +17,6 @@ import {
   taxRatesFixture,
 } from "@/test/fixtures-m1";
 import { customerFixture, customerHitsFixture, promotionFixture } from "@/test/fixtures-m2";
-import { linkedStatus } from "@/test/fixtures-m7";
 import { type Handler, mockCommands, renderWithProviders } from "@/test/render";
 
 // M1b's `sounds` module has no seam of its own: the module is the seam.
@@ -335,26 +334,6 @@ describe("till with customers", () => {
         },
       }),
     );
-  });
-
-  it("warns, never blocks, when DZBuild flags the chosen customer's number (DZB-015)", async () => {
-    const asked: unknown[] = [];
-    mockTill({
-      cloud_status: () => linkedStatus,
-      cloud_customer_flag: (args) => {
-        asked.push(args);
-        return { isBanned: false, fraudScore: 80 };
-      },
-    });
-    const user = userEvent.setup();
-    renderTill();
-    await pickKarim(user);
-    await user.keyboard("{F3}");
-    const sheet = await screen.findByRole("dialog", { name: "Choisir le client" });
-    expect(await within(sheet).findByRole("status", { name: "Acheteur signalé" })).toBeInTheDocument();
-    expect(asked).toContainEqual({ phone: customerFixture.phone });
-    // a warning only: the customer stays chosen and his last sale can still be rung up
-    expect(within(sheet).getByRole("button", { name: "Reprendre son dernier achat" })).toBeEnabled();
   });
 
   it("applies a named discount to the line in one tap", async () => {

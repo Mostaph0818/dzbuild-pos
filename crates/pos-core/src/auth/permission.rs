@@ -143,15 +143,13 @@ pub enum Permission {
     SettingsHardware,
     #[serde(rename = "settings.data")]
     SettingsData,
-    #[serde(rename = "settings.dzbuild")]
-    SettingsDzbuild,
     #[serde(rename = "audit.view")]
     AuditView,
 }
 
 impl Permission {
     /// Spec order; the role editor shows them in this order.
-    pub const ALL: [Permission; 46] = [
+    pub const ALL: [Permission; 45] = [
         Permission::SalesCreate,
         Permission::SalesDiscount,
         Permission::SalesPriceOverride,
@@ -196,7 +194,6 @@ impl Permission {
         Permission::SettingsUsers,
         Permission::SettingsHardware,
         Permission::SettingsData,
-        Permission::SettingsDzbuild,
         Permission::AuditView,
     ];
 
@@ -246,7 +243,6 @@ impl Permission {
             Permission::SettingsUsers => "settings.users",
             Permission::SettingsHardware => "settings.hardware",
             Permission::SettingsData => "settings.data",
-            Permission::SettingsDzbuild => "settings.dzbuild",
             Permission::AuditView => "audit.view",
         }
     }
@@ -310,8 +306,7 @@ impl Permission {
             Permission::SettingsCompany
             | Permission::SettingsUsers
             | Permission::SettingsHardware
-            | Permission::SettingsData
-            | Permission::SettingsDzbuild => PermissionGroup::Settings,
+            | Permission::SettingsData => PermissionGroup::Settings,
             Permission::AuditView => PermissionGroup::Audit,
         }
     }
@@ -323,10 +318,10 @@ mod tests {
     use std::collections::BTreeSet;
 
     #[test]
-    fn forty_six_unique_permissions_serialised_like_the_spec() {
-        assert_eq!(Permission::ALL.len(), 46);
+    fn forty_five_unique_permissions_serialised_like_the_spec() {
+        assert_eq!(Permission::ALL.len(), 45);
         let names: BTreeSet<&str> = Permission::ALL.iter().map(|p| p.as_str()).collect();
-        assert_eq!(names.len(), 46);
+        assert_eq!(names.len(), 45);
         for p in Permission::ALL {
             assert_eq!(
                 serde_json::to_string(&p).unwrap(),
@@ -348,7 +343,7 @@ mod tests {
         assert_eq!(count(PermissionGroup::Customers), 6);
         assert_eq!(count(PermissionGroup::Documents), 4);
         assert_eq!(count(PermissionGroup::Reports), 5);
-        assert_eq!(count(PermissionGroup::Settings), 5);
+        assert_eq!(count(PermissionGroup::Settings), 4);
         assert_eq!(count(PermissionGroup::Audit), 1);
         assert_eq!(
             Permission::SuppliersManage.group(),

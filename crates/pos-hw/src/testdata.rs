@@ -170,7 +170,6 @@ pub(crate) fn ticket(lang: Lang) -> Receipt {
         )),
         duplicate: false,
         barcode: "TK2026-C1-000123".into(),
-        store_url: None,
         customer_balance: None,
         customer: None,
         dining: None,

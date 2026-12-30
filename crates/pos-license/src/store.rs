@@ -5,9 +5,9 @@
 //! Credential Manager is not an attack): only what a store holds is judged (`record::read_slot`).
 
 use crate::record::Record;
-use pos_core::cloud::secrets::SecretStore;
 use pos_core::db::{Db, meta_get};
 use pos_core::error::AppError;
+use pos_core::secrets::SecretStore;
 use serde::Serialize;
 use specta::Type;
 use std::io::Write;
@@ -152,7 +152,7 @@ pub fn write_outside(
 mod tests {
     use super::*;
     use crate::testkit::FailingStore;
-    use pos_core::cloud::secrets::MemorySecrets;
+    use pos_core::secrets::MemorySecrets;
 
     #[test]
     fn the_file_store_writes_atomically_and_reads_garbage_as_unreadable() {

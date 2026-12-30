@@ -50,15 +50,6 @@ export function CustomerDisplay() {
       {idle ? (
         <section className="flex flex-1 flex-col items-center justify-center gap-8">
           <p className="text-5xl font-bold">{t("hardware:customerDisplay.welcome")}</p>
-          {shop?.storeQr && shop.storeUrl ? (
-            <div className="flex flex-col items-center gap-2">
-              <QrCode matrix={shop.storeQr} size={220} label={t("hardware:customerDisplay.orderOnline")} />
-              <p className="text-xl">{t("hardware:customerDisplay.orderOnline")}</p>
-              <bdi dir="ltr" className="text-lg">
-                {shop.storeUrl.replace(/^https:\/\//, "").replace(/\/$/, "")}
-              </bdi>
-            </div>
-          ) : null}
         </section>
       ) : frame.mode === "paid" ? (
         <Paid frame={frame} lang={lang} />

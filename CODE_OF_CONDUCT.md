@@ -39,7 +39,7 @@ This Code of Conduct applies within all community spaces, and also applies when 
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be reported to the community leaders responsible for enforcement (Mostaph0818, who maintains the project), privately, in one of these ways:
 
-- the support page at <https://dzbuild.com/pos/support>, starting your message with "Code of conduct";
+- the support page at <https://github.com/Mostaph0818/dzbuild-pos/issues>, starting your message with "Code of conduct";
 - GitHub's own [report content](https://docs.github.com/en/communities/maintaining-your-safety-on-github/reporting-abuse-or-spam) tool, addressed to the repository maintainers or to GitHub.
 
 All complaints will be reviewed and investigated promptly and fairly.

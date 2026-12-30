@@ -51,7 +51,11 @@ describe("Settings › Diagnostic", () => {
     mockCommands({
       app_info: () => appInfoFixture,
       app_last_crash: () => info.lastCrash,
-      support_contact: () => ({ whatsapp: null, url: "https://dzbuild.com/pos/support", label: null }),
+      support_contact: () => ({
+        whatsapp: null,
+        url: "https://github.com/Mostaph0818/dzbuild-pos/issues",
+        label: null,
+      }),
     });
     renderWithProviders(<AboutSettings session={cashierSession} />);
     expect(await screen.findByText(/Dernier plantage/)).toBeInTheDocument();
@@ -68,7 +72,11 @@ describe("Settings › Diagnostic", () => {
         return value;
       },
       diagnostics_info: () => info,
-      support_contact: () => ({ whatsapp: null, url: "https://dzbuild.com/pos/support", label: null }),
+      support_contact: () => ({
+        whatsapp: null,
+        url: "https://github.com/Mostaph0818/dzbuild-pos/issues",
+        label: null,
+      }),
     });
     const user = userEvent.setup();
     renderWithProviders(<DiagnosticsSettings session={ownerSession} />);
@@ -83,7 +91,11 @@ describe("Settings › Diagnostic", () => {
     await user.click(screen.getByRole("button", { name: "Enregistrer le contact" }));
     expect(await screen.findByText("Contact d'assistance enregistré.")).toBeInTheDocument();
     expect(saved).toEqual([
-      { label: "Informatique Benali", whatsapp: "213550123456", url: "https://dzbuild.com/pos/support" },
+      {
+        label: "Informatique Benali",
+        whatsapp: "213550123456",
+        url: "https://github.com/Mostaph0818/dzbuild-pos/issues",
+      },
     ]);
   });
 });

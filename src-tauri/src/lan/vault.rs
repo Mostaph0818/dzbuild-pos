@@ -1,11 +1,11 @@
 //! The till's bearer token (LAN-009): in Windows Credential Manager (this user, this PC, never
 //! roaming), never in `pos.db`, a log, a backup or an export. The main PC keeps only its SHA-256.
 //! It goes through the store that keeps the DZBuild link's refresh token (M7,
-//! `pos_core::cloud::secrets`), at a target of its own.
+//! `pos_core::secrets`), at a target of its own.
 
-#[cfg(windows)]
-use pos_core::cloud::secrets::{CredentialManager, SecretStore};
 use pos_core::error::AppError;
+#[cfg(windows)]
+use pos_core::secrets::{CredentialManager, SecretStore};
 use std::sync::{Arc, Mutex};
 
 /// The token's account in that store; its Credential Manager target is [`TARGET`].
@@ -151,7 +151,7 @@ mod tests {
     fn the_token_has_its_own_credential() {
         assert_eq!(
             TARGET,
-            format!("{}/{ACCOUNT}", pos_core::cloud::secrets::SECRET_SERVICE)
+            format!("{}/{ACCOUNT}", pos_core::secrets::SECRET_SERVICE)
         );
         assert_eq!(TARGET, "mizanpos/lan-till-token");
     }

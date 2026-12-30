@@ -161,7 +161,7 @@ pub const KNOWN_ACTIONS: &[&str] = &[
     "labels.dismissed",
     "labels.barcodes_assigned",
     "scale.item_set",
-    // M7 DZBuild link
+    // Former DZBuild link (removed): kept so older journals still read with their labels
     "cloud.linked",
     // loi 18-07: a run of the buyers' details purge, with its count (PDP-003)
     "cloud.personal_data_purged",

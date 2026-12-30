@@ -297,33 +297,8 @@ pub const KNOWN_CODES: &[&str] = &[
     // M4 scale items
     "scale_plu_required",
     "scale_hotkey_taken",
-    // M7 DZBuild link
-    "cloud_unavailable",
-    "cloud_unauthorized",
-    "cloud_not_ready",
-    "cloud_plan_cap",
-    "cloud_not_linked",
-    "cloud_already_linked",
-    "cloud_link_expired",
-    "cloud_link_cancelled",
-    "cloud_link_denied",
-    "cloud_state_mismatch",
-    "cloud_discovery_invalid",
-    "cloud_config_invalid",
-    "cloud_relink_required",
-    "cloud_store_not_found",
-    "cloud_request_invalid",
-    "cloud_rate_limited",
-    "cloud_secret_store_failed",
-    "cloud_attempt_not_found",
-    "cloud_response_invalid",
-    "cloud_order_not_found",
-    // an order the buyer paid online is handed over, never charged again at the till
-    "cloud_order_prepaid",
-    "cloud_order_claimed_elsewhere",
-    "cloud_order_state_invalid",
-    "cloud_order_unmapped_product",
-    "cloud_outbox_item_not_found",
+    // Secrets (Windows Credential Manager)
+    "secret_store_failed",
     // M5 LAN
     "host_required",
     "lan_version_mismatch",
@@ -374,8 +349,6 @@ pub const KNOWN_CODES: &[&str] = &[
     "lan_host_alive",
     // M5 the main PC answered a host service; this till's copy has not received it yet
     "lan_catching_up",
-    // M5/M7 a PC linked to DZBuild unlinks before it joins a main PC as a till
-    "cloud_unlink_first",
     // M6 backups: the second copy
     "mirror_unavailable",
     "mirror_not_configured",
@@ -571,7 +544,7 @@ impl AppError {
         }
     }
 
-    /// A DZBuild link failure (`cloud_*`): the UI translates the code; details stay in the logs.
+    /// A sync/secret-store failure: the UI translates the code; details stay in the logs.
     pub fn sync(code: &str) -> Self {
         AppError::Sync {
             code: code.to_owned(),
@@ -1055,18 +1028,10 @@ mod tests {
     #[test]
     fn sync_errors_carry_their_code_only() {
         assert_eq!(
-            serde_json::to_value(AppError::sync("cloud_unavailable")).unwrap(),
-            json!({ "code": "cloud_unavailable" })
+            serde_json::to_value(AppError::sync("secret_store_failed")).unwrap(),
+            json!({ "code": "secret_store_failed" })
         );
-        for code in [
-            "cloud_unavailable",
-            "cloud_not_ready",
-            "cloud_relink_required",
-            "cloud_order_not_found",
-            "cloud_outbox_item_not_found",
-        ] {
-            assert!(KNOWN_CODES.contains(&code), "{code}");
-        }
+        assert!(KNOWN_CODES.contains(&"secret_store_failed"));
     }
 
     #[test]

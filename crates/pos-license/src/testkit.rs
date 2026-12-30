@@ -89,12 +89,12 @@ pub fn lifetime(device: &DeviceId, issued_at: i64) -> String {
 #[derive(Debug, Default)]
 pub struct FailingStore;
 
-impl pos_core::cloud::secrets::SecretStore for FailingStore {
+impl pos_core::secrets::SecretStore for FailingStore {
     fn get(&self, _: &str) -> Result<Option<String>, pos_core::error::AppError> {
-        Err(pos_core::error::AppError::sync("cloud_secret_store_failed"))
+        Err(pos_core::error::AppError::sync("secret_store_failed"))
     }
     fn set(&self, _: &str, _: &str) -> Result<(), pos_core::error::AppError> {
-        Err(pos_core::error::AppError::sync("cloud_secret_store_failed"))
+        Err(pos_core::error::AppError::sync("secret_store_failed"))
     }
     fn delete(&self, _: &str) -> Result<(), pos_core::error::AppError> {
         Ok(())

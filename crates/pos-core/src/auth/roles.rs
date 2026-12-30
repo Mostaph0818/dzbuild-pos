@@ -123,10 +123,7 @@ fn manager_permissions() -> Vec<Permission> {
         .filter(|p| {
             !matches!(
                 p,
-                Permission::SettingsCompany
-                    | Permission::SettingsUsers
-                    | Permission::SettingsData
-                    | Permission::SettingsDzbuild
+                Permission::SettingsCompany | Permission::SettingsUsers | Permission::SettingsData
             )
         })
         .collect()
@@ -631,7 +628,7 @@ mod tests {
         })
         .unwrap();
         let perms = db.read(|c| permissions_of(c, OWNER_ROLE_ID)).unwrap();
-        assert_eq!(perms.len(), 46);
+        assert_eq!(perms.len(), 45);
     }
 
     #[test]
@@ -940,13 +937,13 @@ mod tests {
         assert_eq!(catalog.len(), 10);
         assert_eq!(
             catalog.iter().map(|g| g.permissions.len()).sum::<usize>(),
-            46
+            45
         );
     }
 
     #[test]
     fn catalog_is_exactly_all_permissions_in_spec_order() {
-        assert_eq!(Permission::ALL.len(), 46);
+        assert_eq!(Permission::ALL.len(), 45);
         for p in Permission::ALL {
             assert_eq!(Permission::parse(p.as_str()), Some(p));
             let wire = format!("\"{}\"", p.as_str());

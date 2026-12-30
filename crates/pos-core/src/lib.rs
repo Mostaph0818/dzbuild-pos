@@ -13,7 +13,6 @@ mod budgets;
 pub mod butcher;
 pub mod cash;
 pub mod catalog;
-pub mod cloud;
 pub mod company;
 #[cfg(test)]
 mod completion_tests;
@@ -75,6 +74,7 @@ pub mod reports;
 pub mod restaurant;
 pub mod returns;
 pub mod sales;
+pub mod secrets;
 #[cfg(test)]
 mod serial_returns_tests;
 #[cfg(test)]

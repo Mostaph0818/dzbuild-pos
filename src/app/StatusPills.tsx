@@ -8,13 +8,11 @@ import { useHardwareConfig } from "@/lib/ipc/hardware";
 import type { Session } from "@/lib/ipc/types";
 import { cn } from "@/lib/utils";
 import { PrinterDot, UnprintedSheet } from "./PrintFailures";
-import { SyncDot } from "./SyncDot";
 import { SyncPill } from "./SyncPill";
 import { UpdatePill } from "./UpdatePill";
 
 /** Top bar (spec §10.5): the cash session pill, the printer dot (the receipts to reprint), the
- * shop network's pill on a main PC or a till, the DZBuild sync dot when the shop is linked, the
- * "update ready" pill (PLT-011) and, when this PC has one, the scale and the pole display dots
+ * shop network's pill on a main PC or a till, the "update ready" pill (PLT-011) and, when this PC has one, the scale and the pole display dots
  * (UX-024). */
 export function StatusPills({ session }: { session: Session }) {
   const { t } = useTranslation();
@@ -40,7 +38,6 @@ export function StatusPills({ session }: { session: Session }) {
         <PrinterDot configured={Boolean(hardware.data.receiptPrinterId)} onOpen={() => setListing(true)} />
       ) : null}
       <SyncPill session={session} />
-      <SyncDot />
       <UpdatePill session={session} />
       {hardware.data?.scale ? <DeviceDot device="scale" /> : null}
       {hardware.data?.display?.vfd ? <DeviceDot device="vfd" /> : null}

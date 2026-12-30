@@ -23,9 +23,9 @@ use crate::state::{
 use crate::store::{META_KEY, Source, read_texts, write_outside};
 use crate::verify::verify;
 use pos_core::audit::{self, Actor};
-use pos_core::cloud::secrets::SecretStore;
 use pos_core::db::{Db, meta_set};
 use pos_core::error::AppError;
+use pos_core::secrets::SecretStore;
 use rusqlite::OptionalExtension;
 use serde_json::{Value, json};
 use std::sync::{Mutex, MutexGuard, PoisonError};

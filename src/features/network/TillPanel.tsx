@@ -153,7 +153,6 @@ function ExitDialog({
         )
       }
     >
-      {kind === "promote" && !restarting ? <p>{t("sync:lan.till.promoteDzbuild")}</p> : null}
       {restarting ? (
         <p role="status">{t("sync:lan.till.restarting")}</p>
       ) : hasPin ? (

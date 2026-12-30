@@ -51,8 +51,7 @@ Each release includes a `SHA256SUMS.txt` file to check the download.
 
 mizanpos is free: no licence key, no subscription, no account. All features work offline.
 
-A shop that also sells online can link the POS to a DZBuild store to share its catalogue and stock
-and receive online orders at the till. The link is optional and nothing in the POS depends on it.
+mizanpos links to no website: the catalogue, stock, sales and backups stay on this PC.
 
 The source still contains a licence module (`crates/pos-license`). It is turned off by `free = true`
 in `src-tauri/license.toml`.
@@ -86,7 +85,7 @@ corrected with a credit note or a return, and every change is recorded in the au
 | System | Windows 10 (version 1809 or later) or Windows 11, 64-bit or 32-bit |
 | Runtime | Microsoft Edge WebView2 (included in Windows 11 and in the offline setup) |
 | Hardware | The reference machine is a shop PC with 4 GB of RAM |
-| Network | Not needed to sell. A local network only for several tills. Internet only for updates and the optional DZBuild link |
+| Network | Not needed to sell. A local network only for several tills. Internet only for updates |
 
 ## Build from source
 
@@ -165,5 +164,4 @@ the licence. See [TRADEMARKS.md](TRADEMARKS.md).
 ## Links
 
 - Download: [GitHub Releases](https://github.com/Mostaph0818/dzbuild-pos/releases)
-- Open a DZBuild online store: [dzbuild.com/register](https://dzbuild.com/register)
 - Changes in each version: [CHANGELOG.md](CHANGELOG.md)
