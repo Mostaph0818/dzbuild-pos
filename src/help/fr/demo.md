@@ -11,7 +11,7 @@
 - Elle contient des produits avec leurs codes-barres, trois clients, six jours de ventes et leurs clôtures Z.
 - Chaque ticket, document A4 et étiquette imprimé porte « DÉMO – sans valeur fiscale ».
 - Elle n'a aucune valeur fiscale : son nom garde « DÉMO · », elle refuse NIF, RC, NIS, AI et RIB, et elle n'émet ni facture ni avoir.
-- Elle ne rejoint aucun réseau de caisses, ne se lie pas à DZBuild et ne copie rien sur la clé USB de votre vraie boutique : ses sauvegardes restent dans son propre dossier.
+- Elle ne rejoint aucun réseau de caisses, et ne copie rien sur la clé USB de votre vraie boutique : ses sauvegardes restent dans son propre dossier.
 - Rien de ce que vous y faites ne touche votre vraie boutique, et une sauvegarde de la démo ne peut pas la remplacer.
 
 ## Quitter et effacer

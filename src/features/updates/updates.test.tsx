@@ -132,7 +132,7 @@ describe("updates", () => {
     });
     renderWithProviders(<UpdatesSettings session={ownerSession} />);
     expect(
-      await screen.findByText("DZBuild a mis cette version en pause : rien à faire, continuez à travailler."),
+      await screen.findByText("Cette version a été mise en pause : rien à faire, continuez à travailler."),
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Télécharger" })).not.toBeInTheDocument();
   });

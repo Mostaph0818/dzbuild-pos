@@ -304,7 +304,7 @@
     "confirmTitle": "Install the update",
     "confirmBody": "mizanpos will close, install version {{version}}, then restart (1 to 2 minutes). A backup is made first.",
     "confirm": "Install and restart",
-    "paused": "DZBuild has paused this version for now: nothing to do, keep working.",
+    "paused": "This version has been paused for now: nothing to do, keep working.",
     "notYet": "This version reaches shops little by little: this PC will get it in the coming days.",
     "tooOld": "This version is too old to update by itself.",
     "fullInstaller": "Download the full installer",
@@ -326,7 +326,7 @@
     "crashDumps": "Recorded crashes",
     "lastCrash": "Last crash: {{at}} — {{message}}",
     "noCrash": "No crash recorded",
-    "sendTitle": "Send a diagnostic to support",
+    "sendTitle": "Diagnostic report",
     "sendBody": "The file holds the version, the settings, the printer list and the technical logs (a record of what the software did). It holds neither your customers, nor your sales, nor your codes. Nothing is sent automatically: you send it yourself.",
     "export": "Export the diagnostic (.zip)",
     "exported_zero": "Diagnostic saved ({{count}} files).",
@@ -337,7 +337,7 @@
     "exported_other": "Diagnostic saved ({{count}} files).",
     "openLogs": "Open the logs",
     "logLevel": "Technical log detail",
-    "logLevelHint": "\"Detailed\" only when support asks for it.",
+    "logLevelHint": "\"Detailed\" only when the app owner asks for it.",
     "levels": {
       "warn": "Reduced",
       "info": "Normal",
@@ -851,12 +851,12 @@
     "chainIntact": "{{type}} {{series}}: {{n}} documents checked, nothing was changed.",
     "chainBroken": "{{type}} {{series}}: a change was found from {{number}}. Stop selling on this computer and contact the app owner.",
     "closuresIntact": "Z closes: {{n}} checked, nothing was changed.",
-    "closuresBroken": "Z closes: a change was found at report {{z}}. Contact mizanpos support.",
+    "closuresBroken": "Z closes: a change was found at report {{z}}. Contact the app owner.",
     "receiptsIntact": "Payment receipts: {{n}} checked, nothing was changed.",
-    "receiptsBroken": "Payment receipts: a change was found at receipt {{number}}. Contact mizanpos support.",
+    "receiptsBroken": "Payment receipts: a change was found at receipt {{number}}. Contact the app owner.",
     "tillJournalIntact": "Log of till {{code}}: {{n}} lines checked, nothing was changed.",
-    "tillJournalBroken": "Log of till {{code}}: a change was found from line {{seq}}. Contact mizanpos support.",
-    "tillMergeBroken": "The tills' logs gathered on this main PC: a change was found. Contact mizanpos support."
+    "tillJournalBroken": "Log of till {{code}}: a change was found from line {{seq}}. Contact the app owner.",
+    "tillMergeBroken": "The tills' logs gathered on this main PC: a change was found. Contact the app owner."
   },
   "history": {
     "title": "History of {{name}}",

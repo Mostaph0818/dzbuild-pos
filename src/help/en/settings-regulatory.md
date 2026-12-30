@@ -4,13 +4,13 @@ Settings › Regulatory data shows the regulatory pack the software uses and ins
 
 ## The pack in use
 
-- VAT rates, the stamp duty scale, regulated prices, the zakat rate and the wilayas come from a file signed by DZBuild.
+- VAT rates, the stamp duty scale, regulated prices, the zakat rate and the wilayas come from a signed file.
 - The nisab is not in this list: the shop enters it itself each Hijri year, on the [Zakat](route:/zakat) screen.
 - The screen shows its identifier, version, date in force and sources.
 
 ## Install a new pack
 
-- "Install a signed pack…": choose the pack's .json file, then its .sig file, DZBuild's signature (from a USB stick, for example).
+- "Install a signed pack…": choose the pack's .json file, then its .sig file, the signature (from a USB stick, for example).
 - A pack without a valid signature, or older than the one in place, is refused.
 - The pack applies at the next start: "Restart to apply it".
 

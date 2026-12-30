@@ -5,7 +5,7 @@ mizanpos se met à jour tout seul, sans jamais interrompre une journée de caiss
 ## Comment ça marche
 
 - Une fois par jour, s'il y a Internet, mizanpos cherche une nouvelle version.
-- Il la télécharge quand la caisse est fermée et vérifie qu'elle vient bien de DZBuild : un fichier modifié ou incomplet est refusé.
+- Il la télécharge quand la caisse est fermée et vérifie sa signature : un fichier modifié ou incomplet est refusé.
 - Il ne l'installe jamais pendant qu'une caisse est ouverte. Elle vous est proposée après le Z, ou à la prochaine connexion.
 
 ## Installer

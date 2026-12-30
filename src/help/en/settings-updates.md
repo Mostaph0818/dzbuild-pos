@@ -5,7 +5,7 @@ mizanpos updates itself, without ever interrupting a till's day.
 ## How it works
 
 - Once a day, when there is Internet, mizanpos looks for a new version.
-- It downloads it when the till is closed and checks that it really comes from DZBuild: a changed or incomplete file is refused.
+- It downloads it when the till is closed and checks its signature: a changed or incomplete file is refused.
 - It never installs it while a till is open. It is offered to you after the Z, or at the next sign-in.
 
 ## Installing

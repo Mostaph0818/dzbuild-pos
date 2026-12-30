@@ -11,7 +11,7 @@
 - It holds products with their barcodes, three customers, six days of sales and their Z closes.
 - Every receipt, A4 document and label printed from it carries "DEMO – no fiscal value".
 - It has no fiscal value: its name keeps "DÉMO · ", it refuses NIF, RC, NIS, AI and RIB, and it issues no invoice and no credit note.
-- It joins no network of tills, never links to DZBuild and copies nothing to your real shop's USB stick: its backups stay in its own folder.
+- It joins no network of tills, and copies nothing to your real shop's USB stick: its backups stay in its own folder.
 - Nothing you do there touches your real shop, and a backup of the demo can never replace it.
 
 ## Leaving and erasing

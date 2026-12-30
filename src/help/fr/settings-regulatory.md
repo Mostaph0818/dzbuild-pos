@@ -4,13 +4,13 @@ Réglages › Données réglementaires montre le pack réglementaire que le logi
 
 ## Le pack utilisé
 
-- Les taux de TVA, le barème du droit de timbre, les prix plafonnés, le taux de la zakat et les wilayas viennent d'un fichier signé par DZBuild.
+- Les taux de TVA, le barème du droit de timbre, les prix plafonnés, le taux de la zakat et les wilayas viennent d'un fichier signé.
 - Le nissab n'en fait pas partie : la boutique le saisit elle-même à chaque année hégirienne, sur l'écran [Zakat](route:/zakat).
 - L'écran montre son identifiant, sa version, sa date d'entrée en vigueur et ses sources.
 
 ## Installer un nouveau pack
 
-- « Installer un pack signé… » : choisissez le fichier .json du pack, puis son fichier .sig, la signature de DZBuild (sur une clé USB par exemple).
+- « Installer un pack signé… » : choisissez le fichier .json du pack, puis son fichier .sig, la signature (sur une clé USB par exemple).
 - Un pack sans signature valide ou plus ancien que celui en place est refusé.
 - Le pack s'applique au prochain démarrage : « Redémarrer pour l'appliquer ».
 

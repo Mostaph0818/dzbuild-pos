@@ -122,7 +122,7 @@
   },
   "regulatory": {
     "title": "Regulatory pack",
-    "intro": "VAT rates, the stamp duty scale, regulated prices, the zakat rate and the wilayas come from a file signed by DZBuild (the shop enters the nisab itself, on the Zakat screen). A new pack is installed from a USB stick and applies at the next start.",
+    "intro": "VAT rates, the stamp duty scale, regulated prices, the zakat rate and the wilayas come from a signed file (the shop enters the nisab itself, on the Zakat screen). A new pack is installed from a USB stick and applies at the next start.",
     "inUse": "Pack in use",
     "id": "Identifier",
     "version": "Version",
@@ -132,7 +132,7 @@
     "installedEmpty": "No pack installed: the software uses the one it ships with.",
     "file": "File",
     "install": "Install a signed pack…",
-    "installHint": "Choose the pack's .json file, then its .sig file (DZBuild's signature). A pack without DZBuild's signature is refused.",
+    "installHint": "Choose the pack's .json file, then its .sig file. An unsigned pack is refused.",
     "done": "Installed: it will apply at the next start.",
     "restart": "Restart to apply it",
     "restarting": "mizanpos is restarting…"
