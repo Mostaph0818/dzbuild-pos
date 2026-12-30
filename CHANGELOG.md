@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### Added
-- **activation**: an activation overlay blocks entry — a one-day free trial (once per PC) or lifetime activation. The 16-symbol device code is sent to the owner on Instagram (@mizan__pos); the signed activation code works offline for life. Pay once, no subscription. The support contact card and commands are removed.
+- **activation**: an activation overlay blocks entry — a one-day free trial (once per PC) or lifetime activation. The 16-symbol device code is sent to the owner on Instagram (@mizan__pos); the 16-symbol activation code (XXXX-XXXX-XXXX-XXXX, bound to that PC) works offline for life. Pay once, no subscription. The support contact card and commands are removed.
 
 ### Removed
 - **website link**: mizanpos no longer links to DZBuild or any website — the DZBuild settings, catalogue publishing, online store sync and online orders are removed, and the till works fully offline on this PC. Existing databases keep their old link tables harmlessly; no migration is needed.

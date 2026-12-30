@@ -116,7 +116,13 @@ release. Licences signed by a removed key are refused (`license_invalid`).
 ## Limits
 
 A licence check inside a program the customer runs on their own PC can be delayed, not made
-impossible. What mizanpos does: the signature makes a keygen impossible without your private key;
+impossible. The code the generator app prints is short — 16 symbols, `XXXX-XXXX-XXXX-XXXX`,
+the first 80 bits of an HMAC-SHA256 over the device code — because a customer types it by hand.
+80 bits cannot carry an Ed25519 signature, so that form is symmetric: the app holds the
+verification secret split and masked, which stops guessing (2⁻⁸⁰), sharing a code with another
+PC (the MAC names the device), and a casual reader, but not someone who reads the source or the
+binary and rebuilds it. The long signed `DZL1.` key stays accepted and keeps the stronger
+guarantee. What mizanpos does: the signature makes a keygen impossible without your private key;
 the check runs in Rust, not in the screens; the public keys are checked against a digest at every
 start; the licence is kept in three places (the shop database, the Windows Credential Manager, a file
 under `%LOCALAPPDATA%`) sealed with the PC's identity, and an edited copy is reported (journaled

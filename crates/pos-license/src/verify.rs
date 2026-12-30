@@ -5,7 +5,9 @@
 use crate::codes;
 use crate::key;
 use crate::keys::{Keyring, REVOKED};
+use crate::payload::LicenseKind;
 use crate::payload::{Payload, SIGNING_CONTEXT};
+use crate::short;
 use ed25519_dalek::Signature;
 use pos_core::error::AppError;
 
@@ -36,6 +38,27 @@ pub fn verify_with(
     revoked: &[&str],
 ) -> Result<Verified, AppError> {
     let invalid = || AppError::conflict(codes::INVALID);
+    // The short 16-symbol code first (`short.rs`): a lifetime licence for this PC,
+    // with no customer and no issue date of its own — the activation time the engine
+    // records is its date. A code of that shape that fails is simply invalid; it is
+    // never another PC's to report, because the MAC names no device.
+    if short::has_shape(text) {
+        let code = short::verify_short(text, device_code).ok_or_else(invalid)?;
+        return Ok(Verified {
+            payload: Payload {
+                v: crate::payload::VERSION,
+                id: short::licence_id(device_code),
+                kind: LicenseKind::Lifetime,
+                device_code: device_code.to_owned(),
+                issued_at: 1,
+                expires_at: None,
+                customer: None,
+                features: Vec::new(),
+                key_id: "k2".into(),
+            },
+            key: code,
+        });
+    }
     let envelope = key::decode(text)?;
     // Read before the signature is checked only to pick the key; nothing else is trusted yet.
     let payload: Payload = serde_json::from_slice(&envelope.payload).map_err(|_| invalid())?;

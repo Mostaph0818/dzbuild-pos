@@ -19,7 +19,7 @@
   },
   "form": {
     "key": "Licence key",
-    "keyHint": "It starts with DZL1. Paste all of it, even over several lines.",
+    "keyHint": "The activation code is 16 symbols: XXXX-XXXX-XXXX-XXXX. Paste it as received.",
     "activate": "Activate the licence",
     "activating": "Activating…",
     "file": "Load a .dzlic file",

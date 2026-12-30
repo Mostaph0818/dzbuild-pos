@@ -53,7 +53,12 @@ export function LicenseSettings({ session }: { session: Session }) {
               ) : null}
               <dt className="font-semibold">{t("license:settings.issued")}</dt>
               <dd>
-                <bdi dir="ltr">{formatDate(licence.issuedAt, lang)}</bdi>
+                <bdi dir="ltr">
+                  {formatDate(
+                    licence.issuedAt > 1 ? licence.issuedAt : (licence.activatedAt ?? licence.issuedAt),
+                    lang,
+                  )}
+                </bdi>
               </dd>
               <dt className="font-semibold">{t("license:settings.expires")}</dt>
               <dd>

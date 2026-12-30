@@ -19,7 +19,7 @@
   },
   "form": {
     "key": "Clé de licence",
-    "keyHint": "Elle commence par DZL1. Collez-la en entier, même sur plusieurs lignes.",
+    "keyHint": "Le code d'activation compte 16 symboles : XXXX-XXXX-XXXX-XXXX. Collez-le tel quel.",
     "activate": "Activer la licence",
     "activating": "Activation…",
     "file": "Charger un fichier .dzlic",
