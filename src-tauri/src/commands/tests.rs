@@ -3355,9 +3355,10 @@ fn guards() -> Vec<(&'static str, Guard, Option<Probe>)> {
                 .map(drop)
             }),
         ),
-        // M9 licensing: status, activation and the file are public; removal is the owner's.
+        // M9 licensing: status, activation, the trial and the file are public; removal is the owner's.
         ("license_status", Public, None),
         ("license_activate", Public, None),
+        ("license_start_trial", Public, None),
         ("license_import_file", Public, None),
         (
             "license_remove",
